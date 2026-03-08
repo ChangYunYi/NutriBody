@@ -1,0 +1,208 @@
+{
+  "category": "약국 인기 기능성 영양소",
+  "description": "비타민/미네랄/아미노산 외에 약국에서 많이 판매되는 기능성 영양소",
+  "external_references_note": "각 항목의 id를 references.json의 search_queries.nutrients[id]와 매칭하여 약학정보원/PubMed/Examine 등 외부 링크 자동 생성",
+  "items": [
+    {
+      "id": "omega3",
+      "name_ko": "오메가-3 지방산",
+      "name_en": "Omega-3 Fatty Acids (EPA/DHA)",
+      "category": "필수지방산",
+      "unit": "mg",
+      "typical_dose": "EPA+DHA 합계 1000-3000 mg/일",
+      "main_functions": [
+        "항염증 (레졸빈, 프로텍틴 합성)",
+        "중성지방 감소 (VLDL 합성 억제)",
+        "혈소판 응집 억제 (항혈전)",
+        "뇌 기능 (DHA: 뇌 인지질 구성 20%)",
+        "망막 기능 (DHA: 로돕신 재생 보조)",
+        "심박 안정 (부정맥 예방)",
+        "관절 건강 (염증 완화)",
+        "태아 뇌·눈 발달 (임산부 DHA)"
+      ],
+      "mechanism": "세포막 인지질에 편입되어 막 유동성 증가. EPA/DHA → 레졸빈, 프로텍틴, 마레신 등 특수 염증해소매개체(SPM) 생산. 오메가-6(AA)와 경쟁적으로 COX, LOX 대사",
+      "popular_forms": [
+        {"name": "어유(Fish Oil)", "form": "TG형/EE형", "note": "TG형이 흡수율 높음"},
+        {"name": "크릴오일", "form": "인지질 결합형", "note": "흡수율 높음, 아스타잔틴 포함"},
+        {"name": "rTG(재에스테르화 TG)", "form": "rTG", "note": "고순도, 높은 흡수율"},
+        {"name": "조류유래 DHA", "form": "TG", "note": "채식 대안"},
+        {"name": "처방약(오마코르 등)", "form": "EE형 고순도", "note": "EPA+DHA 90%"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 D (면역 시너지)", "비타민 E (산화 보호)", "CoQ10 (심장 시너지)"],
+        "antagonist": ["와파린/아스피린 (출혈 위험, 3g+/일)", "면역억제제"]
+      },
+      "related_conditions": ["고중성지방혈증", "심혈관 건강", "류마티스 관절염", "우울증(EPA 중심)", "안구건조증", "ADHD(연구중)", "태아 발달"],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "지방 함유 식사와 함께",
+      "special_note": "EPA:DHA 비율을 목적에 맞게 선택. 심혈관·항염: EPA 중심, 뇌·눈: DHA 중심. 산패 주의(냉장보관, 비린 맛 확인)"
+    },
+    {
+      "id": "probiotics",
+      "name_ko": "프로바이오틱스 (유산균)",
+      "name_en": "Probiotics",
+      "category": "생균제",
+      "unit": "CFU",
+      "typical_dose": "1억-1000억 CFU/일 (균주에 따라 상이)",
+      "main_functions": [
+        "장내 미생물 균형 회복",
+        "병원균 경쟁적 배제",
+        "장벽 기능 강화 (Tight junction)",
+        "면역 조절 (Treg 세포, IgA 분비)",
+        "단쇄지방산(SCFA) 생산",
+        "비타민 합성 (B군, K2)",
+        "신경전달물질 생산 (장-뇌 축)"
+      ],
+      "key_strains": [
+        {"strain": "Lactobacillus rhamnosus GG", "benefit": "설사 예방/치료, 면역"},
+        {"strain": "Lactobacillus acidophilus", "benefit": "유당불내증, 질 건강"},
+        {"strain": "Bifidobacterium longum", "benefit": "IBS, 면역 조절"},
+        {"strain": "Bifidobacterium lactis", "benefit": "변비, 면역"},
+        {"strain": "Saccharomyces boulardii", "benefit": "항생제 관련 설사, 여행자 설사"},
+        {"strain": "Lactobacillus reuteri", "benefit": "영유아 산통, 위장"},
+        {"strain": "Lactobacillus plantarum 299v", "benefit": "IBS, 철분 흡수"}
+      ],
+      "related_conditions": ["설사(항생제 관련, 감염성)", "IBS", "변비", "면역 강화", "아토피 피부염", "질 건강", "정신건강(장-뇌 축)"],
+      "clinical_evidence_level": "A (특정 균주, 특정 적응증)",
+      "best_time_to_take": "식전 또는 식사 중 (위산에 약한 균주는 식사 중이 위산 완충), 프리바이오틱스와 함께",
+      "special_note": "균주 특이적(strain-specific) 효과. 같은 종(species)이라도 균주(strain)에 따라 효과가 다름. 냉장보관 필요한 제품 확인"
+    },
+    {
+      "id": "coq10",
+      "name_ko": "코엔자임 Q10",
+      "name_en": "Coenzyme Q10 (Ubiquinone/Ubiquinol)",
+      "category": "보조효소/항산화제",
+      "unit": "mg",
+      "typical_dose": "100-300 mg/일",
+      "main_functions": [
+        "미토콘드리아 전자전달계 (복합체 III에서 전자 운반)",
+        "ATP 합성 보조",
+        "지용성 항산화제 (세포막, LDL 보호)",
+        "비타민 E 재생",
+        "심근 에너지 대사",
+        "혈관 내피 기능 보조"
+      ],
+      "mechanism": "유비퀴논(산화형) ↔ 유비퀴놀(환원형)로 전환되며 미토콘드리아 내막에서 전자를 전달. 심장, 간, 신장 등 에너지 소모가 큰 장기에 고농도 존재",
+      "popular_forms": [
+        {"name": "유비퀴논(Ubiquinone, 산화형)", "note": "저렴, 체내에서 환원 필요"},
+        {"name": "유비퀴놀(Ubiquinol, 환원형)", "note": "흡수율 높음, 40세+ 선호"}
+      ],
+      "interactions": {
+        "synergy": ["오메가-3 (심장 시너지)", "셀레늄 (항산화 시너지)", "PQQ (미토콘드리아 시너지)"],
+        "antagonist": ["스타틴 (CoQ10 합성 억제 → 보충 권장)", "와파린 (효과 감소 가능)", "베타차단제"]
+      },
+      "related_conditions": ["스타틴 근육통", "심부전", "편두통", "고혈압(보조)", "파킨슨병(연구중)", "불임(남녀)", "노화 방지"],
+      "clinical_evidence_level": "A (스타틴 근육통, 심부전), B (기타)",
+      "best_time_to_take": "지방 함유 식사와 함께",
+      "special_note": "스타틴(콜레스테롤 약) 복용자에게 특히 중요. 체내 합성이 40세 이후 감소하므로 중년 이후 보충 고려"
+    },
+    {
+      "id": "milk_thistle",
+      "name_ko": "밀크씨슬 (실리마린)",
+      "name_en": "Milk Thistle (Silymarin)",
+      "category": "식물성 기능성 원료",
+      "unit": "mg",
+      "typical_dose": "실리마린 기준 140-420 mg/일",
+      "main_functions": [
+        "간세포 보호 (세포막 안정화)",
+        "항산화 (글루타치온 수치 증가)",
+        "항섬유화 (간성상세포 억제)",
+        "항염증 (NF-κB 억제)",
+        "간 재생 촉진 (리보솜 RNA 합성 자극)",
+        "독소 유입 차단 (간세포 수송체 경쟁)"
+      ],
+      "related_conditions": ["간 건강(지방간, 간염, 간경변)", "약물성 간손상", "알코올성 간질환", "당뇨(인슐린 감수성)"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true,
+      "special_note": "한국 약국 간 건강 영양제 1위. 실리마린 중 실리빈(silibin)이 가장 활성이 강함. 인지질 복합체(실리빈-포스파티딜콜린)가 흡수율 높음"
+    },
+    {
+      "id": "lutein",
+      "name_ko": "루테인/지아잔틴",
+      "name_en": "Lutein / Zeaxanthin",
+      "category": "카로티노이드",
+      "unit": "mg",
+      "typical_dose": "루테인 10-20 mg + 지아잔틴 2-4 mg/일",
+      "main_functions": [
+        "황반 색소 구성 (청색광 필터)",
+        "망막 항산화 보호",
+        "대비감도 향상",
+        "눈부심 감소",
+        "피부 보호 (UV 손상 감소)"
+      ],
+      "related_conditions": ["연령관련 황반변성(AMD)", "백내장 예방", "눈 피로", "디지털 눈 건강"],
+      "clinical_evidence_level": "A (AREDS2 연구)",
+      "popular_in_pharmacy": true,
+      "special_note": "AREDS2 연구 기반: 루테인 10mg + 지아잔틴 2mg. 체내 합성 불가, 식사 또는 보충제로만 섭취. 마리골드 꽃 추출이 주요 원료"
+    },
+    {
+      "id": "glucosamine",
+      "name_ko": "글루코사민/콘드로이틴",
+      "name_en": "Glucosamine / Chondroitin",
+      "category": "관절 건강 원료",
+      "unit": "mg",
+      "typical_dose": "글루코사민 1500 mg + 콘드로이틴 1200 mg/일",
+      "main_functions": [
+        "관절 연골 구성요소 (글리코사미노글리칸 합성)",
+        "활액(관절액) 점도 유지",
+        "항염증 작용",
+        "연골세포 보호",
+        "연골 분해 효소(MMP) 억제"
+      ],
+      "popular_forms": [
+        {"name": "글루코사민 황산염", "note": "가장 많은 임상 근거"},
+        {"name": "글루코사민 염산염", "note": "글루코사민 함량 높음"},
+        {"name": "N-아세틸 글루코사민(NAG)", "note": "장 건강에도 활용"},
+        {"name": "콘드로이틴 황산염", "note": "소, 상어 연골 유래"}
+      ],
+      "related_conditions": ["골관절염(퇴행성)", "관절 통증", "관절 유연성"],
+      "clinical_evidence_level": "B (논란 있음, 일부 연구 긍정적)",
+      "popular_in_pharmacy": true,
+      "special_note": "효과가 나타나려면 최소 4-12주 복용 필요. 갑각류 알레르기 환자는 식물성(발효) 글루코사민 선택"
+    },
+    {
+      "id": "curcumin",
+      "name_ko": "커큐민 (강황 추출물)",
+      "name_en": "Curcumin (Turmeric Extract)",
+      "category": "식물성 기능성 원료",
+      "unit": "mg",
+      "typical_dose": "500-2000 mg/일 (흡수 증강 제형)",
+      "main_functions": [
+        "강력한 항염증 (NF-κB, COX-2, LOX 억제)",
+        "항산화",
+        "관절 건강",
+        "간 보호",
+        "뇌 건강 (BDNF 증가)",
+        "항암 보조(연구중)"
+      ],
+      "popular_forms": [
+        {"name": "일반 커큐민", "bioavailability": "매우 낮음 (1-2%)"},
+        {"name": "커큐민+피페린", "bioavailability": "20배 증가"},
+        {"name": "파이토솜(Meriva)", "bioavailability": "29배 증가"},
+        {"name": "Theracurmin", "bioavailability": "27배 증가"},
+        {"name": "BCM-95/CurcuGreen", "bioavailability": "7-8배 증가"},
+        {"name": "Longvida", "bioavailability": "65배 증가(뇌 통과)"}
+      ],
+      "related_conditions": ["관절염", "염증성 장질환", "대사증후군", "우울증(보조)", "간 건강"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true
+    },
+    {
+      "id": "vitaminD_combo",
+      "name_ko": "비타민D+K2 복합",
+      "name_en": "Vitamin D3 + K2 Complex",
+      "category": "복합 영양소",
+      "typical_dose": "D3 1000-4000 IU + K2(MK-7) 100-200 μg/일",
+      "main_functions": [
+        "칼슘을 뼈로 유도 (D3: 흡수, K2: 뼈에 침착)",
+        "혈관 석회화 예방 (K2: MGP 활성화)",
+        "골밀도 유지·향상",
+        "면역 조절"
+      ],
+      "related_conditions": ["골다공증", "골감소증", "혈관 건강", "면역"],
+      "clinical_evidence_level": "A (개별), B (복합)",
+      "popular_in_pharmacy": true,
+      "special_note": "비타민D가 칼슘 흡수를 증가시키고, K2가 그 칼슘을 뼈로 유도하여 혈관 석회화를 예방하는 시너지 조합"
+    }
+  ]
+}

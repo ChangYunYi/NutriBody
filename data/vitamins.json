@@ -1,0 +1,726 @@
+{
+  "category": "비타민",
+  "description": "생체 내 대사과정에 필수적인 유기 화합물로, 체내에서 합성되지 않거나 불충분하여 외부에서 섭취해야 하는 미량영양소",
+  "external_references_note": "각 항목의 id를 references.json의 search_queries.nutrients[id]와 매칭하여 약학정보원/PubMed/NIH ODS 등 외부 링크 자동 생성",
+  "items": [
+    {
+      "id": "vitA",
+      "name_ko": "비타민 A (레티놀)",
+      "name_en": "Vitamin A (Retinol)",
+      "chemical_names": ["레티놀(Retinol)", "레티날(Retinal)", "레티노산(Retinoic acid)", "베타카로틴(β-Carotene, 프로비타민A)"],
+      "category": "지용성 비타민",
+      "unit": "μgRAE",
+      "rda": {
+        "adult_male": 800,
+        "adult_female": 650,
+        "pregnant": 770,
+        "lactating": 1300,
+        "children_1_5": 300,
+        "children_6_11": 450,
+        "upper_limit": 3000,
+        "unit": "μgRAE/일"
+      },
+      "main_functions": [
+        "시각 기능 유지 (로돕신 합성)",
+        "상피세포 분화 및 점막 건강 유지",
+        "면역 기능 강화 (T세포, B세포 활성)",
+        "세포 성장 및 분화 조절",
+        "항산화 작용 (베타카로틴)",
+        "생식 기능 유지",
+        "피부 및 모발 건강"
+      ],
+      "mechanism": "레티노산이 핵 수용체(RAR, RXR)에 결합하여 유전자 발현을 조절하며, 레티날은 시각 회로에서 로돕신의 구성요소로 작용",
+      "absorption": {
+        "site": "소장(십이지장, 공장)",
+        "form": "레티닐 에스테르 → 레티놀로 가수분해 후 흡수",
+        "enhancers": ["지방(식사와 함께 섭취)", "담즙산", "아연"],
+        "inhibitors": ["미네랄 오일", "콜레스티라민", "과다한 식이섬유"],
+        "bioavailability": "레티놀 70-90%, 베타카로틴 10-30%"
+      },
+      "deficiency_symptoms": [
+        "야맹증 (초기 증상)",
+        "안구건조증 (비토반점, 각막연화증)",
+        "피부 건조 및 각질화",
+        "면역력 저하 (감염 취약)",
+        "성장 지연 (어린이)",
+        "생식 기능 장애"
+      ],
+      "excess_symptoms": [
+        "급성: 두통, 구역질, 시야흐림",
+        "만성: 간독성, 간섬유화",
+        "골밀도 감소 (장기 과다복용)",
+        "태아 기형 (임산부 과다복용 시)",
+        "피부 건조, 탈모"
+      ],
+      "food_sources": [
+        {"name": "소간", "amount_per_100g": "9442 μgRAE"},
+        {"name": "닭간", "amount_per_100g": "3296 μgRAE"},
+        {"name": "고구마", "amount_per_100g": "961 μgRAE"},
+        {"name": "당근", "amount_per_100g": "835 μgRAE"},
+        {"name": "시금치", "amount_per_100g": "469 μgRAE"},
+        {"name": "달걀(전란)", "amount_per_100g": "160 μgRAE"},
+        {"name": "김", "amount_per_100g": "1700 μgRAE"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 D (면역 조절 시너지)", "아연 (비타민A 대사 보조)", "비타민 E (항산화 시너지)", "비타민 C (베타카로틴 보호)"],
+        "antagonist": ["알코올 (간독성 증가)", "테트라사이클린 항생제 (두개내압 상승)", "와파린 (항응고 영향)", "경구피임약 (혈중 레티놀 상승)"]
+      },
+      "related_conditions": [
+        "야맹증", "안구건조증", "여드름", "건선", "면역저하", "상피세포 이상", "황반변성(베타카로틴)"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "식사 중 또는 식후 (지용성이므로 지방과 함께)",
+      "popular_forms": ["레티닐 팔미테이트", "레티닐 아세테이트", "베타카로틴", "혼합 카로티노이드"]
+    },
+    {
+      "id": "vitB1",
+      "name_ko": "비타민 B1 (티아민)",
+      "name_en": "Vitamin B1 (Thiamine)",
+      "chemical_names": ["티아민(Thiamine)", "티아민 피로인산(TPP)", "벤포티아민(Benfotiamine)"],
+      "category": "수용성 비타민",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 1.2,
+        "adult_female": 1.1,
+        "pregnant": 1.4,
+        "lactating": 1.4,
+        "children_1_5": 0.5,
+        "children_6_11": 0.8,
+        "upper_limit": null,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "탄수화물 에너지 대사 (피루베이트 탈수소효소 보조인자)",
+        "신경 전달 및 신경 기능 유지",
+        "펜토스 인산경로 (트랜스케톨라제 보조인자)",
+        "아세틸콜린 합성 보조",
+        "근육 기능 유지",
+        "심장 기능 유지"
+      ],
+      "mechanism": "활성형 TPP(티아민 피로인산)가 피루베이트 탈수소효소, α-케토글루타르산 탈수소효소, 트랜스케톨라제의 보조인자로 작용하여 에너지 대사 핵심 반응을 촉매",
+      "absorption": {
+        "site": "소장(주로 공장)",
+        "form": "능동수송(저농도) 및 수동확산(고농도)",
+        "enhancers": ["알리티아민(지용성 유도체)", "마늘(알리신이 흡수 촉진)"],
+        "inhibitors": ["알코올", "탄닌(차, 커피)", "아황산염(식품보존제)", "생선회의 티아미나제"],
+        "bioavailability": "일반 티아민 5-10%, 벤포티아민 5배 이상 높음"
+      },
+      "deficiency_symptoms": [
+        "각기병(Beriberi) - 건성: 말초신경병증",
+        "각기병 - 습성: 심부전, 부종",
+        "베르니케 뇌증(안구마비, 운동실조, 혼란)",
+        "코르사코프 증후군(기억장애, 작화증)",
+        "피로감, 식욕저하",
+        "근육 약화, 체중 감소"
+      ],
+      "excess_symptoms": [
+        "수용성이므로 과잉 시 소변으로 배출",
+        "극히 드물게 주사 시 아나필락시스 가능"
+      ],
+      "food_sources": [
+        {"name": "돼지고기", "amount_per_100g": "0.8-1.0 mg"},
+        {"name": "현미", "amount_per_100g": "0.41 mg"},
+        {"name": "콩류", "amount_per_100g": "0.4-0.8 mg"},
+        {"name": "해바라기씨", "amount_per_100g": "1.48 mg"},
+        {"name": "참깨", "amount_per_100g": "0.79 mg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 B 복합체 (상호 대사 보조)", "마그네슘 (TPP 활성화에 필요)"],
+        "antagonist": ["알코올 (흡수 억제, 소모 증가)", "이뇨제 (배설 증가)", "5-FU 항암제 (티아민 대사 방해)"]
+      },
+      "related_conditions": [
+        "각기병", "베르니케-코르사코프 증후군", "알코올성 신경병증", "당뇨병성 신경병증(벤포티아민)", "심부전", "만성피로"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "아침 식사 후 (에너지 대사 촉진)",
+      "popular_forms": ["티아민 염산염", "티아민 질산염", "벤포티아민", "푸르설티아민"]
+    },
+    {
+      "id": "vitB2",
+      "name_ko": "비타민 B2 (리보플라빈)",
+      "name_en": "Vitamin B2 (Riboflavin)",
+      "chemical_names": ["리보플라빈(Riboflavin)", "FAD(플라빈 아데닌 다이뉴클레오타이드)", "FMN(플라빈 모노뉴클레오타이드)"],
+      "category": "수용성 비타민",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 1.5,
+        "adult_female": 1.2,
+        "pregnant": 1.4,
+        "lactating": 1.6,
+        "children_1_5": 0.6,
+        "children_6_11": 0.9,
+        "upper_limit": null,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "에너지 대사 보조효소 (FAD, FMN)",
+        "전자전달계 참여",
+        "글루타치온 환원효소 보조인자 (항산화)",
+        "비타민 B6, 엽산, 비타민 K 대사 보조",
+        "적혈구 생성 보조",
+        "피부, 점막, 눈 건강 유지"
+      ],
+      "mechanism": "FAD와 FMN 형태로 산화환원 반응의 보조효소로 작용. 전자전달계 복합체 I, II에서 전자 전달 매개, 지방산 β-산화, 아미노산 대사에 관여",
+      "deficiency_symptoms": [
+        "구각염 (입꼬리 갈라짐)",
+        "구내염, 설염",
+        "지루성 피부염 (코, 귀 주변)",
+        "안구충혈, 눈부심",
+        "빈혈 (철분 대사 장애로 인한)",
+        "피로감"
+      ],
+      "food_sources": [
+        {"name": "소간", "amount_per_100g": "2.76 mg"},
+        {"name": "우유", "amount_per_100g": "0.18 mg"},
+        {"name": "달걀", "amount_per_100g": "0.46 mg"},
+        {"name": "아몬드", "amount_per_100g": "1.14 mg"},
+        {"name": "시금치", "amount_per_100g": "0.19 mg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 B 복합체", "철분 (B2가 철분 흡수·대사 보조)"],
+        "antagonist": ["알코올", "삼환계 항우울제", "자외선(광분해)"]
+      },
+      "related_conditions": [
+        "구각염", "구내염", "지루성 피부염", "편두통(고용량)", "빈혈", "백내장 예방"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "식사 후 (빛에 민감하므로 보관 주의)",
+      "popular_forms": ["리보플라빈", "리보플라빈-5-인산나트륨"]
+    },
+    {
+      "id": "vitB3",
+      "name_ko": "비타민 B3 (나이아신)",
+      "name_en": "Vitamin B3 (Niacin)",
+      "chemical_names": ["니코틴산(Nicotinic acid)", "니코틴아미드(Nicotinamide/Niacinamide)", "NAD+", "NADP+"],
+      "category": "수용성 비타민",
+      "unit": "mgNE",
+      "rda": {
+        "adult_male": 16,
+        "adult_female": 14,
+        "pregnant": 18,
+        "lactating": 17,
+        "upper_limit": 35,
+        "unit": "mgNE/일"
+      },
+      "main_functions": [
+        "에너지 대사 핵심 보조효소 (NAD+, NADP+) - 400개 이상 효소 반응",
+        "DNA 수복 (PARP 효소의 기질)",
+        "세포 신호전달 (칼슘 신호 조절)",
+        "콜레스테롤 대사 (HDL 증가, LDL 감소)",
+        "혈관 확장",
+        "피부 장벽 기능 강화 (나이아신아미드)"
+      ],
+      "mechanism": "NAD+/NADH, NADP+/NADPH 형태로 산화환원 반응에 참여. 시르투인(SIRT1-7), PARP, CD38 등의 기질로 작용하여 노화, DNA 수복, 대사 조절에 관여",
+      "deficiency_symptoms": [
+        "펠라그라(Pellagra) - 3D: 피부염(Dermatitis), 설사(Diarrhea), 치매(Dementia)",
+        "피부: 광과민 피부염, 캐살 목걸이",
+        "소화기: 구내염, 설사, 구역",
+        "신경: 불안, 우울, 인지 저하"
+      ],
+      "food_sources": [
+        {"name": "닭가슴살", "amount_per_100g": "11.8 mgNE"},
+        {"name": "참치", "amount_per_100g": "18.5 mgNE"},
+        {"name": "땅콩", "amount_per_100g": "12.1 mgNE"},
+        {"name": "표고버섯", "amount_per_100g": "3.9 mgNE"}
+      ],
+      "interactions": {
+        "synergy": ["트립토판 (나이아신 전구체, 60mg 트립토판 → 1mg 나이아신)", "비타민 B6 (트립토판→나이아신 전환에 필요)"],
+        "antagonist": ["이소니아지드(항결핵제, 나이아신 고갈)", "알코올"]
+      },
+      "related_conditions": [
+        "펠라그라", "고지혈증(니코틴산)", "피부미용(나이아신아미드)", "관절염", "당뇨병"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "식사 후 (니코틴산은 플러싱 반응 주의)",
+      "popular_forms": ["니코틴아미드", "니코틴산", "이노시톨 헥사니코티네이트", "NMN(니코틴아미드 모노뉴클레오티드)"]
+    },
+    {
+      "id": "vitB5",
+      "name_ko": "비타민 B5 (판토텐산)",
+      "name_en": "Vitamin B5 (Pantothenic Acid)",
+      "chemical_names": ["판토텐산(Pantothenic acid)", "판테놀(Panthenol/Dexpanthenol)", "코엔자임 A(CoA)"],
+      "category": "수용성 비타민",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 5,
+        "adult_female": 5,
+        "pregnant": 6,
+        "lactating": 7,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "코엔자임 A(CoA) 구성요소 - 지방산 합성 및 산화",
+        "시트르산 회로(TCA cycle) 참여",
+        "콜레스테롤, 스테로이드 호르몬 합성",
+        "아세틸화 반응 매개",
+        "상처 치유 촉진",
+        "부신 기능 지원 (스트레스 대응)"
+      ],
+      "deficiency_symptoms": [
+        "매우 드묾 (광범위한 식품에 존재)",
+        "버닝핏 증후군 (발바닥 작열감)",
+        "피로, 불면",
+        "소화장애"
+      ],
+      "food_sources": [
+        {"name": "소간", "amount_per_100g": "7.2 mg"},
+        {"name": "달걀노른자", "amount_per_100g": "3.0 mg"},
+        {"name": "아보카도", "amount_per_100g": "1.4 mg"},
+        {"name": "표고버섯", "amount_per_100g": "3.6 mg"}
+      ],
+      "related_conditions": ["여드름(고용량)", "상처치유", "부신피로", "관절염"],
+      "clinical_evidence_level": "B",
+      "best_time_to_take": "식사 후",
+      "popular_forms": ["칼슘 판토테네이트", "덱스판테놀(외용)"]
+    },
+    {
+      "id": "vitB6",
+      "name_ko": "비타민 B6 (피리독신)",
+      "name_en": "Vitamin B6 (Pyridoxine)",
+      "chemical_names": ["피리독신(Pyridoxine)", "피리독살(Pyridoxal)", "피리독사민(Pyridoxamine)", "피리독살-5-인산(PLP, 활성형)"],
+      "category": "수용성 비타민",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 1.5,
+        "adult_female": 1.4,
+        "pregnant": 1.9,
+        "lactating": 2.0,
+        "upper_limit": 100,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "아미노산 대사 (100개 이상 효소 반응의 보조인자)",
+        "신경전달물질 합성 (세로토닌, 도파민, GABA, 노르에피네프린)",
+        "헤모글로빈 합성 (δ-아미노레불린산 합성)",
+        "호모시스테인 대사 (메티오닌 회로)",
+        "면역 기능 (림프구 증식, IL-2 생산)",
+        "글리코겐 분해 보조"
+      ],
+      "mechanism": "활성형 PLP가 트랜스아미나제, 탈탄산효소, 라세마제 등의 보조인자로 작용. 아미노산의 아미노기 전이, 탈탄산, 탈아미노 반응을 촉매",
+      "deficiency_symptoms": [
+        "말초신경병증 (손발 저림)",
+        "지루성 피부염",
+        "설염, 구내염",
+        "우울, 혼란",
+        "소적혈구 빈혈",
+        "면역력 저하",
+        "임신 중 입덧 악화"
+      ],
+      "excess_symptoms": [
+        "장기 고용량(200mg+/일): 감각신경병증",
+        "말초감각 이상, 보행장애",
+        "광과민 피부반응"
+      ],
+      "food_sources": [
+        {"name": "닭가슴살", "amount_per_100g": "0.6 mg"},
+        {"name": "참치", "amount_per_100g": "0.9 mg"},
+        {"name": "바나나", "amount_per_100g": "0.4 mg"},
+        {"name": "감자", "amount_per_100g": "0.3 mg"},
+        {"name": "병아리콩", "amount_per_100g": "0.5 mg"}
+      ],
+      "interactions": {
+        "synergy": ["마그네슘 (B6 활성화 보조)", "비타민 B12, 엽산 (호모시스테인 대사)", "아연"],
+        "antagonist": ["이소니아지드(항결핵제)", "페니실라민", "경구피임약 (B6 소모 증가)", "레보도파(단독 투여 시 효과 감소)"]
+      },
+      "related_conditions": [
+        "입덧(임신 구역)", "PMS(월경전 증후군)", "손목터널 증후군", "호모시스테인혈증", "빈혈", "우울증", "신경병증"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "아침 식사 후",
+      "popular_forms": ["피리독신 염산염", "피리독살-5-인산(P-5-P)"]
+    },
+    {
+      "id": "vitB7",
+      "name_ko": "비타민 B7 (비오틴)",
+      "name_en": "Vitamin B7 (Biotin)",
+      "chemical_names": ["비오틴(Biotin)", "비타민 H", "코엔자임 R"],
+      "category": "수용성 비타민",
+      "unit": "μg",
+      "rda": {
+        "adult": 30,
+        "pregnant": 30,
+        "lactating": 35,
+        "unit": "μg/일"
+      },
+      "main_functions": [
+        "카르복실라제 효소의 보조인자 (4종)",
+        "지방산 합성 (아세틸-CoA 카르복실라제)",
+        "포도당신생합성 (피루베이트 카르복실라제)",
+        "아미노산 대사 (프로피오닐-CoA 카르복실라제)",
+        "유전자 발현 조절 (히스톤 비오틴화)",
+        "모발, 피부, 손톱 건강"
+      ],
+      "deficiency_symptoms": [
+        "탈모",
+        "피부 발진 (눈, 코, 입 주변)",
+        "손발톱 약화",
+        "우울, 피로",
+        "근육통",
+        "신경증상 (감각이상)"
+      ],
+      "food_sources": [
+        {"name": "달걀노른자", "amount_per_100g": "53 μg"},
+        {"name": "소간", "amount_per_100g": "41 μg"},
+        {"name": "견과류", "amount_per_100g": "15-28 μg"},
+        {"name": "콩류", "amount_per_100g": "10-20 μg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 B 복합체"],
+        "antagonist": ["생달걀 흰자(아비딘이 비오틴 결합)", "항경련제(카바마제핀, 페니토인)", "장기 항생제 사용"]
+      },
+      "related_conditions": ["탈모", "손발톱 약화", "지루성 피부염", "당뇨병(인슐린 감수성)"],
+      "clinical_evidence_level": "B",
+      "best_time_to_take": "식사 후",
+      "popular_forms": ["D-비오틴"],
+      "special_note": "고용량 비오틴은 갑상선 검사, 트로포닌 검사 등 혈액검사 결과에 간섭할 수 있음 (검사 전 48시간 중단 권장)"
+    },
+    {
+      "id": "vitB9",
+      "name_ko": "비타민 B9 (엽산)",
+      "name_en": "Vitamin B9 (Folate/Folic Acid)",
+      "chemical_names": ["엽산(Folic acid, 합성)", "폴레이트(Folate, 천연)", "5-MTHF(5-메틸테트라히드로폴레이트, 활성형)", "폴린산(Folinic acid)"],
+      "category": "수용성 비타민",
+      "unit": "μgDFE",
+      "rda": {
+        "adult": 400,
+        "pregnant": 600,
+        "lactating": 500,
+        "women_childbearing": "400-800 (임신 전 최소 1개월부터)",
+        "upper_limit": 1000,
+        "unit": "μgDFE/일"
+      },
+      "main_functions": [
+        "DNA 합성 및 수복 (티미딜레이트 합성)",
+        "세포 분열 및 성장",
+        "적혈구 생성 (거대적혈구 빈혈 예방)",
+        "호모시스테인 → 메티오닌 전환 (B12와 협력)",
+        "태아 신경관 발달",
+        "메틸화 반응 (에피제네틱스)"
+      ],
+      "mechanism": "테트라하이드로폴레이트(THF) 형태로 1탄소 단위를 전달. 퓨린·피리미딘 합성, 메티오닌 회로에서 메틸기 공여체로 작용",
+      "deficiency_symptoms": [
+        "거대적혈구 빈혈 (피로, 창백, 호흡곤란)",
+        "신경관 결손 (임신 초기 부족 시: 척추이분증, 무뇌증)",
+        "호모시스테인 상승 (심혈관 위험)",
+        "설염, 구내염",
+        "설사",
+        "우울, 인지 저하",
+        "면역 기능 저하"
+      ],
+      "food_sources": [
+        {"name": "시금치", "amount_per_100g": "194 μgDFE"},
+        {"name": "아스파라거스", "amount_per_100g": "149 μgDFE"},
+        {"name": "렌틸콩", "amount_per_100g": "181 μgDFE"},
+        {"name": "소간", "amount_per_100g": "290 μgDFE"},
+        {"name": "브로콜리", "amount_per_100g": "63 μgDFE"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 B12 (메티오닌 회로 협력)", "비타민 C (엽산 안정화)", "비타민 B6 (호모시스테인 대사)"],
+        "antagonist": ["메토트렉세이트(항엽산제)", "트리메토프림", "항경련제(페니토인)", "알코올", "경구피임약"]
+      },
+      "related_conditions": [
+        "신경관 결손 예방", "거대적혈구 빈혈", "호모시스테인혈증", "심혈관질환 예방", "우울증", "인지 저하", "구내염"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "아침 식사 후",
+      "popular_forms": ["엽산(Folic acid)", "5-MTHF(메틸폴레이트)", "폴린산(류코보린)"],
+      "special_note": "MTHFR 유전자 변이(C677T) 보유자는 활성형 5-MTHF 형태 권장. 고용량 엽산은 B12 결핍을 마스킹할 수 있으므로 B12와 함께 복용 권장"
+    },
+    {
+      "id": "vitB12",
+      "name_ko": "비타민 B12 (코발라민)",
+      "name_en": "Vitamin B12 (Cobalamin)",
+      "chemical_names": ["시아노코발라민(Cyanocobalamin)", "메틸코발라민(Methylcobalamin)", "아데노실코발라민(Adenosylcobalamin)", "하이드록소코발라민(Hydroxocobalamin)"],
+      "category": "수용성 비타민",
+      "unit": "μg",
+      "rda": {
+        "adult": 2.4,
+        "pregnant": 2.6,
+        "lactating": 2.8,
+        "elderly_note": "50세 이상은 보충제 또는 강화식품 권장 (위산 감소)",
+        "upper_limit": null,
+        "unit": "μg/일"
+      },
+      "main_functions": [
+        "DNA 합성 (메틸말로닐-CoA 뮤타제, 메티오닌 합성효소)",
+        "적혈구 생성 (엽산과 협력)",
+        "신경 수초(미엘린) 합성 및 유지",
+        "호모시스테인 → 메티오닌 전환",
+        "지방산 대사 (홀수사슬 지방산, 분지쇄 아미노산)",
+        "에너지 대사"
+      ],
+      "mechanism": "메틸코발라민은 메티오닌 합성효소의 보조인자(호모시스테인→메티오닌), 아데노실코발라민은 메틸말로닐-CoA 뮤타제의 보조인자(프로피온산 대사)",
+      "absorption": {
+        "site": "회장 말단",
+        "form": "위의 R-단백질 → 췌장효소에 의해 분리 → 내인자(IF)와 결합 → 회장 수용체(쿠빌린)에서 흡수",
+        "enhancers": ["위산(HCl)", "내인자(IF)"],
+        "inhibitors": ["위산분비억제제(PPI, H2차단제)", "메트포르민", "콜히친", "산화질소 마취"],
+        "bioavailability": "경구 흡수율 ~50%(소량), 대량 시 1-2% (수동확산)"
+      },
+      "deficiency_symptoms": [
+        "거대적혈구 빈혈",
+        "말초신경병증 (감각 이상, 저림)",
+        "아급성 연합 변성 (척수 손상)",
+        "인지 저하, 치매 유사 증상",
+        "설염, 구내염",
+        "피로, 무력감",
+        "우울, 기분 변화"
+      ],
+      "food_sources": [
+        {"name": "소간", "amount_per_100g": "70.6 μg"},
+        {"name": "바지락", "amount_per_100g": "98.9 μg"},
+        {"name": "고등어", "amount_per_100g": "8.7 μg"},
+        {"name": "소고기", "amount_per_100g": "2.6 μg"},
+        {"name": "달걀", "amount_per_100g": "1.1 μg"},
+        {"name": "김", "amount_per_100g": "가변적 (흡수율 논란)"}
+      ],
+      "interactions": {
+        "synergy": ["엽산 (상호 보완, DNA 합성)", "비타민 B6 (호모시스테인 대사)", "칼슘 (B12 흡수 보조)"],
+        "antagonist": ["PPI/H2차단제 (위산 감소)", "메트포르민", "콜히친", "비타민 C 대량 (B12 파괴 가능)"]
+      },
+      "related_conditions": [
+        "악성빈혈(내인자 부족)", "거대적혈구 빈혈", "신경병증", "치매/인지저하", "호모시스테인혈증", "채식주의자 결핍", "위절제 후 결핍"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "아침 또는 점심 (에너지 대사, 수면 방해 가능성)",
+      "popular_forms": ["시아노코발라민", "메틸코발라민", "하이드록소코발라민(주사)", "아데노실코발라민"]
+    },
+    {
+      "id": "vitC",
+      "name_ko": "비타민 C (아스코르브산)",
+      "name_en": "Vitamin C (Ascorbic Acid)",
+      "chemical_names": ["L-아스코르브산(L-Ascorbic acid)", "데히드로아스코르브산(DHAA)", "아스코르빌 팔미테이트"],
+      "category": "수용성 비타민",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 100,
+        "adult_female": 100,
+        "pregnant": 110,
+        "lactating": 140,
+        "smoker_additional": "+35 mg",
+        "upper_limit": 2000,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "강력한 항산화제 (활성산소 제거)",
+        "콜라겐 합성 (프롤린, 리신의 수산화)",
+        "철분 흡수 촉진 (Fe3+ → Fe2+ 환원)",
+        "면역 기능 강화 (백혈구 기능, 인터페론 생산)",
+        "카르니틴 합성",
+        "신경전달물질 합성 (도파민→노르에피네프린)",
+        "비타민 E 재생 (항산화 네트워크)"
+      ],
+      "mechanism": "전자 공여체로서 다양한 효소(수산화효소, 디옥시게나제)의 보조인자. Fe2+ 및 Cu+ 이온을 환원 상태로 유지하여 효소 활성을 보조",
+      "absorption": {
+        "site": "소장",
+        "form": "SVCT1, SVCT2 수송체를 통한 능동수송",
+        "enhancers": ["바이오플라보노이드 (흡수 보조)"],
+        "inhibitors": ["고용량 시 흡수율 감소 (200mg: 80%, 1000mg: 50%)"],
+        "bioavailability": "200mg까지 ~90%, 이후 점차 감소"
+      },
+      "deficiency_symptoms": [
+        "괴혈병(Scurvy): 잇몸 출혈, 치아 탈락",
+        "피하출혈, 멍이 잘 듦",
+        "상처 치유 지연",
+        "근육통, 관절통",
+        "피로, 무력감",
+        "면역력 저하",
+        "빈혈 (철분 흡수 저하)"
+      ],
+      "excess_symptoms": [
+        "소화장애 (복통, 설사, 구역)",
+        "옥살산 신결석 위험 증가 (고용량)",
+        "철분 과다흡수 (혈색소증 환자 주의)",
+        "G6PD 결핍증 환자 용혈성 빈혈"
+      ],
+      "food_sources": [
+        {"name": "피망(빨간)", "amount_per_100g": "190 mg"},
+        {"name": "키위", "amount_per_100g": "93 mg"},
+        {"name": "딸기", "amount_per_100g": "58 mg"},
+        {"name": "브로콜리", "amount_per_100g": "89 mg"},
+        {"name": "오렌지", "amount_per_100g": "53 mg"},
+        {"name": "감", "amount_per_100g": "70 mg"}
+      ],
+      "interactions": {
+        "synergy": ["철분 (흡수 촉진)", "비타민 E (재생)", "콜라겐 (합성 보조)", "셀레늄 (항산화 시너지)"],
+        "antagonist": ["구리 (과다 비타민C → 구리 흡수 방해)", "와파린 (고용량 시 효과 감소 가능)", "알루미늄 (알루미늄 흡수 증가)"]
+      },
+      "related_conditions": [
+        "괴혈병", "감기/면역", "철결핍성 빈혈(보조)", "피부 노화", "상처치유", "심혈관 건강", "백내장 예방"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "식사 후, 나누어 복용 (1회 200mg 이하 권장)",
+      "popular_forms": ["아스코르브산", "소듐 아스코르베이트(버퍼드)", "칼슘 아스코르베이트", "리포좀 비타민C", "에스터-C"]
+    },
+    {
+      "id": "vitD",
+      "name_ko": "비타민 D (칼시페롤)",
+      "name_en": "Vitamin D (Calciferol)",
+      "chemical_names": ["콜레칼시페롤(Vitamin D3, Cholecalciferol)", "에르고칼시페롤(Vitamin D2, Ergocalciferol)", "칼시트리올(1,25(OH)2D3, 활성형)", "칼시디올(25(OH)D3, 혈중 지표)"],
+      "category": "지용성 비타민",
+      "unit": "μg (IU)",
+      "rda": {
+        "adult": 10,
+        "elderly_65_plus": 15,
+        "pregnant": 10,
+        "lactating": 10,
+        "upper_limit": 100,
+        "unit": "μg/일 (400-600 IU)",
+        "optimal_blood_level": "30-50 ng/mL (75-125 nmol/L)"
+      },
+      "main_functions": [
+        "칼슘·인 항상성 유지 (장 흡수, 신장 재흡수)",
+        "골 대사 조절 (조골세포, 파골세포 활성 조절)",
+        "면역 조절 (선천면역 강화, 자가면역 조절)",
+        "근육 기능 유지",
+        "세포 분화 및 증식 조절",
+        "인슐린 분비 조절",
+        "심혈관 기능 조절",
+        "유전자 발현 조절 (200개+ 유전자)"
+      ],
+      "mechanism": "피부에서 UVB에 의해 7-디하이드로콜레스테롤→프리비타민D3→비타민D3로 전환. 간에서 25-수산화→25(OH)D, 신장에서 1α-수산화→1,25(OH)2D(칼시트리올). 핵 수용체 VDR에 결합하여 유전자 발현 조절",
+      "absorption": {
+        "site": "소장 (지방과 함께 흡수)",
+        "form": "카일로마이크론에 편입",
+        "enhancers": ["지방 (식사와 함께)", "담즙산"],
+        "inhibitors": ["오를리스타트(지방흡수억제제)", "콜레스티라민", "코르티코스테로이드"],
+        "bioavailability": "D3가 D2보다 혈중 농도 유지에 더 효과적 (약 2-3배)"
+      },
+      "deficiency_symptoms": [
+        "구루병(소아: 골연화, O-다리, X-다리)",
+        "골연화증(성인: 뼈 통증, 근육 약화)",
+        "골다공증 위험 증가",
+        "근력 저하, 낙상 위험 증가",
+        "면역력 저하 (호흡기 감염 증가)",
+        "우울, 계절성 정동장애",
+        "피로감"
+      ],
+      "excess_symptoms": [
+        "고칼슘혈증 (구역, 구토, 혼란)",
+        "신장 결석, 신석회화증",
+        "연조직 석회화",
+        "심부정맥"
+      ],
+      "food_sources": [
+        {"name": "연어", "amount_per_100g": "15-25 μg"},
+        {"name": "고등어", "amount_per_100g": "7.6 μg"},
+        {"name": "표고버섯(건조)", "amount_per_100g": "18 μg (D2)"},
+        {"name": "달걀노른자", "amount_per_100g": "2.0 μg"},
+        {"name": "강화우유", "amount_per_100g": "1.0 μg"}
+      ],
+      "interactions": {
+        "synergy": ["칼슘 (뼈 건강 시너지)", "비타민 K2 (칼슘 이동 조절)", "마그네슘 (비타민D 활성화에 필수)", "비타민 A (면역 시너지)"],
+        "antagonist": ["코르티코스테로이드 (칼슘 흡수 방해)", "항경련제(페니토인, 페노바르비탈)", "리팜핀", "티아지드 이뇨제 (고칼슘혈증 위험)"]
+      },
+      "related_conditions": [
+        "구루병", "골연화증", "골다공증", "면역력 저하", "당뇨병(1형, 2형)", "다발성 경화증", "계절성 우울", "근감소증", "낙상 예방"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "가장 기름진 식사와 함께 (점심 또는 저녁)",
+      "popular_forms": ["콜레칼시페롤(D3)", "에르고칼시페롤(D2)", "칼시트리올(활성형, 처방)", "칼시디올(중간대사체)"],
+      "special_note": "한국인 비타민D 결핍률 약 70-80%. 혈중 25(OH)D 검사로 상태 확인 권장. 자외선 노출 부족(실내생활, 자외선차단제)이 주요 결핍 원인"
+    },
+    {
+      "id": "vitE",
+      "name_ko": "비타민 E (토코페롤)",
+      "name_en": "Vitamin E (Tocopherol)",
+      "chemical_names": ["α-토코페롤(α-Tocopherol)", "γ-토코페롤(γ-Tocopherol)", "토코트리에놀(Tocotrienol)", "d-α-토코페롤(천연)", "dl-α-토코페롤(합성)"],
+      "category": "지용성 비타민",
+      "unit": "mgα-TE",
+      "rda": {
+        "adult": 12,
+        "pregnant": 12,
+        "lactating": 15,
+        "upper_limit": 540,
+        "unit": "mgα-TE/일 (≈18 IU 천연 / 540mg)"
+      },
+      "main_functions": [
+        "지용성 항산화제 (세포막 보호, 지질과산화 차단)",
+        "LDL 산화 억제 (동맥경화 예방)",
+        "면역 기능 강화 (T세포 기능)",
+        "항염 작용 (COX-2 억제, NF-κB 조절)",
+        "혈소판 응집 억제",
+        "유전자 발현 조절",
+        "세포 신호전달 (PKC 조절)"
+      ],
+      "mechanism": "세포막 인지질의 다가불포화지방산 곁에 위치하여 지질 과산화 연쇄반응을 차단. 퍼옥실 라디칼에 수소를 제공하여 중화. 산화된 비타민E는 비타민C에 의해 재생",
+      "deficiency_symptoms": [
+        "말초신경병증 (감각이상)",
+        "소뇌실조증 (보행장애)",
+        "근병증",
+        "망막증",
+        "용혈성 빈혈 (특히 미숙아)",
+        "면역 기능 저하"
+      ],
+      "excess_symptoms": [
+        "출혈 위험 증가 (항응고 작용)",
+        "고용량(400 IU+/일): 전립선암 위험 증가 논란(SELECT 연구)",
+        "메스꺼움, 설사"
+      ],
+      "food_sources": [
+        {"name": "해바라기씨", "amount_per_100g": "35.2 mg"},
+        {"name": "아몬드", "amount_per_100g": "25.6 mg"},
+        {"name": "올리브오일", "amount_per_100g": "14.4 mg"},
+        {"name": "시금치", "amount_per_100g": "2.0 mg"},
+        {"name": "아보카도", "amount_per_100g": "2.1 mg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 C (비타민E 재생)", "셀레늄 (글루타치온 퍼옥시다제)", "비타민 A, 카로티노이드 (보호)"],
+        "antagonist": ["와파린/아스피린 (출혈 위험 증가)", "스타틴/나이아신 (HDL 상승 효과 감소 가능)", "철분 (비타민E 산화 촉진, 분리 복용)"]
+      },
+      "related_conditions": [
+        "말초신경병증", "비알코올성 지방간", "알츠하이머병(연구중)", "심혈관질환", "피부 노화", "면역 강화(노인)"
+      ],
+      "clinical_evidence_level": "B",
+      "best_time_to_take": "지방 함유 식사와 함께",
+      "popular_forms": ["d-α-토코페롤(천연, RRR)", "dl-α-토코페롤 아세테이트(합성)", "혼합 토코페롤", "토코트리에놀"],
+      "special_note": "천연형(d-α)이 합성형(dl-α)보다 생체이용률이 약 2배 높음. 혼합 토코페롤(α, β, γ, δ)이 α-토코페롤 단독보다 더 균형 잡힌 항산화 보호 제공"
+    },
+    {
+      "id": "vitK",
+      "name_ko": "비타민 K",
+      "name_en": "Vitamin K",
+      "chemical_names": ["필로퀴논(Phylloquinone, K1)", "메나퀴논(Menaquinone, K2: MK-4, MK-7)", "메나디온(K3, 합성)"],
+      "category": "지용성 비타민",
+      "unit": "μg",
+      "rda": {
+        "adult_male": 75,
+        "adult_female": 65,
+        "unit": "μg/일"
+      },
+      "main_functions": [
+        "혈액 응고 인자 활성화 (II, VII, IX, X, 단백질 C, S)",
+        "뼈 건강 (오스테오칼신 활성화 → 칼슘 뼈에 침착)",
+        "칼슘 대사 조절 (MGP 활성화 → 혈관 석회화 억제)",
+        "세포 성장 조절",
+        "항염 작용"
+      ],
+      "mechanism": "γ-글루타밀 카르복실라제의 보조인자로 글루탐산 잔기를 γ-카르복시글루탐산(Gla)으로 전환. Gla 잔기가 칼슘 이온에 결합하여 응고인자 및 골단백질 활성화",
+      "deficiency_symptoms": [
+        "출혈 경향 (잇몸 출혈, 멍)",
+        "PT/INR 연장",
+        "신생아 출혈성 질환",
+        "골다공증 위험 증가",
+        "혈관 석회화 촉진"
+      ],
+      "food_sources": [
+        {"name": "케일", "amount_per_100g": "817 μg (K1)"},
+        {"name": "시금치", "amount_per_100g": "483 μg (K1)"},
+        {"name": "낫토", "amount_per_100g": "1103 μg (K2, MK-7)"},
+        {"name": "치즈(고다)", "amount_per_100g": "76 μg (K2)"},
+        {"name": "달걀노른자", "amount_per_100g": "34 μg (K2, MK-4)"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 D (뼈 건강, 칼슘 대사 시너지)", "칼슘"],
+        "antagonist": ["와파린 (직접적 길항 - 비타민K 섭취 일정하게 유지)", "세팔로스포린 항생제", "콜레스티라민"]
+      },
+      "related_conditions": [
+        "출혈성 질환", "골다공증", "혈관 석회화", "신생아 출혈", "와파린 치료 모니터링"
+      ],
+      "clinical_evidence_level": "A (응고), B (골건강)",
+      "best_time_to_take": "지방 함유 식사와 함께",
+      "popular_forms": ["K1(필로퀴논)", "K2 MK-4", "K2 MK-7 (반감기 길어 선호)"],
+      "special_note": "와파린 복용자는 비타민K 보충 전 반드시 의사 상담. K2 MK-7이 반감기가 길어(72시간 vs MK-4의 6시간) 일정한 혈중 농도 유지에 유리"
+    }
+  ]
+}

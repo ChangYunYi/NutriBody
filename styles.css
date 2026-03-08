@@ -1,0 +1,553 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0e14;
+  --bg-card: #14172180;
+  --bg-card-solid: #161a26;
+  --surface: #1e2235;
+  --border: #262c42;
+  --text: #e2e4ef;
+  --text-dim: #7a7f98;
+  --accent: #4f9cf7;
+  --accent-glow: rgba(79,156,247,0.2);
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* System colors */
+  --c-skeletal: #e8d5a3;
+  --c-muscular: #e06060;
+  --c-circulatory: #ef4444;
+  --c-digestive: #f59e0b;
+  --c-nervous: #a78bfa;
+  --c-endocrine: #34d399;
+  --c-respiratory: #38bdf8;
+  --c-immune: #4ade80;
+  --c-integumentary: #f472b6;
+  --c-all: #4f9cf7;
+
+  --sys-color: var(--c-all);
+}
+
+html { font-size: 15px; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 14px 28px;
+  background: var(--bg-card-solid);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-size: 1.3rem; font-weight: 700; }
+.logo span { color: var(--accent); }
+.header-sub { font-size: 0.82rem; color: var(--text-dim); }
+
+/* ===== Main Layout ===== */
+.main {
+  display: grid;
+  grid-template-columns: minmax(400px, 480px) 1fr;
+  min-height: calc(100vh - 52px);
+}
+
+/* ===== System Toggle Bar ===== */
+.system-bar {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  padding: 12px 16px;
+  background: var(--bg-card-solid);
+  border-bottom: 1px solid var(--border);
+}
+
+.sys-btn {
+  display: flex; align-items: center; gap: 4px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 5px 10px;
+  border-radius: 18px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.sys-btn .sys-icon { font-size: 0.85rem; }
+.sys-btn:hover { color: var(--text); border-color: var(--text-dim); }
+
+/* Active states per system */
+.sys-btn.active { font-weight: 600; }
+.sys-btn.active[data-system="all"]           { color: var(--c-all);           border-color: var(--c-all);           background: rgba(79,156,247,0.12); }
+.sys-btn.active[data-system="skeletal"]      { color: var(--c-skeletal);      border-color: var(--c-skeletal);      background: rgba(232,213,163,0.12); }
+.sys-btn.active[data-system="muscular"]      { color: var(--c-muscular);      border-color: var(--c-muscular);      background: rgba(224,96,96,0.12); }
+.sys-btn.active[data-system="circulatory"]   { color: var(--c-circulatory);   border-color: var(--c-circulatory);   background: rgba(239,68,68,0.12); }
+.sys-btn.active[data-system="digestive"]     { color: var(--c-digestive);     border-color: var(--c-digestive);     background: rgba(245,158,11,0.12); }
+.sys-btn.active[data-system="nervous"]       { color: var(--c-nervous);       border-color: var(--c-nervous);       background: rgba(167,139,250,0.12); }
+.sys-btn.active[data-system="endocrine"]     { color: var(--c-endocrine);     border-color: var(--c-endocrine);     background: rgba(52,211,153,0.12); }
+.sys-btn.active[data-system="respiratory"]   { color: var(--c-respiratory);   border-color: var(--c-respiratory);   background: rgba(56,189,248,0.12); }
+.sys-btn.active[data-system="immune"]        { color: var(--c-immune);        border-color: var(--c-immune);        background: rgba(74,222,128,0.12); }
+.sys-btn.active[data-system="integumentary"] { color: var(--c-integumentary); border-color: var(--c-integumentary); background: rgba(244,114,182,0.12); }
+
+/* System info */
+.system-info {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(20,23,33,0.6);
+}
+.sys-info-title { font-weight: 700; font-size: 0.92rem; color: var(--sys-color); transition: color 0.3s; }
+.sys-info-desc { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+
+/* ===== Body Canvas ===== */
+.body-section {
+  display: flex; flex-direction: column;
+  border-right: 1px solid var(--border);
+  position: sticky; top: 0;
+  height: 100vh; overflow-y: auto;
+}
+.body-canvas {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+#bodyMap { width: 100%; max-width: 380px; height: auto; }
+
+/* ===== SVG Base Styles ===== */
+.base-body {
+  fill: #151928;
+  stroke: #2a3050;
+  stroke-width: 1.2;
+  transition: opacity 0.4s;
+}
+
+/* Body layers hidden by default — see enhanced rules in animation section below */
+
+/* ===== Organ Styles ===== */
+.organ {
+  fill: rgba(255,255,255,0.06);
+  stroke: var(--sys-color);
+  stroke-width: 1.8;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  filter: url(#organ-shadow);
+}
+.organ:hover {
+  fill: color-mix(in srgb, var(--sys-color) 28%, transparent);
+  stroke-width: 2.8;
+  filter: url(#glow);
+  transform-origin: center;
+}
+.organ.active {
+  fill: color-mix(in srgb, var(--sys-color) 40%, transparent);
+  stroke-width: 3;
+  filter: url(#glow-pulse);
+}
+.organ-vital {
+  fill: color-mix(in srgb, var(--sys-color) 22%, transparent);
+  stroke-width: 2.2;
+  filter: url(#organ-shadow);
+}
+.organ-vital:hover {
+  fill: color-mix(in srgb, var(--sys-color) 35%, transparent);
+  stroke-width: 3;
+}
+.organ-small {
+  stroke-width: 1;
+  fill: color-mix(in srgb, var(--sys-color) 15%, transparent);
+  filter: none;
+}
+.organ-small:hover {
+  fill: color-mix(in srgb, var(--sys-color) 30%, transparent);
+  stroke-width: 1.5;
+  filter: url(#glow);
+}
+.organ-line {
+  stroke: var(--sys-color);
+  fill: none;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.organ-line:hover { opacity: 1; stroke-width: 6; filter: url(#glow); }
+.organ-tube {
+  stroke: var(--sys-color);
+  stroke-width: 3;
+  fill: none;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.organ-tube:hover { opacity: 1; filter: url(#glow); stroke-width: 4; }
+.organ-tube-thick { stroke-width: 5; }
+
+/* Vessels */
+.vessel { fill: none; stroke-width: 3; cursor: pointer; transition: all 0.3s ease; opacity: 0.8; stroke-linecap: round; }
+.vessel:hover { opacity: 1; stroke-width: 4.5; filter: url(#glow); }
+.vessel.artery { stroke: url(#arteryGrad); }
+.vessel.vein { stroke: url(#veinGrad); }
+.vessel.thin { stroke-width: 1.5; opacity: 0.5; }
+.vessel.thin:hover { stroke-width: 2.5; opacity: 0.9; }
+
+/* Nerves */
+.nerve-line {
+  stroke: var(--c-nervous); stroke-width: 3; fill: none; opacity: 0.7;
+  stroke-dasharray: 6 3; cursor: pointer; transition: all 0.3s ease; stroke-linecap: round;
+}
+.nerve-line:hover { opacity: 1; stroke-width: 4; filter: url(#glow); }
+.nerve-branch { stroke: var(--c-nervous); stroke-width: 1.5; fill: none; opacity: 0.5; stroke-linecap: round; }
+.nerve-branch.thin { stroke-width: 1; opacity: 0.3; }
+
+/* Lymph */
+.lymph-vessel { stroke: var(--c-immune); stroke-width: 1.2; fill: none; opacity: 0.35; stroke-dasharray: 4 4; stroke-linecap: round; }
+
+/* Skin outline */
+.skin-outline { fill: none; stroke-width: 2; stroke-dasharray: 6 3; }
+
+/* ===== Bone Detail Styles (골격계 정교화) ===== */
+.vertebra {
+  fill: color-mix(in srgb, var(--c-skeletal) 20%, transparent);
+  stroke: var(--c-skeletal);
+  stroke-width: 0.8;
+}
+.rib {
+  stroke: var(--c-skeletal);
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+.rib.false-rib { opacity: 0.55; stroke-dasharray: 3 1; }
+.rib.floating-rib { opacity: 0.4; stroke-dasharray: 2 2; }
+.bone-detail {
+  stroke: var(--c-skeletal);
+  stroke-width: 1;
+  opacity: 0.4;
+  fill: none;
+}
+.bone-struct {
+  stroke: var(--c-skeletal);
+  opacity: 0.6;
+}
+.bone-cap {
+  fill: color-mix(in srgb, var(--c-skeletal) 12%, transparent);
+  stroke: var(--c-skeletal);
+  stroke-width: 1;
+}
+/* Muscle detail styles */
+.muscle-fiber {
+  stroke: var(--c-muscular);
+  stroke-width: 0.6;
+  opacity: 0.3;
+  fill: none;
+}
+.muscle-group {
+  fill: color-mix(in srgb, var(--c-muscular) 8%, transparent);
+  stroke: var(--c-muscular);
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.muscle-group:hover {
+  fill: color-mix(in srgb, var(--c-muscular) 25%, transparent);
+  stroke-width: 2.5;
+  filter: url(#glow);
+}
+
+/* Integumentary system detail classes */
+.skin-outline-limb {
+  fill: none;
+  stroke: var(--c-integumentary);
+  stroke-width: 1;
+  stroke-dasharray: 6 3;
+}
+.hair-strand {
+  fill: none;
+  stroke: var(--c-integumentary);
+  stroke-width: 0.7;
+  opacity: 0.4;
+}
+.skin-detail {
+  fill: none;
+  stroke: var(--c-integumentary);
+  stroke-width: 0.6;
+}
+.nail-shape {
+  fill: color-mix(in srgb, var(--c-integumentary) 15%, transparent);
+  stroke: var(--c-integumentary);
+  stroke-width: 0.8;
+}
+.gland-marker {
+  fill: color-mix(in srgb, var(--c-integumentary) 30%, transparent);
+  stroke: var(--c-integumentary);
+  stroke-width: 0.8;
+}
+.sweat-gland {
+  fill: color-mix(in srgb, var(--c-integumentary) 20%, transparent);
+}
+.sweat-dot {
+  fill: var(--c-integumentary);
+  opacity: 0.2;
+}
+.pore-dot {
+  fill: var(--c-integumentary);
+}
+.cross-section-inset text {
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.dermatome-line {
+  fill: none;
+  stroke: var(--c-integumentary);
+  stroke-width: 0.5;
+  stroke-dasharray: 8 4;
+}
+
+/* ===== Per-System Color Application ===== */
+[data-system="skeletal"] .organ,
+[data-system="skeletal"] .organ-line { stroke: var(--c-skeletal); --sys-color: var(--c-skeletal); }
+[data-system="muscular"] .organ { stroke: var(--c-muscular); --sys-color: var(--c-muscular); }
+[data-system="circulatory"] .organ { stroke: var(--c-circulatory); --sys-color: var(--c-circulatory); }
+[data-system="digestive"] .organ,
+[data-system="digestive"] .organ-tube { stroke: var(--c-digestive); --sys-color: var(--c-digestive); }
+[data-system="nervous"] .organ { stroke: var(--c-nervous); --sys-color: var(--c-nervous); }
+[data-system="endocrine"] .organ { stroke: var(--c-endocrine); --sys-color: var(--c-endocrine); }
+[data-system="respiratory"] .organ,
+[data-system="respiratory"] .organ-tube,
+[data-system="respiratory"] .organ-line { stroke: var(--c-respiratory); --sys-color: var(--c-respiratory); }
+[data-system="immune"] .organ { stroke: var(--c-immune); --sys-color: var(--c-immune); }
+[data-system="integumentary"] .organ { stroke: var(--c-integumentary); --sys-color: var(--c-integumentary); }
+
+/* ===== Tooltip for organ labels ===== */
+.organ-tooltip {
+  position: fixed;
+  background: #1a1e30;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  pointer-events: none;
+  z-index: 200;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.organ-tooltip.show { opacity: 1; }
+
+/* ===== Info Panel ===== */
+.info-panel {
+  padding: 28px;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+.panel-default {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 60vh; text-align: center;
+}
+.panel-icon { font-size: 2.8rem; margin-bottom: 14px; opacity: 0.4; }
+.panel-default h2 { font-size: 1.2rem; color: var(--text-dim); margin-bottom: 6px; }
+.panel-default p { font-size: 0.85rem; color: var(--text-dim); opacity: 0.5; line-height: 1.6; }
+
+.quick-stats { display: flex; gap: 14px; margin-top: 28px; }
+.stat-card {
+  background: var(--bg-card-solid); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 22px; text-align: center;
+}
+.stat-num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 0.72rem; color: var(--text-dim); margin-top: 3px; }
+
+.hidden { display: none !important; }
+
+.panel-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.panel-back {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  font-size: 1rem; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.panel-back:hover { background: var(--accent); color: #fff; }
+.panel-title { font-size: 1.3rem; font-weight: 700; }
+.panel-category {
+  font-size: 0.72rem; color: var(--accent);
+  background: var(--accent-glow); padding: 2px 10px; border-radius: 10px;
+}
+.panel-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 18px; }
+
+/* Tabs */
+.panel-tabs { display: flex; gap: 2px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.tab-btn {
+  background: transparent; border: none; color: var(--text-dim);
+  padding: 9px 14px; font-size: 0.82rem; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Nutrient cards */
+.nutrient-card {
+  background: var(--bg-card-solid); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+  cursor: pointer; transition: all 0.2s;
+}
+.nutrient-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.nutrient-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.nutrient-name { font-weight: 600; font-size: 0.95rem; }
+.nutrient-name-en { font-size: 0.72rem; color: var(--text-dim); margin-left: 6px; }
+.priority-badge { font-size: 0.68rem; padding: 2px 9px; border-radius: 10px; font-weight: 600; }
+.priority-high { background: rgba(74,222,128,0.12); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+.priority-medium { background: rgba(250,204,21,0.1); color: #facc15; border: 1px solid rgba(250,204,21,0.25); }
+.nutrient-rationale { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
+
+.nutrient-detail { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: none; }
+.nutrient-card.expanded .nutrient-detail { display: block; }
+.detail-row { display: flex; gap: 8px; margin-bottom: 6px; font-size: 0.8rem; }
+.detail-label { color: var(--accent); min-width: 65px; flex-shrink: 0; font-weight: 500; }
+.detail-value { color: var(--text-dim); line-height: 1.5; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tag { font-size: 0.68rem; padding: 2px 8px; border-radius: 10px; background: var(--surface); color: var(--text-dim); border: 1px solid var(--border); }
+.tag.synergy { color: #4ade80; border-color: rgba(74,222,128,0.25); }
+.tag.antagonist { color: #f87171; border-color: rgba(248,113,113,0.25); }
+
+.additional-section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.additional-title { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 10px; font-weight: 600; }
+.additional-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 9px 12px; background: var(--surface); border-radius: var(--radius-sm); margin-bottom: 6px; font-size: 0.8rem;
+}
+.additional-name { font-weight: 600; }
+.additional-dose { color: var(--accent); font-size: 0.72rem; }
+.additional-note { color: var(--text-dim); font-size: 0.72rem; margin-top: 2px; }
+
+.check-tests { margin-top: 14px; padding: 12px; background: rgba(250,204,21,0.05); border: 1px solid rgba(250,204,21,0.15); border-radius: var(--radius); }
+.check-tests-title { font-size: 0.8rem; font-weight: 600; color: #facc15; margin-bottom: 6px; }
+.check-tests-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.check-tag { font-size: 0.7rem; padding: 2px 9px; border-radius: 10px; background: rgba(250,204,21,0.08); color: #facc15; border: 1px solid rgba(250,204,21,0.2); }
+
+/* Study cards */
+.study-card { background: var(--bg-card-solid); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+.study-card:hover { border-color: var(--accent); }
+.study-title { font-weight: 600; font-size: 0.88rem; line-height: 1.4; }
+.study-meta { font-size: 0.72rem; color: var(--text-dim); margin-top: 3px; }
+.study-journal { color: #a78bfa; }
+.study-summary { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; margin-top: 6px; }
+.study-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 0.75rem; color: var(--accent); text-decoration: none; }
+.study-link:hover { opacity: 0.8; }
+
+/* External links */
+.link-group { margin-bottom: 18px; }
+.link-group-title { font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+.ext-link {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 12px; background: var(--bg-card-solid); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); margin-bottom: 5px; text-decoration: none;
+  color: var(--text); font-size: 0.8rem; transition: all 0.2s;
+}
+.ext-link:hover { border-color: var(--accent); }
+.ext-link-icon {
+  width: 26px; height: 26px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+}
+.icon-healthkr { background: #1a5276; color: #7fb3d8; }
+.icon-pubmed { background: #1b3a1b; color: #66bb6a; }
+.icon-nih { background: #4a1942; color: #ce93d8; }
+.icon-examine { background: #3e2723; color: #ffab91; }
+.icon-mfds { background: #263238; color: #80cbc4; }
+.icon-cochrane { background: #311b92; color: #b39ddb; }
+.ext-link-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ext-link-arrow { color: var(--text-dim); font-size: 0.85rem; flex-shrink: 0; }
+
+/* ===== Animations ===== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.panel-content:not(.hidden) { animation: fadeIn 0.3s ease; }
+.nutrient-card { animation: fadeIn 0.25s ease backwards; }
+.nutrient-card:nth-child(1) { animation-delay: 0.02s; }
+.nutrient-card:nth-child(2) { animation-delay: 0.05s; }
+.nutrient-card:nth-child(3) { animation-delay: 0.08s; }
+.nutrient-card:nth-child(4) { animation-delay: 0.11s; }
+.nutrient-card:nth-child(5) { animation-delay: 0.14s; }
+
+@keyframes pulse-organ {
+  0%, 100% { filter: url(#glow); opacity: 1; }
+  50% { filter: url(#glow-pulse); opacity: 0.92; }
+}
+.organ.active { animation: pulse-organ 2.5s ease-in-out infinite; }
+
+/* Vessel pulse animation (heartbeat effect for circulatory) */
+@keyframes vessel-pulse {
+  0%, 100% { stroke-width: 3; opacity: 0.8; }
+  15% { stroke-width: 3.8; opacity: 1; }
+  30% { stroke-width: 3; opacity: 0.8; }
+}
+
+/* Layer transition enhancement */
+.body-layer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.body-layer.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.body-layer.preview {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* === Per-System Ambient Effects === */
+/* Skeletal: subtle bone texture glow */
+[data-system="skeletal"] .organ-vital {
+  fill: url(#boneGrad);
+}
+
+/* Muscular: fiber-like depth */
+[data-system="muscular"] .organ-vital {
+  fill: url(#muscleGrad);
+}
+
+/* Circulatory: heart has special gradient + vessels pulse */
+[data-system="circulatory"] .organ-vital {
+  fill: url(#heartGrad);
+}
+
+/* Nervous: brain has gradient overlay */
+[data-system="nervous"] .organ-vital {
+  fill: url(#brainGrad);
+}
+
+/* Respiratory: lung transparency */
+[data-system="respiratory"] .organ-vital {
+  fill: url(#lungGrad);
+}
+
+/* Digestive: organ depth */
+[data-system="digestive"] .organ-vital {
+  fill: url(#stomachGrad);
+}
+
+/* Stroke-width hierarchy: major organs thicker */
+.organ-vital { stroke-width: 2.2; }
+.organ-vital:hover { stroke-width: 3.2; }
+
+/* General label enhancements for cross-section text */
+.cross-section-inset text {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 920px) {
+  .main { grid-template-columns: 1fr; }
+  .body-section { position: relative; height: auto; min-height: 550px; border-right: none; border-bottom: 1px solid var(--border); }
+  .info-panel { max-height: none; }
+}
+@media (max-width: 500px) {
+  .header { padding: 10px 14px; }
+  .system-bar { gap: 3px; padding: 8px 10px; }
+  .sys-btn { padding: 4px 7px; font-size: 0.65rem; }
+  .sys-btn .sys-icon { font-size: 0.75rem; }
+  .info-panel { padding: 16px 12px; }
+  .quick-stats { flex-direction: column; gap: 6px; }
+}

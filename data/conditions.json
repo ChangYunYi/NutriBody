@@ -1,0 +1,340 @@
+{
+  "category": "질환/증상별 영양제 가이드",
+  "description": "주요 질환 및 증상에 대한 영양학적 접근. 이 정보는 의학적 치료를 대체하지 않으며 보조적 참고 자료임",
+  "disclaimer": "본 데이터는 학술 자료를 기반으로 한 참고 정보이며, 의학적 진단이나 처방을 대체하지 않습니다. 질환 치료는 반드시 전문 의료인과 상담하세요.",
+  "external_references_note": "각 condition의 recommended_nutrients[].nutrient_id로 references.json의 landmark_studies 및 search_queries와 매칭. condition_id로 관련 논문 필터링 가능",
+  "condition_pubmed_queries": {
+    "fatigue": ["chronic fatigue nutritional deficiency", "iron deficiency fatigue non-anemic", "vitamin D deficiency fatigue"],
+    "insomnia": ["magnesium glycinate insomnia", "L-theanine sleep quality", "melatonin sleep onset latency"],
+    "osteoporosis": ["calcium vitamin D bone mineral density meta-analysis", "vitamin K2 MK-7 osteoporosis", "postmenopausal osteoporosis supplementation"],
+    "joint_pain": ["UC-II undenatured collagen osteoarthritis", "glucosamine chondroitin GAIT", "curcumin osteoarthritis NSAIDs"],
+    "cardiovascular": ["omega-3 cardiovascular REDUCE-IT VITAL", "CoQ10 heart failure", "nattokinase fibrinolysis"],
+    "diabetes_support": ["chromium picolinate insulin sensitivity", "magnesium diabetes type 2 meta-analysis", "berberine metformin comparison"],
+    "liver_health": ["silymarin NAFLD non-alcoholic fatty liver", "NAC liver protection glutathione", "UDCA cholestasis"],
+    "eye_health": ["AREDS2 lutein zeaxanthin AMD", "astaxanthin eye fatigue accommodation", "omega-3 DHA dry eye"],
+    "immune_health": ["vitamin D respiratory infection BMJ meta-analysis", "zinc lozenge common cold", "vitamin C immune function review"],
+    "skin_health": ["oral collagen peptide skin aging", "vitamin C collagen synthesis skin", "hyaluronic acid oral skin hydration"],
+    "hair_loss": ["iron deficiency hair loss ferritin", "vitamin D alopecia", "biotin hair nail review"],
+    "mental_health": ["EPA omega-3 depression meta-analysis", "magnesium anxiety", "SAMe depression clinical trial"],
+    "gut_health": ["probiotics antibiotic diarrhea Cochrane", "L-glutamine intestinal permeability", "butyrate colonic health"],
+    "pms": ["magnesium vitamin B6 PMS", "calcium premenstrual syndrome", "vitex agnus-castus PMS"],
+    "cognitive_health": ["DHA cognitive function aging", "phosphatidylserine memory", "Bacopa monnieri cognitive meta-analysis"],
+    "thyroid": ["selenium autoimmune thyroiditis Hashimoto", "iodine thyroid function", "myo-inositol selenium thyroid"]
+  },
+  "conditions": [
+    {
+      "id": "fatigue",
+      "name_ko": "만성 피로",
+      "name_en": "Chronic Fatigue",
+      "category": "일반 증상",
+      "description": "6개월 이상 지속되는 피로감으로 일상생활에 지장을 주는 상태",
+      "common_nutritional_deficiencies": ["비타민D", "비타민B12", "철분", "마그네슘", "비타민B1"],
+      "recommended_nutrients": [
+        {"nutrient_id": "vitB1", "priority": "high", "rationale": "에너지 대사 핵심 보조효소, 탄수화물 대사"},
+        {"nutrient_id": "vitB12", "priority": "high", "rationale": "적혈구 생성, 신경 기능, 에너지 대사"},
+        {"nutrient_id": "iron", "priority": "high", "rationale": "산소 운반, 페리틴 20 이하면 피로의 주요 원인"},
+        {"nutrient_id": "vitD", "priority": "high", "rationale": "비타민D 결핍 시 피로감 유의하게 증가"},
+        {"nutrient_id": "magnesium", "priority": "medium", "rationale": "ATP 생산, 300+ 효소 반응"},
+        {"nutrient_id": "coq10", "priority": "medium", "rationale": "미토콘드리아 에너지 생산"},
+        {"nutrient_id": "carnitine", "priority": "medium", "rationale": "지방산 β-산화, 에너지 대사"}
+      ],
+      "check_tests": ["CBC(전혈구검사)", "페리틴", "25(OH)D", "비타민B12", "TSH(갑상선)", "혈당/HbA1c", "간기능검사"],
+      "lifestyle_tips": ["수면 위생 개선", "규칙적 운동", "스트레스 관리", "균형 잡힌 식사"]
+    },
+    {
+      "id": "insomnia",
+      "name_ko": "불면증/수면 장애",
+      "name_en": "Insomnia / Sleep Disorders",
+      "category": "신경/정신",
+      "description": "잠들기 어렵거나, 자주 깨거나, 수면의 질이 낮은 상태",
+      "recommended_nutrients": [
+        {"nutrient_id": "magnesium", "priority": "high", "rationale": "NMDA 수용체 차단, GABA 활성화, 근이완 → 글리시네이트 형태 선호"},
+        {"nutrient_id": "theanine", "priority": "high", "rationale": "알파파 증가, GABA/세로토닌 증가, 이완된 각성 상태"},
+        {"nutrient_id": "glycine", "priority": "medium", "rationale": "시상하부 체온 저하, 수면 질 개선 (3g 취침 전)"},
+        {"nutrient_id": "tryptophan", "priority": "medium", "rationale": "세로토닌→멜라토닌 전환, 수면 유도"}
+      ],
+      "additional_supplements": [
+        {"name": "멜라토닌", "dose": "0.5-3mg 취침 30분 전", "note": "시차적응, 수면 위상 조절에 효과적"},
+        {"name": "발레리안 추출물", "dose": "300-600mg", "note": "GABA 분해 억제"},
+        {"name": "감마아미노부티르산(GABA)", "dose": "100-300mg", "note": "직접적 억제성 신경전달물질"}
+      ]
+    },
+    {
+      "id": "osteoporosis",
+      "name_ko": "골다공증/골감소증",
+      "name_en": "Osteoporosis / Osteopenia",
+      "category": "근골격계",
+      "description": "골밀도가 감소하여 골절 위험이 증가한 상태. T-score -1.0 이하 골감소, -2.5 이하 골다공증",
+      "recommended_nutrients": [
+        {"nutrient_id": "calcium", "priority": "high", "rationale": "뼈의 주요 구성 무기질. 1일 1000mg 목표 (식이+보충)"},
+        {"nutrient_id": "vitD", "priority": "high", "rationale": "칼슘 흡수 필수. 혈중 30ng/mL 이상 유지"},
+        {"nutrient_id": "vitK", "priority": "high", "rationale": "K2 MK-7: 오스테오칼신 활성화, 칼슘을 뼈로 유도"},
+        {"nutrient_id": "magnesium", "priority": "medium", "rationale": "뼈의 구성요소, 비타민D 활성화 보조"},
+        {"nutrient_id": "collagen", "priority": "medium", "rationale": "뼈 유기질(콜라겐)의 구조적 지지"}
+      ],
+      "additional_supplements": [
+        {"name": "보론(붕소)", "dose": "3-6mg", "note": "칼슘/마그네슘 보존, 비타민D 반감기 연장"},
+        {"name": "실리콘", "dose": "5-10mg", "note": "콜라겐 교차결합 보조"},
+        {"name": "MBP(유단백추출물)", "dose": "40mg", "note": "조골세포 촉진, 파골세포 억제 (건강기능식품 인정)"}
+      ],
+      "risk_factors": ["폐경 후 여성", "칼슘/비타민D 부족", "좌식생활", "스테로이드 장기 사용", "과도한 알코올/카페인", "흡연", "저체중"]
+    },
+    {
+      "id": "joint_pain",
+      "name_ko": "관절 건강/퇴행성 관절염",
+      "name_en": "Joint Health / Osteoarthritis",
+      "category": "근골격계",
+      "description": "관절 연골의 퇴행성 변화로 인한 통증, 강직, 운동 제한",
+      "recommended_nutrients": [
+        {"nutrient_id": "glucosamine", "priority": "high", "rationale": "연골 구성요소(글리코사미노글리칸) 합성 자극"},
+        {"nutrient_id": "collagen", "priority": "high", "rationale": "UC-II 40mg: 경구 면역관용으로 연골 파괴 억제"},
+        {"nutrient_id": "omega3", "priority": "medium", "rationale": "항염증 (EPA 중심, 2g+/일)"},
+        {"nutrient_id": "curcumin", "priority": "medium", "rationale": "NF-κB, COX-2 억제 항염"}
+      ],
+      "additional_supplements": [
+        {"name": "MSM(메틸설포닐메탄)", "dose": "1500-3000mg", "note": "항염, 황 공급(결합조직)"},
+        {"name": "보스웰리아", "dose": "300-400mg", "note": "5-LOX 억제, 관절 항염"},
+        {"name": "히알루론산(경구)", "dose": "200mg", "note": "활액 성분, 관절 윤활"},
+        {"name": "SAMe", "dose": "600-1200mg", "note": "연골세포 프로테오글리칸 합성 촉진"}
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "name_ko": "심혈관 건강",
+      "name_en": "Cardiovascular Health",
+      "category": "심혈관",
+      "description": "고혈압, 고지혈증, 동맥경화 등 심혈관 위험인자 관리",
+      "recommended_nutrients": [
+        {"nutrient_id": "omega3", "priority": "high", "rationale": "중성지방 감소, 항혈전, 항부정맥"},
+        {"nutrient_id": "coq10", "priority": "high", "rationale": "심근 에너지, 혈압 감소 보조, 스타틴 부작용 완화"},
+        {"nutrient_id": "magnesium", "priority": "medium", "rationale": "혈관 이완, 혈압 조절, 부정맥 예방"},
+        {"nutrient_id": "vitK", "priority": "medium", "rationale": "K2: 혈관 석회화 억제 (MGP 활성화)"}
+      ],
+      "additional_supplements": [
+        {"name": "나토키나제", "dose": "2000 FU", "note": "혈전 용해 효소, 혈류 개선"},
+        {"name": "홍국(모나콜린K)", "dose": "모나콜린K 10mg", "note": "LDL 콜레스테롤 감소 (천연 스타틴 유사)"},
+        {"name": "베르베린", "dose": "500-1500mg", "note": "LDL 감소, 혈당 조절, AMPK 활성화"},
+        {"name": "피크노제놀(소나무껍질추출물)", "dose": "100-200mg", "note": "혈관 내피 기능, 항산화"}
+      ]
+    },
+    {
+      "id": "diabetes_support",
+      "name_ko": "혈당 관리/인슐린 저항성",
+      "name_en": "Blood Sugar Management / Insulin Resistance",
+      "category": "대사",
+      "description": "제2형 당뇨 또는 전당뇨(인슐린 저항성) 상태의 영양 보조",
+      "recommended_nutrients": [
+        {"nutrient_id": "magnesium", "priority": "high", "rationale": "인슐린 수용체 신호전달 보조, 인슐린 감수성 향상"},
+        {"nutrient_id": "chromium", "priority": "high", "rationale": "인슐린 작용 보조, 크로모듈린 활성"},
+        {"nutrient_id": "vitD", "priority": "medium", "rationale": "인슐린 분비 조절, 인슐린 감수성"},
+        {"nutrient_id": "zinc", "priority": "medium", "rationale": "인슐린 저장·분비, 인슐린 신호전달"},
+        {"nutrient_id": "vitB1", "priority": "medium", "rationale": "벤포티아민: AGEs 형성 억제, 당독성 경로 차단"}
+      ],
+      "additional_supplements": [
+        {"name": "알파리포산(ALA)", "dose": "300-600mg", "note": "인슐린 감수성, 당뇨병성 신경병증"},
+        {"name": "베르베린", "dose": "500-1500mg", "note": "AMPK 활성화, 메트포르민 유사 작용"},
+        {"name": "계피 추출물", "dose": "250-500mg", "note": "인슐린 감수성 개선(연구 혼재)"},
+        {"name": "이노시톨(미오이노시톨)", "dose": "2-4g", "note": "인슐린 신호전달 2차 전달자"}
+      ]
+    },
+    {
+      "id": "liver_health",
+      "name_ko": "간 건강",
+      "name_en": "Liver Health",
+      "category": "소화기",
+      "description": "지방간, 알코올성 간질환, 약물성 간손상 등의 간 기능 보조",
+      "recommended_nutrients": [
+        {"nutrient_id": "milk_thistle", "priority": "high", "rationale": "실리마린: 간세포막 보호, 글루타치온 증가, 항섬유화"},
+        {"nutrient_id": "nac", "priority": "high", "rationale": "글루타치온 전구체, 아세트아미노펜 해독, 간 보호"}
+      ],
+      "additional_supplements": [
+        {"name": "UDCA(우르소데옥시콜산)", "dose": "처방에 따라", "note": "담즙 흐름 개선, 간세포 보호 (의약품)"},
+        {"name": "포스파티딜콜린(레시틴)", "dose": "900-1200mg", "note": "간세포막 수복, 지방간 개선"},
+        {"name": "비타민B 복합체", "dose": "고함량", "note": "간 대사 효소 보조, 알코올에 의한 소모 보충"},
+        {"name": "타우린", "dose": "1000-2000mg", "note": "담즙산 결합, 간 해독 보조"},
+        {"name": "글루타치온(리포좀)", "dose": "250mg", "note": "직접적 항산화, Phase II 해독"}
+      ]
+    },
+    {
+      "id": "eye_health",
+      "name_ko": "눈 건강",
+      "name_en": "Eye Health",
+      "category": "감각기관",
+      "description": "황반변성, 백내장, 안구건조증, 디지털 눈 피로 등",
+      "recommended_nutrients": [
+        {"nutrient_id": "lutein", "priority": "high", "rationale": "황반 색소, 청색광 필터, AREDS2 근거"},
+        {"nutrient_id": "vitA", "priority": "high", "rationale": "로돕신 합성, 야맹증 예방, 각막 건강"},
+        {"nutrient_id": "omega3", "priority": "medium", "rationale": "DHA: 망막 구성, 안구건조증 개선"},
+        {"nutrient_id": "zinc", "priority": "medium", "rationale": "비타민A 대사 보조, 망막 기능 (AREDS2)"},
+        {"nutrient_id": "vitC", "priority": "medium", "rationale": "수정체 항산화, 백내장 예방"}
+      ],
+      "additional_supplements": [
+        {"name": "아스타잔틴", "dose": "4-12mg", "note": "모양체근 피로 감소, 혈류 개선"},
+        {"name": "빌베리 추출물", "dose": "80-160mg (안토시아닌 36%)", "note": "로돕신 재합성, 야간 시력"},
+        {"name": "지아잔틴", "dose": "2-4mg", "note": "황반 중심부 보호 (루테인과 함께)"}
+      ]
+    },
+    {
+      "id": "immune_health",
+      "name_ko": "면역력 강화",
+      "name_en": "Immune Support",
+      "category": "면역",
+      "description": "감기, 독감 등 감염 예방 및 면역 기능 최적화",
+      "recommended_nutrients": [
+        {"nutrient_id": "vitC", "priority": "high", "rationale": "백혈구 기능, 인터페론 생산, 감기 기간 단축"},
+        {"nutrient_id": "vitD", "priority": "high", "rationale": "카텔리시딘/디펜신 생산, 호흡기 감염 예방"},
+        {"nutrient_id": "zinc", "priority": "high", "rationale": "T세포 분화, NK세포 활성, 로젠지로 감기 기간 단축"},
+        {"nutrient_id": "selenium", "priority": "medium", "rationale": "면역세포 기능, 바이러스 변이 억제"},
+        {"nutrient_id": "probiotics", "priority": "medium", "rationale": "장 면역(GALT), IgA 분비, Treg 조절"}
+      ],
+      "additional_supplements": [
+        {"name": "엘더베리(삼부커스)", "dose": "500-1000mg", "note": "항바이러스, 사이토카인 조절"},
+        {"name": "에키네시아", "dose": "300-500mg", "note": "면역 자극, 초기 감기 증상"},
+        {"name": "베타글루칸", "dose": "250-500mg", "note": "선천면역 활성화(대식세포, NK세포)"},
+        {"name": "라토페린", "dose": "200-300mg", "note": "항균, 항바이러스, 철분 조절"}
+      ]
+    },
+    {
+      "id": "skin_health",
+      "name_ko": "피부 건강",
+      "name_en": "Skin Health",
+      "category": "피부",
+      "description": "피부 노화, 여드름, 건조, 탄력 저하 등",
+      "recommended_nutrients": [
+        {"nutrient_id": "vitC", "priority": "high", "rationale": "콜라겐 합성, 멜라닌 억제, 항산화"},
+        {"nutrient_id": "collagen", "priority": "high", "rationale": "피부 탄력 및 수분 유지 (2.5-10g/일)"},
+        {"nutrient_id": "vitE", "priority": "medium", "rationale": "지질과산화 억제, UV 보호"},
+        {"nutrient_id": "zinc", "priority": "medium", "rationale": "피부 재생, 여드름 개선, 항염"},
+        {"nutrient_id": "vitA", "priority": "medium", "rationale": "상피세포 분화, 여드름 치료(레티노이드)"},
+        {"nutrient_id": "omega3", "priority": "medium", "rationale": "피부 장벽, 항염증, 건조 개선"}
+      ],
+      "additional_supplements": [
+        {"name": "히알루론산(경구)", "dose": "120-240mg", "note": "피부 수분 유지"},
+        {"name": "세라마이드(식물성)", "dose": "40mg", "note": "피부 장벽 강화"},
+        {"name": "아스타잔틴", "dose": "4-12mg", "note": "UV 보호, 주름 감소"},
+        {"name": "MSM", "dose": "1000-3000mg", "note": "케라틴/콜라겐 합성 보조 (황 공급)"}
+      ]
+    },
+    {
+      "id": "hair_loss",
+      "name_ko": "탈모/모발 건강",
+      "name_en": "Hair Loss / Hair Health",
+      "category": "피부/모발",
+      "description": "휴지기 탈모, 영양 결핍성 탈모, 모발 약화",
+      "recommended_nutrients": [
+        {"nutrient_id": "iron", "priority": "high", "rationale": "페리틴 70+ 유지 목표, 모낭 세포 분열에 필수"},
+        {"nutrient_id": "vitD", "priority": "high", "rationale": "모낭 주기 조절, 결핍 시 탈모 연관"},
+        {"nutrient_id": "zinc", "priority": "high", "rationale": "케라틴 합성, 모낭 세포 분화"},
+        {"nutrient_id": "vitB7", "priority": "medium", "rationale": "비오틴: 케라틴 합성 보조"},
+        {"nutrient_id": "vitB12", "priority": "medium", "rationale": "적혈구 → 모낭 산소 공급"}
+      ],
+      "additional_supplements": [
+        {"name": "소팔메토", "dose": "320mg", "note": "5α-환원효소 억제 (DHT 감소, 남성형 탈모)"},
+        {"name": "L-시스테인/L-메티오닌", "dose": "500mg", "note": "케라틴 구성 황 아미노산"},
+        {"name": "맥주효모(Brewer's yeast)", "dose": "500mg", "note": "B군, 아미노산, 미네랄 복합"},
+        {"name": "MSM", "dose": "1000mg", "note": "황 공급, 케라틴 합성"}
+      ],
+      "check_tests": ["페리틴", "25(OH)D", "아연", "TSH/T3/T4", "비타민B12", "엽산"]
+    },
+    {
+      "id": "mental_health",
+      "name_ko": "정신건강/우울/불안",
+      "name_en": "Mental Health / Depression / Anxiety",
+      "category": "신경/정신",
+      "description": "경도 우울, 불안, 스트레스 관련 증상의 영양적 접근",
+      "recommended_nutrients": [
+        {"nutrient_id": "omega3", "priority": "high", "rationale": "EPA 1-2g/일: 항염증, 신경막 유동성, 세로토닌 수용체 기능"},
+        {"nutrient_id": "vitD", "priority": "high", "rationale": "뇌 세로토닌 합성 조절, 결핍 시 우울 위험 증가"},
+        {"nutrient_id": "magnesium", "priority": "high", "rationale": "NMDA 수용체 조절, GABA 증가, 코르티솔 조절"},
+        {"nutrient_id": "vitB6", "priority": "medium", "rationale": "세로토닌, 도파민, GABA 합성 보조효소"},
+        {"nutrient_id": "vitB12", "priority": "medium", "rationale": "신경 수초 유지, 호모시스테인 대사"},
+        {"nutrient_id": "vitB9", "priority": "medium", "rationale": "메틸엽산: SAMe 합성, 신경전달물질 메틸화"}
+      ],
+      "additional_supplements": [
+        {"name": "SAMe(S-아데노실메티오닌)", "dose": "400-1600mg", "note": "메틸 공여체, 항우울 효과(임상 근거)"},
+        {"name": "세인트존스워트", "dose": "900mg (0.3% 하이페리신)", "note": "경도-중등도 우울증 (약물 상호작용 주의!)"},
+        {"name": "L-테아닌", "dose": "200-400mg", "note": "불안 완화, 알파파 증가"},
+        {"name": "로디올라 로세아", "dose": "200-600mg", "note": "적응원, 스트레스 대응, 피로 감소"},
+        {"name": "아쉬와간다", "dose": "300-600mg (KSM-66)", "note": "코르티솔 감소, 불안 완화"}
+      ]
+    },
+    {
+      "id": "gut_health",
+      "name_ko": "장 건강/소화기",
+      "name_en": "Gut Health / Digestive",
+      "category": "소화기",
+      "description": "과민성 장증후군(IBS), 장누수, 소화 불량, 장내 미생물 불균형",
+      "recommended_nutrients": [
+        {"nutrient_id": "probiotics", "priority": "high", "rationale": "장내 미생물 균형 회복, 균주별 특이적 효과"},
+        {"nutrient_id": "glutamine", "priority": "high", "rationale": "장 상피세포 에너지원, 장벽 기능(Tight junction) 수복"}
+      ],
+      "additional_supplements": [
+        {"name": "프리바이오틱스(FOS/GOS/이눌린)", "dose": "5-10g", "note": "유익균 먹이, SCFA 생산 촉진"},
+        {"name": "아연 카르노신(ZnC/포라프라진크)", "dose": "75-150mg", "note": "위장 점막 보호, 위염/위궤양 보조"},
+        {"name": "소화효소", "dose": "식사와 함께", "note": "단백질분해효소, 리파제, 아밀라제 복합"},
+        {"name": "알로에 베라", "dose": "100-200mg (내엽 겔)", "note": "장 점막 진정, IBS 보조"},
+        {"name": "뷰티르산(부티레이트)", "dose": "300-600mg", "note": "대장 상피 에너지원, 항염, 장벽 강화"}
+      ]
+    },
+    {
+      "id": "pms",
+      "name_ko": "월경전 증후군(PMS)",
+      "name_en": "Premenstrual Syndrome",
+      "category": "여성건강",
+      "description": "월경 전 유방 통증, 부종, 기분 변화, 경련 등",
+      "recommended_nutrients": [
+        {"nutrient_id": "magnesium", "priority": "high", "rationale": "근경련 완화, 기분 조절, 수분 저류 감소"},
+        {"nutrient_id": "vitB6", "priority": "high", "rationale": "세로토닌 합성, 수분 저류 감소 (50-100mg)"},
+        {"nutrient_id": "calcium", "priority": "medium", "rationale": "PMS 증상 전반적 감소 (1200mg/일)"},
+        {"nutrient_id": "omega3", "priority": "medium", "rationale": "프로스타글란딘 조절, 경련/통증 감소"}
+      ],
+      "additional_supplements": [
+        {"name": "체이스트베리(비텍스)", "dose": "20-40mg", "note": "프로락틴 감소, 호르몬 균형"},
+        {"name": "감마리놀렌산(GLA, 달맞이꽃종자유)", "dose": "500-1000mg", "note": "항염증 프로스타글란딘 E1 합성"},
+        {"name": "철분", "dose": "필요 시", "note": "과다 월경 시 보충"},
+        {"name": "크릴오일", "dose": "1000mg", "note": "경련, 기분 변화 개선"}
+      ]
+    },
+    {
+      "id": "cognitive_health",
+      "name_ko": "인지 기능/뇌 건강",
+      "name_en": "Cognitive Function / Brain Health",
+      "category": "신경",
+      "description": "기억력, 집중력, 인지 기능 유지 및 퇴행 예방",
+      "recommended_nutrients": [
+        {"nutrient_id": "omega3", "priority": "high", "rationale": "DHA: 뇌 인지질 20%, 시냅스 유동성"},
+        {"nutrient_id": "vitB12", "priority": "high", "rationale": "신경 수초(미엘린) 합성, 호모시스테인 감소"},
+        {"nutrient_id": "vitB9", "priority": "medium", "rationale": "호모시스테인 대사, 뉴런 보호"},
+        {"nutrient_id": "vitE", "priority": "medium", "rationale": "뇌 지질과산화 보호 (알츠하이머 연구)"}
+      ],
+      "additional_supplements": [
+        {"name": "포스파티딜세린(PS)", "dose": "100-300mg", "note": "세포막 유동성, 인지 기능, 코르티솔 조절"},
+        {"name": "아세틸-L-카르니틴(ALCAR)", "dose": "1000-2000mg", "note": "뇌 에너지 대사, 아세틸콜린 합성 보조"},
+        {"name": "바코파(바코파 모니에리)", "dose": "300mg (50% 바코사이드)", "note": "기억력 개선, 아세틸콜린에스터라제 억제"},
+        {"name": "은행잎 추출물", "dose": "120-240mg (24% 글리코사이드)", "note": "뇌 혈류 개선, 항산화"},
+        {"name": "시티콜린(CDP-콜린)", "dose": "250-500mg", "note": "아세틸콜린 합성, 세포막 인지질 합성"},
+        {"name": "마그네슘 트레온산", "dose": "마그네슘 144mg", "note": "혈뇌장벽 통과, 시냅스 밀도 증가(Magtein)"}
+      ]
+    },
+    {
+      "id": "thyroid",
+      "name_ko": "갑상선 건강",
+      "name_en": "Thyroid Health",
+      "category": "내분비",
+      "description": "갑상선 기능 저하/항진, 하시모토 갑상선염, 그레이브스병 등",
+      "recommended_nutrients": [
+        {"nutrient_id": "selenium", "priority": "high", "rationale": "T4→T3 전환효소(DIO), GPx 항산화, 하시모토 TPO 항체 감소"},
+        {"nutrient_id": "iodine", "priority": "high", "rationale": "갑상선 호르몬 구성요소 (하시모토 환자는 과다 주의)"},
+        {"nutrient_id": "zinc", "priority": "medium", "rationale": "갑상선 호르몬 수용체 기능, T4→T3 전환 보조"},
+        {"nutrient_id": "iron", "priority": "medium", "rationale": "갑상선 퍼옥시다제(TPO) 활성에 철분 필요"},
+        {"nutrient_id": "vitD", "priority": "medium", "rationale": "자가면역 조절, 하시모토/그레이브스 연관"}
+      ],
+      "additional_supplements": [
+        {"name": "L-티로신", "dose": "500-1000mg", "note": "갑상선 호르몬 전구체 아미노산 (갑상선 기능 저하 시)"},
+        {"name": "아쉬와간다", "dose": "300-600mg", "note": "갑상선 기능 저하 시 T3/T4 상승 효과(연구중)"},
+        {"name": "미오이노시톨 + 셀레늄", "dose": "이노시톨 600mg + Se 83μg", "note": "하시모토 TSH 정상화, TPO 항체 감소 (연구)"}
+      ],
+      "caution": "갑상선 약물(레보티록신) 복용자는 칼슘, 철분, 아연 등과 4시간 간격 유지. 요오드 보충은 갑상선 질환 유형에 따라 다름"
+    }
+  ]
+}

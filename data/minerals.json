@@ -1,0 +1,567 @@
+{
+  "category": "미네랄",
+  "description": "체내 구조 형성, 효소 활성, 전해질 균형 등에 필수적인 무기질 영양소",
+  "external_references_note": "각 항목의 id를 references.json의 search_queries.nutrients[id]와 매칭하여 약학정보원/PubMed/NIH ODS 등 외부 링크 자동 생성",
+  "items": [
+    {
+      "id": "calcium",
+      "name_ko": "칼슘",
+      "name_en": "Calcium (Ca)",
+      "category": "다량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 800,
+        "adult_female": 800,
+        "pregnant": 1000,
+        "lactating": 1000,
+        "elderly_50_plus": 1000,
+        "children_1_5": 600,
+        "adolescent": 1000,
+        "upper_limit": 2500,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "골격 및 치아 형성·유지 (체내 칼슘 99%가 뼈에 저장)",
+        "근육 수축 (트로포닌C 결합)",
+        "신경 전달 (시냅스 소포 방출)",
+        "혈액 응고 (응고인자 IV)",
+        "세포 신호전달 (2차 전달자)",
+        "효소 활성화",
+        "혈압 조절"
+      ],
+      "mechanism": "PTH(부갑상선호르몬), 칼시토닌, 칼시트리올(활성 비타민D)에 의해 혈중 칼슘 농도가 정밀하게 조절(8.5-10.5 mg/dL). 뼈에서의 방출/저장, 장 흡수, 신장 재흡수를 통해 항상성 유지",
+      "absorption": {
+        "site": "소장(십이지장: 능동수송, 공장·회장: 수동확산)",
+        "enhancers": ["비타민 D (가장 중요)", "유당", "산성 환경", "카제인 포스포펩타이드(CPP)", "프락토올리고당"],
+        "inhibitors": ["수산(옥살산: 시금치)", "피틴산(곡류, 콩류)", "과다 인 섭취", "과다 나트륨", "카페인(약간)", "식이섬유(과다)"],
+        "bioavailability": "평균 25-35%, 탄산칼슘 ~40%, 구연산칼슘 ~45%"
+      },
+      "deficiency_symptoms": [
+        "골다공증 (골밀도 감소, 골절 위험)",
+        "골연화증/구루병",
+        "근경련, 손발 저림 (테타니)",
+        "치아 약화",
+        "혈압 상승",
+        "PMS 악화"
+      ],
+      "excess_symptoms": [
+        "고칼슘혈증 (구역, 변비, 혼란)",
+        "신결석 (칼슘 옥살레이트)",
+        "신장 기능 저하",
+        "밀크-알칼리 증후군",
+        "심혈관 석회화 위험 (과다 보충 시)"
+      ],
+      "food_sources": [
+        {"name": "우유", "amount_per_100g": "120 mg"},
+        {"name": "치즈(체다)", "amount_per_100g": "721 mg"},
+        {"name": "두부(응고제 사용)", "amount_per_100g": "350 mg"},
+        {"name": "멸치", "amount_per_100g": "509 mg"},
+        {"name": "케일", "amount_per_100g": "150 mg"},
+        {"name": "청경채", "amount_per_100g": "105 mg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 D (흡수 필수)", "비타민 K2 (뼈로 칼슘 유도)", "마그네슘 (뼈 건강 시너지, 1.5-2:1 비율)", "인 (적절한 비율 유지)"],
+        "antagonist": ["철분 (상호 흡수 방해, 분리 복용)", "아연 (상호 흡수 방해)", "갑상선 호르몬제 (분리 복용)", "비스포스포네이트 (분리 복용)", "테트라사이클린 (킬레이트 형성)"]
+      },
+      "related_conditions": [
+        "골다공증", "골연화증", "구루병", "고혈압", "PMS", "대장암 예방(연구중)", "비만(연구중)"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "식사 후, 1회 500mg 이하로 나누어 복용. 취침 전 복용 시 야간 골흡수 억제",
+      "popular_forms": [
+        {"name": "탄산칼슘", "calcium_content": "40%", "note": "위산 필요, 식사와 함께"},
+        {"name": "구연산칼슘", "calcium_content": "21%", "note": "위산 불필요, 공복 가능"},
+        {"name": "인산칼슘", "calcium_content": "38%", "note": ""},
+        {"name": "젖산칼슘", "calcium_content": "13%", "note": ""},
+        {"name": "해조칼슘", "calcium_content": "가변적", "note": "자연유래, 미량미네랄 포함"}
+      ]
+    },
+    {
+      "id": "magnesium",
+      "name_ko": "마그네슘",
+      "name_en": "Magnesium (Mg)",
+      "category": "다량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 350,
+        "adult_female": 280,
+        "pregnant": 320,
+        "lactating": 340,
+        "upper_limit": 350,
+        "upper_limit_note": "보충제 기준, 식품은 제한 없음",
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "300개 이상 효소 반응의 보조인자",
+        "ATP 안정화 (Mg-ATP 복합체)",
+        "근육 이완 (칼슘 길항)",
+        "신경 기능 조절 (NMDA 수용체 차단)",
+        "DNA/RNA 합성",
+        "혈압 조절 (혈관 이완)",
+        "혈당 조절 (인슐린 감수성)",
+        "뼈 건강 (골격에 50-60% 저장)",
+        "비타민 D 대사 활성화",
+        "전해질 균형 (칼륨, 칼슘 조절)"
+      ],
+      "mechanism": "Mg2+ 이온이 ATP의 인산기에 결합하여 키나제, ATPase 등의 효소 활성에 필수. NMDA 수용체를 전압 의존적으로 차단하여 과도한 흥분을 억제. 칼슘 채널 조절",
+      "absorption": {
+        "site": "소장(공장, 회장) 및 대장",
+        "enhancers": ["비타민 D", "프락토올리고당", "적절한 단백질 섭취"],
+        "inhibitors": ["과다 칼슘", "피틴산", "수산", "알코올", "PPI(장기사용)"],
+        "bioavailability": "흡수율 30-50%, 유기산 결합형이 더 높음"
+      },
+      "deficiency_symptoms": [
+        "근경련, 근육 떨림 (눈꺼풀 떨림 등)",
+        "불안, 초조, 수면 장애",
+        "두통, 편두통",
+        "피로감",
+        "심부정맥 (심실성 빈맥, Torsades de Pointes)",
+        "저칼슘혈증 (PTH 저항성)",
+        "저칼륨혈증 (신장 칼륨 소실)",
+        "인슐린 저항성",
+        "PMS 악화"
+      ],
+      "excess_symptoms": [
+        "설사 (가장 흔함, 산화마그네슘에서 특히)",
+        "구역, 복부 경련",
+        "극심한 과다: 저혈압, 호흡 억제, 심장 마비 (경구로는 거의 불가능)"
+      ],
+      "food_sources": [
+        {"name": "호박씨", "amount_per_100g": "550 mg"},
+        {"name": "아몬드", "amount_per_100g": "270 mg"},
+        {"name": "시금치", "amount_per_100g": "79 mg"},
+        {"name": "다크초콜릿(70%+)", "amount_per_100g": "228 mg"},
+        {"name": "현미", "amount_per_100g": "110 mg"},
+        {"name": "바나나", "amount_per_100g": "27 mg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 B6 (마그네슘 세포 내 흡수 촉진)", "비타민 D (상호 활성화)", "칼슘 (적절한 비율 1:1.5~2)", "타우린 (심장 기능 시너지)"],
+        "antagonist": ["칼슘 (고용량 시 상호 흡수 방해)", "철분 (흡수 방해)", "항생제(퀴놀론, 테트라사이클린 - 킬레이트)", "비스포스포네이트"]
+      },
+      "related_conditions": [
+        "편두통", "불면증", "근경련", "PMS", "고혈압", "제2형 당뇨", "골다공증", "심부정맥", "불안장애", "ADHD(연구중)", "변비(산화마그네슘)"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "저녁 식사 후 또는 취침 전 (이완 효과)",
+      "popular_forms": [
+        {"name": "산화마그네슘", "mg_content": "60%", "bioavailability": "낮음 (4%)", "note": "변비 해소에 활용"},
+        {"name": "구연산마그네슘", "mg_content": "16%", "bioavailability": "중간", "note": "범용적"},
+        {"name": "글리신산마그네슘(비스글리시네이트)", "mg_content": "14%", "bioavailability": "높음", "note": "수면, 이완에 선호"},
+        {"name": "트레온산마그네슘", "mg_content": "8%", "bioavailability": "높음", "note": "뇌 통과, 인지 기능"},
+        {"name": "타우린산마그네슘", "mg_content": "9%", "bioavailability": "높음", "note": "심장 건강"},
+        {"name": "말레산마그네슘", "mg_content": "6%", "bioavailability": "높음", "note": "에너지 대사"}
+      ],
+      "special_note": "한국인 마그네슘 섭취 부족률 약 50% 이상. 스트레스, 알코올, 가공식품 섭취가 마그네슘 소모를 증가시킴. 혈중 마그네슘 검사는 체내 총 마그네슘의 1%만 반영하므로 적혈구 마그네슘(RBC Mg) 검사가 더 정확"
+    },
+    {
+      "id": "iron",
+      "name_ko": "철분",
+      "name_en": "Iron (Fe)",
+      "category": "미량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 10,
+        "adult_female_premenopausal": 14,
+        "adult_female_postmenopausal": 8,
+        "pregnant": 24,
+        "lactating": 10,
+        "upper_limit": 45,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "산소 운반 (헤모글로빈의 핵심 구성)",
+        "산소 저장 (미오글로빈)",
+        "전자전달계 (시토크롬)",
+        "에너지 대사 (TCA 회로 효소)",
+        "DNA 합성 (리보뉴클레오티드 환원효소)",
+        "면역 기능 (호중구 기능, 림프구 증식)",
+        "신경전달물질 합성 (도파민, 세로토닌)"
+      ],
+      "mechanism": "Fe2+(환원형)과 Fe3+(산화형) 사이를 오가며 전자 전달. 헤모글로빈에서 O2 결합/방출. 체내 항상성: 헵시딘(hepcidin)이 페로포르틴을 통한 철분 흡수·방출을 조절",
+      "absorption": {
+        "site": "십이지장 및 상부 공장",
+        "form_heme": "헴철 (고기, 생선) → 직접 흡수, 흡수율 15-35%",
+        "form_nonheme": "비헴철 (식물) → Fe3+→Fe2+ 환원 후 흡수, 흡수율 2-20%",
+        "enhancers": ["비타민 C (가장 강력, Fe3+→Fe2+ 환원)", "헴철(고기인자)", "유기산(구연산, 젖산)", "프락토올리고당"],
+        "inhibitors": ["피틴산(곡류, 콩)", "폴리페놀(차, 커피, 와인)", "칼슘 (단기적)", "수산", "계란 노른자(포스비틴)"]
+      },
+      "deficiency_symptoms": [
+        "철결핍성 빈혈 (피로, 창백, 호흡곤란, 빈맥)",
+        "이식증 (얼음, 흙 등 이상한 것을 먹고 싶은 욕구)",
+        "숟가락 손톱 (오목 손톱, 코일로니키아)",
+        "하지불안증후군",
+        "인지 기능 저하, 집중력 감소",
+        "구각염, 설염",
+        "면역력 저하",
+        "탈모"
+      ],
+      "excess_symptoms": [
+        "급성 철분 중독 (소아: 구토, 혈변, 쇼크)",
+        "혈색소증/철분 과부하 (간섬유화, 간경변)",
+        "산화 스트레스 증가 (펜톤 반응)",
+        "심장 손상",
+        "관절 손상",
+        "당뇨 위험 증가"
+      ],
+      "food_sources": [
+        {"name": "소간", "amount_per_100g": "6.5 mg (헴철)"},
+        {"name": "소고기", "amount_per_100g": "2.6 mg (헴철)"},
+        {"name": "바지락", "amount_per_100g": "13.0 mg"},
+        {"name": "시금치(삶은)", "amount_per_100g": "2.7 mg (비헴철)"},
+        {"name": "렌틸콩", "amount_per_100g": "3.3 mg (비헴철)"},
+        {"name": "두부", "amount_per_100g": "5.4 mg (비헴철)"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 C (흡수율 2-6배 증가)", "비타민 A (철분 동원 보조)", "구리 (세룰로플라스민에 의한 Fe2+→Fe3+ 산화, 트랜스페린 결합)", "비타민 B2 (철분 대사 보조)"],
+        "antagonist": ["칼슘 (흡수 경쟁, 2시간 분리)", "아연 (흡수 경쟁)", "차/커피(탄닌, 식후 1시간 분리)", "PPI(위산 감소)", "유제품"]
+      },
+      "related_conditions": [
+        "철결핍성 빈혈", "임산부 빈혈", "하지불안증후군", "인지 기능 저하(소아/여성)", "만성 피로", "탈모"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "공복 또는 비타민C와 함께. 위장 불편 시 식사와 함께. 칼슘, 차, 유제품과 2시간 간격",
+      "popular_forms": [
+        {"name": "황산제일철", "fe_content": "20%", "note": "흡수 좋으나 위장 자극"},
+        {"name": "푸마르산철", "fe_content": "33%", "note": "위장 부작용 적음"},
+        {"name": "글루콘산철", "fe_content": "12%", "note": "부작용 적음, 흡수율 보통"},
+        {"name": "비스글리시네이트철(킬레이트)", "fe_content": "20%", "note": "위장 부작용 최소, 흡수율 높음"},
+        {"name": "리포좀 철분", "fe_content": "가변", "note": "위장 부작용 최소, 정맥주사와 유사 흡수"},
+        {"name": "철분 폴리말토스 복합체", "fe_content": "가변", "note": "서방형, 부작용 적음"}
+      ],
+      "special_note": "페리틴(ferritin) 검사로 체내 철분 저장량 확인. 목표: 남성 40-300 ng/mL, 여성 20-200 ng/mL. 폐경전 여성, 채식주의자, 임산부는 결핍 고위험군. 불필요한 철분 보충은 산화 스트레스 위험"
+    },
+    {
+      "id": "zinc",
+      "name_ko": "아연",
+      "name_en": "Zinc (Zn)",
+      "category": "미량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 10,
+        "adult_female": 8,
+        "pregnant": 10,
+        "lactating": 13,
+        "upper_limit": 35,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "300개+ 효소의 보조인자 (구조적·촉매적·조절적 역할)",
+        "면역 기능 (T세포 분화, NK세포 활성, 흉선 기능)",
+        "상처 치유 및 조직 수복",
+        "DNA 합성 및 세포 분열",
+        "단백질 합성",
+        "미각 및 후각 기능",
+        "성장 발달 (성장호르몬 분비, 성호르몬 합성)",
+        "항산화 (SOD의 구성요소, 메탈로티오네인)",
+        "인슐린 저장 및 분비",
+        "비타민 A 대사 (레티놀 결합단백질)"
+      ],
+      "mechanism": "아연 핑거(Zinc finger) 구조로 전사인자에 결합하여 유전자 발현 조절. 항산화효소 Cu/Zn-SOD의 구성 금속. 면역세포의 분화·증식·신호전달에 관여",
+      "deficiency_symptoms": [
+        "면역력 저하 (감기 잦음)",
+        "미각·후각 저하",
+        "상처 치유 지연",
+        "피부 병변 (여드름, 피부염)",
+        "탈모",
+        "성장 지연 (소아)",
+        "성기능 저하, 정자 감소",
+        "설사",
+        "야맹증 (비타민A 대사 장애)"
+      ],
+      "excess_symptoms": [
+        "구역, 구토, 복통, 설사 (공복 고용량 시)",
+        "구리 결핍 (장기 고용량 → 철적혈구 빈혈, 신경병증)",
+        "면역 기능 억제 (매우 고용량)",
+        "HDL 콜레스테롤 감소"
+      ],
+      "food_sources": [
+        {"name": "굴", "amount_per_100g": "78.6 mg"},
+        {"name": "소고기", "amount_per_100g": "4.8 mg"},
+        {"name": "호박씨", "amount_per_100g": "7.8 mg"},
+        {"name": "렌틸콩", "amount_per_100g": "3.3 mg"},
+        {"name": "캐슈넛", "amount_per_100g": "5.8 mg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 A (상호 대사 보조)", "비타민 B6 (아연 흡수 촉진)", "비타민 C (면역 시너지)"],
+        "antagonist": ["구리 (흡수 경쟁, Zn:Cu = 10-15:1 비율 유지)", "철분 (흡수 경쟁, 분리 복용)", "칼슘 (고용량 시)", "피틴산", "엽산(고용량이 아연 흡수 방해 가능)"]
+      },
+      "related_conditions": [
+        "면역 저하/감기", "여드름", "상처치유", "탈모", "남성 불임", "미각장애", "연령관련 황반변성(AREDS2)", "윌슨병(치료)", "설사(소아, 아연결핍)"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "식사 사이 또는 식사 후. 공복 시 구역 가능하므로 소량의 간식과 함께",
+      "popular_forms": [
+        {"name": "글루콘산아연", "zn_content": "14%", "note": "로젠지(감기)에 사용"},
+        {"name": "피콜린산아연", "zn_content": "21%", "note": "흡수율 높음"},
+        {"name": "비스글리시네이트아연(킬레이트)", "zn_content": "가변", "note": "위장 부작용 적음"},
+        {"name": "구연산아연", "zn_content": "34%", "note": ""},
+        {"name": "아세틸아연", "zn_content": "30%", "note": "일반적"},
+        {"name": "카르노신아연(ZnC)", "zn_content": "가변", "note": "위장 점막 보호"}
+      ],
+      "special_note": "혈청 아연 검사 시 식사·운동·채혈 시간에 영향받으므로 공복 아침 채혈 권장. 15mg 이상 장기 복용 시 구리 1-2mg 병행 권장"
+    },
+    {
+      "id": "selenium",
+      "name_ko": "셀레늄",
+      "name_en": "Selenium (Se)",
+      "category": "미량 미네랄",
+      "unit": "μg",
+      "rda": {
+        "adult": 60,
+        "pregnant": 65,
+        "lactating": 75,
+        "upper_limit": 400,
+        "unit": "μg/일"
+      },
+      "main_functions": [
+        "글루타치온 퍼옥시다제(GPx)의 핵심 구성 → 항산화",
+        "티오레독신 환원효소 → 산화환원 조절",
+        "갑상선 호르몬 대사 (요오도타이로닌 탈요오드효소 → T4→T3 전환)",
+        "면역 기능 강화",
+        "DNA 합성 및 수복",
+        "정자 생성 (셀레노프로틴 P)",
+        "중금속 해독 (수은, 카드뮴 결합)"
+      ],
+      "mechanism": "셀레노시스테인(21번째 아미노산) 형태로 셀레노단백질(25종)에 편입. GPx는 과산화수소와 지질 과산화물을 환원하여 세포를 산화 손상으로부터 보호",
+      "deficiency_symptoms": [
+        "케산병 (심근병증, 중국 케산 지역)",
+        "카신-벡병 (골관절병증)",
+        "갑상선 기능 저하 (T4→T3 전환 장애)",
+        "면역력 저하",
+        "인지 기능 저하",
+        "불임 (남성: 정자 운동성 저하)",
+        "근육 약화"
+      ],
+      "excess_symptoms": [
+        "셀레노시스(Selenosis): 마늘 냄새 호흡, 탈모, 손톱 변형",
+        "피부 발진",
+        "피로, 신경 손상",
+        "구역, 설사"
+      ],
+      "food_sources": [
+        {"name": "브라질너트", "amount_per_100g": "1917 μg (1-2알이면 충분)"},
+        {"name": "참치", "amount_per_100g": "90 μg"},
+        {"name": "소고기", "amount_per_100g": "30 μg"},
+        {"name": "달걀", "amount_per_100g": "30 μg"},
+        {"name": "현미", "amount_per_100g": "15 μg"}
+      ],
+      "interactions": {
+        "synergy": ["비타민 E (항산화 시너지: GPx와 비타민E가 상호보완)", "비타민 C (셀레늄 흡수 보조)", "요오드 (갑상선 기능에서 협력)"],
+        "antagonist": ["중금속(수은, 카드뮴 - 셀레늄과 결합하여 불활성화)", "고용량 비타민C (무기셀레늄 환원하여 흡수 방해 - 유기셀레늄은 영향 적음)"]
+      },
+      "related_conditions": [
+        "갑상선 질환(하시모토, 그레이브스)", "심혈관 건강", "암 예방(전립선 - 연구 혼재)", "면역 강화", "남성 불임", "바이러스 감염 저항성"
+      ],
+      "clinical_evidence_level": "A (갑상선), B (기타)",
+      "best_time_to_take": "식사 후",
+      "popular_forms": [
+        {"name": "셀레노메티오닌", "note": "유기형, 흡수율 높음(90%+), 체내 저장"},
+        {"name": "셀레노시스테인", "note": "유기형, 활성 셀레노단백질에 직접 편입"},
+        {"name": "셀레늄 효모", "note": "유기형 셀레노메티오닌 주성분"},
+        {"name": "아셀렌산나트륨(sodium selenite)", "note": "무기형, 흡수율 낮음, 저렴"}
+      ],
+      "special_note": "한국 토양은 셀레늄 함량이 비교적 낮아 식품 내 함량이 적을 수 있음. 브라질너트 1-2알로 일일 권장량 충족 가능하나 과다 섭취 주의"
+    },
+    {
+      "id": "iodine",
+      "name_ko": "요오드",
+      "name_en": "Iodine (I)",
+      "category": "미량 미네랄",
+      "unit": "μg",
+      "rda": {
+        "adult": 150,
+        "pregnant": 220,
+        "lactating": 290,
+        "upper_limit": 2400,
+        "unit": "μg/일"
+      },
+      "main_functions": [
+        "갑상선 호르몬 합성 (T3, T4의 핵심 구성요소)",
+        "기초대사율 조절",
+        "뇌 발달 (태아 및 영유아기 필수)",
+        "성장 발달",
+        "체온 조절"
+      ],
+      "deficiency_symptoms": [
+        "갑상선종 (갑상선 비대)",
+        "갑상선 기능 저하 (피로, 체중 증가, 추위 민감)",
+        "크레틴병 (태아 시기 결핍 → 지적 장애, 성장 지연)",
+        "인지 기능 저하"
+      ],
+      "food_sources": [
+        {"name": "다시마", "amount_per_100g": "약 1500-2500 μg"},
+        {"name": "미역", "amount_per_100g": "약 160 μg"},
+        {"name": "김", "amount_per_100g": "약 50-100 μg"},
+        {"name": "대구", "amount_per_100g": "99 μg"},
+        {"name": "요오드 첨가 소금", "amount_per_1g": "약 20-40 μg"}
+      ],
+      "interactions": {
+        "synergy": ["셀레늄 (갑상선 호르몬 대사에 필수)", "철분 (갑상선 퍼옥시다제 활성에 필요)", "비타민 A (갑상선 기능 보조)"],
+        "antagonist": ["고이트로겐(갑상선종 유발물질: 브라시카과 채소 생식, 콩류)"]
+      },
+      "related_conditions": [
+        "갑상선 기능 저하/항진", "갑상선종", "크레틴병", "유방 건강(연구중)"
+      ],
+      "clinical_evidence_level": "A",
+      "best_time_to_take": "식사 후",
+      "popular_forms": ["요오드화칼륨", "해조류 유래 요오드"],
+      "special_note": "한국인은 해조류 섭취가 많아 요오드 과다 섭취 우려도 있음. 하시모토 갑상선염 환자는 과다 섭취 주의"
+    },
+    {
+      "id": "chromium",
+      "name_ko": "크롬",
+      "name_en": "Chromium (Cr3+)",
+      "category": "미량 미네랄",
+      "unit": "μg",
+      "rda": {
+        "adult_male": 35,
+        "adult_female": 25,
+        "unit": "μg/일"
+      },
+      "main_functions": [
+        "인슐린 감수성 향상 (인슐린 수용체 활성 보조)",
+        "포도당 대사 촉진",
+        "지질 대사 조절",
+        "크로모듈린(LMWCr)의 구성요소"
+      ],
+      "deficiency_symptoms": [
+        "인슐린 저항성",
+        "내당능 장애",
+        "체중 증가",
+        "지질 대사 이상"
+      ],
+      "related_conditions": ["제2형 당뇨", "대사증후군", "체중 관리"],
+      "clinical_evidence_level": "B",
+      "popular_forms": ["크롬 피콜리네이트", "크롬 니코티네이트(GTF 크롬)"]
+    },
+    {
+      "id": "copper",
+      "name_ko": "구리",
+      "name_en": "Copper (Cu)",
+      "category": "미량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult": 0.8,
+        "upper_limit": 10,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "철분 대사 (세룰로플라스민 → Fe2+→Fe3+ 산화)",
+        "항산화 (Cu/Zn-SOD 구성)",
+        "결합조직 형성 (리실 산화효소 → 콜라겐/엘라스틴 교차결합)",
+        "에너지 대사 (시토크롬 c 산화효소)",
+        "신경전달물질 합성 (도파민-β-수산화효소)",
+        "멜라닌 합성 (티로시나제)"
+      ],
+      "deficiency_symptoms": [
+        "빈혈 (철분 이용 장애)",
+        "호중구 감소증",
+        "골다공증",
+        "신경 장애 (척수 변성)",
+        "색소 탈실 (피부, 머리카락)"
+      ],
+      "related_conditions": ["빈혈(철분 불응성)", "골다공증", "윌슨병(과다축적)", "멘케스병(결핍)"],
+      "clinical_evidence_level": "B",
+      "popular_forms": ["글루콘산구리", "구리 비스글리시네이트"],
+      "special_note": "아연 15mg+ 장기 복용 시 구리 1-2mg 병행 권장. Zn:Cu 비율 10-15:1 유지"
+    },
+    {
+      "id": "manganese",
+      "name_ko": "망간",
+      "name_en": "Manganese (Mn)",
+      "category": "미량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult_male": 4.0,
+        "adult_female": 3.5,
+        "upper_limit": 11,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "Mn-SOD (미토콘드리아 항산화)",
+        "골 형성 (글리코실트랜스페라제)",
+        "탄수화물 대사 (피루베이트 카르복실라제)",
+        "아미노산 대사",
+        "상처 치유"
+      ],
+      "related_conditions": ["골다공증", "관절염", "당뇨"],
+      "clinical_evidence_level": "C",
+      "popular_forms": ["글루콘산망간", "구연산망간", "킬레이트 망간"]
+    },
+    {
+      "id": "molybdenum",
+      "name_ko": "몰리브덴",
+      "name_en": "Molybdenum (Mo)",
+      "category": "미량 미네랄",
+      "unit": "μg",
+      "rda": {
+        "adult": 25,
+        "upper_limit": 600,
+        "unit": "μg/일"
+      },
+      "main_functions": [
+        "잔틴 산화효소 보조인자 (퓨린 대사 → 요산 생성)",
+        "아황산 산화효소 (아황산염 해독)",
+        "알데히드 산화효소"
+      ],
+      "related_conditions": ["아황산염 민감증", "통풍(과다 시 요산 증가 가능)"],
+      "clinical_evidence_level": "C"
+    },
+    {
+      "id": "potassium",
+      "name_ko": "칼륨",
+      "name_en": "Potassium (K)",
+      "category": "다량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult": 3500,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "세포 내 주요 양이온 (삼투압 조절)",
+        "신경 전달 (활동전위)",
+        "근육 수축 (심근 포함)",
+        "혈압 조절 (나트륨 배설 촉진)",
+        "산-염기 균형"
+      ],
+      "deficiency_symptoms": [
+        "근육 약화, 경련",
+        "심부정맥",
+        "변비",
+        "피로",
+        "혈압 상승"
+      ],
+      "food_sources": [
+        {"name": "바나나", "amount_per_100g": "358 mg"},
+        {"name": "고구마", "amount_per_100g": "337 mg"},
+        {"name": "아보카도", "amount_per_100g": "485 mg"},
+        {"name": "시금치", "amount_per_100g": "558 mg"}
+      ],
+      "related_conditions": ["고혈압", "심부정맥", "근경련", "뇌졸중 예방"],
+      "clinical_evidence_level": "A",
+      "special_note": "신장질환 환자는 칼륨 보충 전 반드시 의사 상담. ACE억제제, ARB, 칼륨보존이뇨제 복용자 주의"
+    },
+    {
+      "id": "phosphorus",
+      "name_ko": "인",
+      "name_en": "Phosphorus (P)",
+      "category": "다량 미네랄",
+      "unit": "mg",
+      "rda": {
+        "adult": 700,
+        "upper_limit": 3500,
+        "unit": "mg/일"
+      },
+      "main_functions": [
+        "뼈와 치아 형성 (하이드록시아파타이트)",
+        "ATP/ADP 구성 (에너지 대사)",
+        "DNA/RNA 구성 (인산 골격)",
+        "세포막 구성 (인지질)",
+        "산-염기 완충"
+      ],
+      "related_conditions": ["골다공증(과다 인 섭취 시)", "만성 신장질환"],
+      "clinical_evidence_level": "A",
+      "special_note": "현대인은 가공식품을 통해 인을 과다 섭취하는 경향. Ca:P 비율 1:1-1:2 유지 중요"
+    }
+  ]
+}

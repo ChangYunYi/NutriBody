@@ -1,0 +1,98 @@
+{
+  "project": "영양제 비교 및 질환 설명 웹앱",
+  "version": "1.0.0",
+  "last_updated": "2026-03-08",
+  "data_files": {
+    "vitamins": {
+      "path": "vitamins.json",
+      "description": "비타민 A, B1~B12, C, D, E, K 상세 데이터",
+      "item_count": 12,
+      "categories": ["지용성 비타민", "수용성 비타민"]
+    },
+    "minerals": {
+      "path": "minerals.json",
+      "description": "칼슘, 마그네슘, 철분, 아연, 셀레늄, 요오드, 크롬, 구리, 망간, 몰리브덴, 칼륨, 인",
+      "item_count": 12,
+      "categories": ["다량 미네랄", "미량 미네랄"]
+    },
+    "amino_acids": {
+      "path": "amino_acids.json",
+      "description": "타우린, 아르기닌, 글루타민, NAC, 카르니틴, 글리신, 테아닌, 트립토판, BCAA, 콜라겐",
+      "item_count": 10,
+      "categories": ["필수 아미노산", "조건부 필수 아미노산", "아미노산 유도체", "펩타이드"]
+    },
+    "popular_supplements": {
+      "path": "popular_supplements.json",
+      "description": "오메가-3, 프로바이오틱스, CoQ10, 밀크씨슬, 루테인, 글루코사민, 커큐민, D3+K2 복합",
+      "item_count": 8,
+      "categories": ["필수지방산", "생균제", "항산화제", "식물성 원료", "관절 원료", "복합 영양소"]
+    },
+    "academic_brands": {
+      "path": "academic_brands.json",
+      "description": "조아제약, 하정헌, 네이쳐스, 셀메드 - 학회약 브랜드 및 제품 데이터",
+      "brand_count": 4,
+      "total_products": 15
+    },
+    "conditions": {
+      "path": "conditions.json",
+      "description": "질환/증상별 영양제 가이드 (만성피로, 불면, 골다공증, 관절, 심혈관, 혈당, 간, 눈, 면역, 피부, 탈모, 정신건강, 장건강, PMS, 인지, 갑상선)",
+      "condition_count": 16
+    },
+    "references": {
+      "path": "references.json",
+      "description": "외부 학술 소스 연동 설정 - 약학정보원, PubMed, NIH ODS, 식약처, Examine, LPI, Cochrane 등",
+      "external_source_count": 9,
+      "landmark_study_count": 20,
+      "nutrient_search_query_count": 30
+    }
+  },
+  "utils": {
+    "linkBuilder": {
+      "path": "../utils/linkBuilder.js",
+      "description": "외부 링크 자동 생성 유틸리티. buildLinks(), buildConditionLinks(), buildIngredientLinks() 등 제공",
+      "exports": [
+        "buildLinks(nutrientId, references) → 영양소별 외부 링크 모음",
+        "buildConditionLinks(conditionId, conditionsData, references) → 질환별 외부 링크",
+        "buildIngredientLinks(ingredientName, brandsData, references) → 학회약 성분별 외부 링크",
+        "pubmedUrl(pmid) → PubMed 논문 직접 링크",
+        "healthKrSearchUrl(keyword) → 약학정보원 검색 링크",
+        "healthKrInteractionUrl() → 약학정보원 상호작용 체크 링크",
+        "getExternalSources(references) → 외부 소스 목록"
+      ]
+    }
+  },
+  "data_schema": {
+    "nutrient_fields": [
+      "id", "name_ko", "name_en", "category", "unit",
+      "rda (권장섭취량)", "main_functions", "mechanism",
+      "absorption", "deficiency_symptoms", "excess_symptoms",
+      "food_sources", "interactions (synergy/antagonist)",
+      "related_conditions", "clinical_evidence_level",
+      "best_time_to_take", "popular_forms", "special_note"
+    ],
+    "condition_fields": [
+      "id", "name_ko", "name_en", "category", "description",
+      "recommended_nutrients (priority: high/medium/low)",
+      "additional_supplements", "check_tests", "lifestyle_tips"
+    ],
+    "evidence_levels": {
+      "A": "강한 근거 (다수 RCT, 메타분석, 가이드라인 반영)",
+      "B": "중간 근거 (소수 RCT, 관찰연구, 전문가 합의)",
+      "C": "약한 근거 (사례 연구, 전문가 의견, 전통적 사용)"
+    }
+  },
+  "statistics": {
+    "total_nutrients": 42,
+    "total_conditions": 16,
+    "total_brand_products": 15,
+    "total_interactions_mapped": "200+",
+    "data_sources": [
+      "한국영양학회 한국인 영양소 섭취기준(KDRIs)",
+      "식품의약품안전처 건강기능식품 기능성 원료",
+      "NIH Office of Dietary Supplements",
+      "Linus Pauling Institute Micronutrient Information Center",
+      "PubMed 임상연구",
+      "각 브랜드 학술자료 및 제품정보"
+    ]
+  }
+}

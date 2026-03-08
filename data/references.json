@@ -1,0 +1,617 @@
+{
+  "meta": {
+    "description": "외부 학술 데이터 소스 연동 설정. 각 영양소/질환 데이터에서 이 파일의 소스를 참조하여 상세 정보로 이동 가능",
+    "last_updated": "2026-03-08"
+  },
+
+  "external_sources": {
+    "health_kr": {
+      "name": "약학정보원 (health.kr)",
+      "base_url": "https://www.health.kr",
+      "description": "대한약학회 산하 약학정보원. 의약품/건강기능식품 정보, 성분 상세, 상호작용 DB 등 제공",
+      "endpoints": {
+        "drug_search": "https://www.health.kr/searchDrug/search_drug.asp",
+        "nutrient_info": "https://www.health.kr/Menu.PharmReview/",
+        "interaction_check": "https://www.health.kr/interaction/",
+        "health_food": "https://www.health.kr/Menu.PharmReview/NutrientInfo.asp"
+      },
+      "search_tip": "성분명(한글/영문) 또는 제품명으로 검색. 예: '벤포티아민', 'CoQ10', '실리마린'"
+    },
+    "pubmed": {
+      "name": "PubMed (NCBI)",
+      "base_url": "https://pubmed.ncbi.nlm.nih.gov",
+      "description": "미국 국립의학도서관(NLM)의 생의학 논문 데이터베이스. 전 세계 의학/약학 논문 검색",
+      "search_url_template": "https://pubmed.ncbi.nlm.nih.gov/?term={query}",
+      "article_url_template": "https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+      "search_tip": "영문 성분명 + 질환명으로 검색. 필터: Review, Meta-Analysis, RCT 등 활용"
+    },
+    "nih_ods": {
+      "name": "NIH Office of Dietary Supplements",
+      "base_url": "https://ods.od.nih.gov",
+      "description": "미국 국립보건원(NIH) 영양보충제 사무국. 각 영양소별 Fact Sheet 제공",
+      "factsheet_template": "https://ods.od.nih.gov/factsheets/{nutrient}-HealthProfessional/",
+      "search_tip": "영문 영양소명으로 검색. Health Professional 버전이 가장 상세"
+    },
+    "mfds": {
+      "name": "식품의약품안전처 (MFDS)",
+      "base_url": "https://www.mfds.go.kr",
+      "description": "건강기능식품 기능성 원료 인정 정보, 기준규격, 안전성 평가",
+      "health_food_db": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/searchHomeHF.do",
+      "search_tip": "건강기능식품 기능성 원료 → 원료명/기능성 내용으로 검색"
+    },
+    "kns": {
+      "name": "한국영양학회 (KNS)",
+      "base_url": "https://www.kns.or.kr",
+      "description": "한국인 영양소 섭취기준(KDRIs), 영양학 학술지, 영양소 참고자료",
+      "kdris": "https://www.kns.or.kr/business/kdris.php"
+    },
+    "lpi": {
+      "name": "Linus Pauling Institute",
+      "base_url": "https://lpi.oregonstate.edu",
+      "description": "오리건주립대학 라이너스 폴링 연구소. 미량영양소 종합 정보(Micronutrient Information Center)",
+      "mic_template": "https://lpi.oregonstate.edu/mic/vitamins/{nutrient}",
+      "search_tip": "각 영양소별 Summary, Detailed Article, Drug Interaction 섹션 제공"
+    },
+    "examine": {
+      "name": "Examine.com",
+      "base_url": "https://examine.com",
+      "description": "영양보충제/영양소의 과학적 근거를 정리한 독립적 연구 리뷰 사이트",
+      "supplement_template": "https://examine.com/supplements/{supplement}/",
+      "search_tip": "각 영양소별 Human Effect Matrix, Scientific Research 섹션 제공"
+    },
+    "cochrane": {
+      "name": "Cochrane Library",
+      "base_url": "https://www.cochranelibrary.com",
+      "description": "근거중심의학(EBM)의 최고 수준 체계적 문헌고찰(Systematic Review) 데이터베이스",
+      "search_url": "https://www.cochranelibrary.com/search"
+    },
+    "kpa": {
+      "name": "대한약사회",
+      "base_url": "https://www.kpanet.or.kr",
+      "description": "약사 학술자료, 약국 실무 가이드, 영양제 상담 자료"
+    }
+  },
+
+  "landmark_studies": {
+    "description": "각 영양소/질환 관련 주요 랜드마크 연구. PubMed ID(PMID)로 원문 접근 가능",
+    "studies": [
+      {
+        "id": "AREDS2",
+        "title": "Age-Related Eye Disease Study 2 (AREDS2)",
+        "pmid": "23644932",
+        "year": 2013,
+        "journal": "JAMA",
+        "summary": "루테인 10mg + 지아잔틴 2mg이 연령관련 황반변성(AMD) 진행을 유의하게 감소. 베타카로틴 대체 가능",
+        "related_nutrients": ["lutein"],
+        "related_conditions": ["eye_health"]
+      },
+      {
+        "id": "VITAL",
+        "title": "Vitamin D and Omega-3 Trial (VITAL)",
+        "pmid": "30415629",
+        "year": 2019,
+        "journal": "NEJM",
+        "summary": "비타민D 2000IU/일: 암 사망률 25% 감소. 오메가-3: 심근경색 위험 28% 감소 (특히 생선 섭취 적은 그룹)",
+        "related_nutrients": ["vitD", "omega3"],
+        "related_conditions": ["cardiovascular", "immune_health"]
+      },
+      {
+        "id": "REDUCE_IT",
+        "title": "REDUCE-IT Trial (Icosapent Ethyl)",
+        "pmid": "30415628",
+        "year": 2019,
+        "journal": "NEJM",
+        "summary": "고순도 EPA(이코사펜트에틸) 4g/일: 스타틴 복용 중 심혈관 사건 25% 감소",
+        "related_nutrients": ["omega3"],
+        "related_conditions": ["cardiovascular"]
+      },
+      {
+        "id": "SELECT",
+        "title": "Selenium and Vitamin E Cancer Prevention Trial (SELECT)",
+        "pmid": "22105174",
+        "year": 2011,
+        "journal": "JAMA",
+        "summary": "비타민E 단독 보충(400IU/일)은 전립선암 위험 17% 증가. 셀레늄+비타민E 병용은 중립적",
+        "related_nutrients": ["vitE", "selenium"],
+        "related_conditions": ["immune_health"]
+      },
+      {
+        "id": "BENFOTIAMINE_DPN",
+        "title": "Benfotiamine in Diabetic Polyneuropathy (BENDIP)",
+        "pmid": "18473286",
+        "year": 2008,
+        "journal": "Experimental and Clinical Endocrinology & Diabetes",
+        "summary": "벤포티아민 600mg/일이 당뇨병성 다발성신경병증의 NSS(Neuropathy Symptom Score) 유의하게 개선",
+        "related_nutrients": ["vitB1"],
+        "related_conditions": ["diabetes_support"]
+      },
+      {
+        "id": "MAGNESIUM_MIGRAINE",
+        "title": "Magnesium for Migraine Prophylaxis",
+        "pmid": "26615949",
+        "year": 2016,
+        "journal": "Nutrients (Review)",
+        "summary": "마그네슘 600mg/일이 편두통 빈도를 41.6% 감소. 마그네슘 결핍이 편두통의 주요 촉발인자",
+        "related_nutrients": ["magnesium"],
+        "related_conditions": ["fatigue"]
+      },
+      {
+        "id": "VITAMIN_D_DEFICIENCY_KOREA",
+        "title": "한국인 비타민D 결핍 현황",
+        "pmid": "28874835",
+        "year": 2017,
+        "journal": "Journal of Korean Medical Science",
+        "summary": "한국 성인의 비타민D 결핍률(20ng/mL 미만) 약 75.2%. 특히 20-30대 여성에서 가장 높음",
+        "related_nutrients": ["vitD"],
+        "related_conditions": ["osteoporosis", "immune_health", "fatigue"]
+      },
+      {
+        "id": "IRON_FERRITIN_FATIGUE",
+        "title": "Iron supplementation for unexplained fatigue in non-anaemic women",
+        "pmid": "22156857",
+        "year": 2012,
+        "journal": "BMJ",
+        "summary": "페리틴 50ng/mL 미만인 비빈혈 여성에서 철분 80mg/일 보충이 피로도를 유의하게 48% 감소",
+        "related_nutrients": ["iron"],
+        "related_conditions": ["fatigue", "hair_loss"]
+      },
+      {
+        "id": "OMEGA3_DEPRESSION",
+        "title": "EPA for Treatment of Depression: A Meta-Analysis",
+        "pmid": "31871390",
+        "year": 2019,
+        "journal": "Translational Psychiatry",
+        "summary": "EPA 함량이 60% 이상인 오메가-3 보충이 우울증 증상을 유의하게 개선. EPA가 DHA보다 항우울 효과 우수",
+        "related_nutrients": ["omega3"],
+        "related_conditions": ["mental_health"]
+      },
+      {
+        "id": "NAC_ACETAMINOPHEN",
+        "title": "NAC for Acetaminophen Toxicity (Cochrane)",
+        "pmid": "16856076",
+        "year": 2006,
+        "journal": "Cochrane Database Systematic Reviews",
+        "summary": "NAC는 아세트아미노펜(타이레놀) 과량 복용 시 간 손상을 예방하는 해독제로 확립",
+        "related_nutrients": ["nac"],
+        "related_conditions": ["liver_health"]
+      },
+      {
+        "id": "COQ10_STATIN_MYOPATHY",
+        "title": "CoQ10 supplementation for statin-associated myalgia",
+        "pmid": "29067611",
+        "year": 2018,
+        "journal": "Journal of the American Heart Association",
+        "summary": "CoQ10 100-200mg/일이 스타틴 관련 근육통을 유의하게 감소. 스타틴이 CoQ10 합성 경로(메발론산 경로)를 억제",
+        "related_nutrients": ["coq10"],
+        "related_conditions": ["cardiovascular"]
+      },
+      {
+        "id": "SILYMARIN_LIVER",
+        "title": "Silymarin in Non-alcoholic Fatty Liver Disease",
+        "pmid": "28245921",
+        "year": 2017,
+        "journal": "World Journal of Hepatology",
+        "summary": "실리마린 420mg/일이 비알코올성 지방간에서 ALT, AST를 유의하게 감소. 간섬유화 지표 개선",
+        "related_nutrients": ["milk_thistle"],
+        "related_conditions": ["liver_health"]
+      },
+      {
+        "id": "PROBIOTICS_ANTIBIOTICS",
+        "title": "Probiotics for Prevention of Antibiotic-Associated Diarrhea (Cochrane)",
+        "pmid": "31334842",
+        "year": 2019,
+        "journal": "Cochrane Database Systematic Reviews",
+        "summary": "프로바이오틱스(특히 S. boulardii, Lactobacillus)가 항생제 관련 설사를 60% 감소",
+        "related_nutrients": ["probiotics"],
+        "related_conditions": ["gut_health"]
+      },
+      {
+        "id": "UCII_OSTEOARTHRITIS",
+        "title": "UC-II vs Glucosamine+Chondroitin in Knee Osteoarthritis (Lugo 2016)",
+        "pmid": "26822714",
+        "year": 2016,
+        "journal": "International Journal of Medical Sciences",
+        "summary": "UC-II 40mg이 글루코사민 1500mg+콘드로이틴 1200mg 대비 WOMAC 총점, VAS 통증에서 유의하게 우수",
+        "related_nutrients": ["collagen", "glucosamine"],
+        "related_conditions": ["joint_pain"]
+      },
+      {
+        "id": "SELENIUM_THYROID",
+        "title": "Selenium Supplementation in Autoimmune Thyroiditis (Meta-analysis)",
+        "pmid": "20883174",
+        "year": 2010,
+        "journal": "Thyroid",
+        "summary": "셀레노메티오닌 200μg/일이 하시모토 갑상선염에서 TPO 항체를 유의하게 감소",
+        "related_nutrients": ["selenium"],
+        "related_conditions": ["thyroid"]
+      },
+      {
+        "id": "FOLATE_NTD",
+        "title": "Folic Acid Supplementation and Neural Tube Defects",
+        "pmid": "1677062",
+        "year": 1991,
+        "journal": "Lancet (MRC Vitamin Study)",
+        "summary": "임신 전 엽산 400μg/일 보충이 신경관 결손(척추이분증, 무뇌증) 위험을 72% 감소",
+        "related_nutrients": ["vitB9"],
+        "related_conditions": ["pms"]
+      },
+      {
+        "id": "VITAMIN_D_IMMUNITY",
+        "title": "Vitamin D supplementation to prevent acute respiratory infections (BMJ Meta-analysis)",
+        "pmid": "28202713",
+        "year": 2017,
+        "journal": "BMJ",
+        "summary": "비타민D 보충이 급성 호흡기감염 12% 감소. 기저 수치가 낮을수록(<25nmol/L) 효과 극대화(70% 감소)",
+        "related_nutrients": ["vitD"],
+        "related_conditions": ["immune_health"]
+      },
+      {
+        "id": "CURCUMIN_OA",
+        "title": "Efficacy of Curcumin in Knee Osteoarthritis",
+        "pmid": "25091459",
+        "year": 2014,
+        "journal": "Clinical Interventions in Aging",
+        "summary": "커큐민(메리바 제형) 1000mg/일이 이부프로펜 800mg/일과 동등한 관절 통증 감소 효과",
+        "related_nutrients": ["curcumin"],
+        "related_conditions": ["joint_pain"]
+      },
+      {
+        "id": "MAGNESIUM_SLEEP",
+        "title": "Magnesium supplementation and insomnia in elderly",
+        "pmid": "23853635",
+        "year": 2012,
+        "journal": "Journal of Research in Medical Sciences",
+        "summary": "마그네슘 500mg/일이 노인의 수면 잠복기 감소, 총 수면 시간 증가, 수면 효율 개선, 혈청 멜라토닌 증가",
+        "related_nutrients": ["magnesium"],
+        "related_conditions": ["insomnia"]
+      },
+      {
+        "id": "COLLAGEN_SKIN",
+        "title": "Oral Collagen Peptide Supplementation and Skin Aging (Meta-analysis)",
+        "pmid": "33742704",
+        "year": 2021,
+        "journal": "International Journal of Dermatology",
+        "summary": "콜라겐 펩타이드 2.5-10g/일 경구 보충이 피부 탄력, 수분, 주름에 유의한 개선. 최소 4-12주 필요",
+        "related_nutrients": ["collagen"],
+        "related_conditions": ["skin_health"]
+      }
+    ]
+  },
+
+  "search_queries": {
+    "description": "각 영양소별 약학정보원/PubMed 추천 검색어. 웹앱에서 자동으로 외부 링크 생성에 사용",
+    "nutrients": {
+      "vitA": {
+        "health_kr_keywords": ["비타민A", "레티놀", "레티닐팔미테이트", "베타카로틴"],
+        "pubmed_queries": [
+          "Vitamin A retinol supplementation",
+          "Beta-carotene systematic review",
+          "Vitamin A deficiency night blindness"
+        ],
+        "nih_ods_slug": "VitaminA",
+        "examine_slug": "vitamin-a",
+        "lpi_path": "vitamins/vitamin-A"
+      },
+      "vitB1": {
+        "health_kr_keywords": ["티아민", "벤포티아민", "비타민B1", "푸르설티아민"],
+        "pubmed_queries": [
+          "Benfotiamine diabetic neuropathy",
+          "Thiamine deficiency Wernicke",
+          "Benfotiamine AGEs advanced glycation"
+        ],
+        "nih_ods_slug": "Thiamin",
+        "examine_slug": "vitamin-b1",
+        "lpi_path": "vitamins/thiamin"
+      },
+      "vitB2": {
+        "health_kr_keywords": ["리보플라빈", "비타민B2"],
+        "pubmed_queries": [
+          "Riboflavin migraine prophylaxis",
+          "Riboflavin deficiency oral manifestations"
+        ],
+        "nih_ods_slug": "Riboflavin",
+        "examine_slug": "vitamin-b2",
+        "lpi_path": "vitamins/riboflavin"
+      },
+      "vitB3": {
+        "health_kr_keywords": ["나이아신", "니코틴아미드", "니코틴산", "비타민B3", "NMN"],
+        "pubmed_queries": [
+          "Niacin HDL cholesterol",
+          "Nicotinamide NAD+ aging",
+          "NMN nicotinamide mononucleotide"
+        ],
+        "nih_ods_slug": "Niacin",
+        "examine_slug": "vitamin-b3",
+        "lpi_path": "vitamins/niacin"
+      },
+      "vitB5": {
+        "health_kr_keywords": ["판토텐산", "비타민B5", "판테놀"],
+        "pubmed_queries": ["Pantothenic acid wound healing", "Pantothenic acid acne"],
+        "nih_ods_slug": "PantothenicAcid",
+        "examine_slug": "vitamin-b5",
+        "lpi_path": "vitamins/pantothenic-acid"
+      },
+      "vitB6": {
+        "health_kr_keywords": ["피리독신", "피리독살인산", "비타민B6", "P-5-P"],
+        "pubmed_queries": [
+          "Pyridoxine morning sickness nausea pregnancy",
+          "Vitamin B6 PMS premenstrual",
+          "Pyridoxal-5-phosphate homocysteine"
+        ],
+        "nih_ods_slug": "VitaminB6",
+        "examine_slug": "vitamin-b6",
+        "lpi_path": "vitamins/vitamin-B6"
+      },
+      "vitB7": {
+        "health_kr_keywords": ["비오틴", "비타민B7", "비타민H"],
+        "pubmed_queries": [
+          "Biotin hair loss supplementation",
+          "Biotin laboratory test interference thyroid troponin"
+        ],
+        "nih_ods_slug": "Biotin",
+        "examine_slug": "biotin",
+        "lpi_path": "vitamins/biotin"
+      },
+      "vitB9": {
+        "health_kr_keywords": ["엽산", "폴산", "메틸폴레이트", "5-MTHF"],
+        "pubmed_queries": [
+          "Folic acid neural tube defect prevention",
+          "5-MTHF methylfolate MTHFR polymorphism",
+          "Folate homocysteine cardiovascular"
+        ],
+        "nih_ods_slug": "Folate",
+        "examine_slug": "folic-acid",
+        "lpi_path": "vitamins/folate"
+      },
+      "vitB12": {
+        "health_kr_keywords": ["코발라민", "시아노코발라민", "메틸코발라민", "비타민B12"],
+        "pubmed_queries": [
+          "Methylcobalamin vs cyanocobalamin bioavailability",
+          "Vitamin B12 deficiency proton pump inhibitor metformin",
+          "Vitamin B12 cognitive decline elderly"
+        ],
+        "nih_ods_slug": "VitaminB12",
+        "examine_slug": "vitamin-b12",
+        "lpi_path": "vitamins/vitamin-B12"
+      },
+      "vitC": {
+        "health_kr_keywords": ["아스코르브산", "비타민C", "리포좀비타민C"],
+        "pubmed_queries": [
+          "Vitamin C common cold meta-analysis",
+          "Ascorbic acid iron absorption",
+          "Liposomal vitamin C bioavailability"
+        ],
+        "nih_ods_slug": "VitaminC",
+        "examine_slug": "vitamin-c",
+        "lpi_path": "vitamins/vitamin-C"
+      },
+      "vitD": {
+        "health_kr_keywords": ["비타민D", "콜레칼시페롤", "비타민D3", "칼시페롤"],
+        "pubmed_queries": [
+          "Vitamin D deficiency Korea prevalence",
+          "Vitamin D supplementation respiratory infection BMJ",
+          "Vitamin D3 vs D2 cholecalciferol ergocalciferol",
+          "Vitamin D immune modulation"
+        ],
+        "nih_ods_slug": "VitaminD",
+        "examine_slug": "vitamin-d",
+        "lpi_path": "vitamins/vitamin-D"
+      },
+      "vitE": {
+        "health_kr_keywords": ["비타민E", "토코페롤", "토코트리에놀"],
+        "pubmed_queries": [
+          "Vitamin E tocopherol SELECT trial prostate",
+          "Mixed tocopherols vs alpha-tocopherol",
+          "Tocotrienol cardiovascular"
+        ],
+        "nih_ods_slug": "VitaminE",
+        "examine_slug": "vitamin-e",
+        "lpi_path": "vitamins/vitamin-E"
+      },
+      "vitK": {
+        "health_kr_keywords": ["비타민K", "비타민K2", "메나퀴논", "MK-7"],
+        "pubmed_queries": [
+          "Vitamin K2 MK-7 bone mineral density",
+          "Menaquinone-7 vascular calcification",
+          "Vitamin K2 osteocalcin carboxylation"
+        ],
+        "nih_ods_slug": "VitaminK",
+        "examine_slug": "vitamin-k",
+        "lpi_path": "vitamins/vitamin-K"
+      },
+      "calcium": {
+        "health_kr_keywords": ["칼슘", "탄산칼슘", "구연산칼슘", "해조칼슘"],
+        "pubmed_queries": [
+          "Calcium supplementation osteoporosis meta-analysis",
+          "Calcium carbonate vs citrate absorption",
+          "Calcium supplement cardiovascular risk"
+        ],
+        "nih_ods_slug": "Calcium",
+        "examine_slug": "calcium",
+        "lpi_path": "minerals/calcium"
+      },
+      "magnesium": {
+        "health_kr_keywords": ["마그네슘", "산화마그네슘", "구연산마그네슘", "글리신산마그네슘"],
+        "pubmed_queries": [
+          "Magnesium deficiency prevalence systematic review",
+          "Magnesium glycinate sleep insomnia",
+          "Magnesium L-threonate cognitive brain",
+          "Magnesium migraine prophylaxis"
+        ],
+        "nih_ods_slug": "Magnesium",
+        "examine_slug": "magnesium",
+        "lpi_path": "minerals/magnesium"
+      },
+      "iron": {
+        "health_kr_keywords": ["철분", "황산제일철", "비스글리시네이트철", "푸마르산철", "리포좀철분"],
+        "pubmed_queries": [
+          "Iron deficiency fatigue non-anemic women",
+          "Iron bisglycinate vs ferrous sulfate",
+          "Liposomal iron bioavailability",
+          "Iron supplementation hair loss ferritin"
+        ],
+        "nih_ods_slug": "Iron",
+        "examine_slug": "iron",
+        "lpi_path": "minerals/iron"
+      },
+      "zinc": {
+        "health_kr_keywords": ["아연", "글루콘산아연", "피콜린산아연", "아연 킬레이트"],
+        "pubmed_queries": [
+          "Zinc lozenge common cold duration meta-analysis",
+          "Zinc supplementation acne",
+          "Zinc carnosine gastric mucosa"
+        ],
+        "nih_ods_slug": "Zinc",
+        "examine_slug": "zinc",
+        "lpi_path": "minerals/zinc"
+      },
+      "selenium": {
+        "health_kr_keywords": ["셀레늄", "셀레노메티오닌", "셀렌"],
+        "pubmed_queries": [
+          "Selenomethionine thyroid autoimmune Hashimoto",
+          "Selenium glutathione peroxidase",
+          "Selenium cancer prevention meta-analysis"
+        ],
+        "nih_ods_slug": "Selenium",
+        "examine_slug": "selenium",
+        "lpi_path": "minerals/selenium"
+      },
+      "omega3": {
+        "health_kr_keywords": ["오메가3", "EPA", "DHA", "어유", "크릴오일", "rTG"],
+        "pubmed_queries": [
+          "Omega-3 EPA DHA cardiovascular VITAL REDUCE-IT",
+          "rTG vs EE fish oil bioavailability",
+          "EPA depression meta-analysis",
+          "DHA brain cognitive function"
+        ],
+        "examine_slug": "fish-oil",
+        "lpi_path": "other-nutrients/essential-fatty-acids"
+      },
+      "coq10": {
+        "health_kr_keywords": ["코엔자임Q10", "유비퀴논", "유비퀴놀", "CoQ10"],
+        "pubmed_queries": [
+          "Coenzyme Q10 statin myopathy meta-analysis",
+          "Ubiquinol vs ubiquinone bioavailability",
+          "CoQ10 heart failure NYHA"
+        ],
+        "examine_slug": "coenzyme-q10"
+      },
+      "probiotics": {
+        "health_kr_keywords": ["프로바이오틱스", "유산균", "비피더스", "락토바실러스"],
+        "pubmed_queries": [
+          "Probiotics antibiotic diarrhea Cochrane",
+          "Lactobacillus rhamnosus GG review",
+          "Gut-brain axis probiotics depression"
+        ],
+        "examine_slug": "probiotics"
+      },
+      "milk_thistle": {
+        "health_kr_keywords": ["밀크씨슬", "실리마린", "실리빈"],
+        "pubmed_queries": [
+          "Silymarin non-alcoholic fatty liver disease",
+          "Silymarin hepatoprotective mechanism",
+          "Silibinin phosphatidylcholine bioavailability"
+        ],
+        "examine_slug": "milk-thistle"
+      },
+      "nac": {
+        "health_kr_keywords": ["NAC", "N-아세틸시스테인", "아세틸시스테인"],
+        "pubmed_queries": [
+          "N-acetylcysteine glutathione supplementation",
+          "NAC acetaminophen overdose Cochrane",
+          "NAC COPD mucolytic"
+        ],
+        "examine_slug": "n-acetylcysteine"
+      },
+      "collagen": {
+        "health_kr_keywords": ["콜라겐", "콜라겐펩타이드", "UC-II", "비변성콜라겐"],
+        "pubmed_queries": [
+          "Collagen peptide skin aging meta-analysis",
+          "UC-II undenatured type II collagen osteoarthritis Lugo",
+          "Collagen hydrolysate joint pain"
+        ],
+        "examine_slug": "type-ii-collagen"
+      },
+      "lutein": {
+        "health_kr_keywords": ["루테인", "지아잔틴", "황반색소"],
+        "pubmed_queries": [
+          "Lutein zeaxanthin AREDS2 macular degeneration",
+          "Macular pigment optical density MPOD supplementation"
+        ],
+        "examine_slug": "lutein"
+      },
+      "curcumin": {
+        "health_kr_keywords": ["커큐민", "강황", "울금"],
+        "pubmed_queries": [
+          "Curcumin bioavailability formulations review",
+          "Curcumin osteoarthritis ibuprofen comparison",
+          "Curcumin NF-kB anti-inflammatory"
+        ],
+        "examine_slug": "curcumin"
+      },
+      "taurine": {
+        "health_kr_keywords": ["타우린"],
+        "pubmed_queries": [
+          "Taurine heart failure supplementation",
+          "Taurine deficiency aging Science 2023"
+        ],
+        "examine_slug": "taurine"
+      },
+      "arginine": {
+        "health_kr_keywords": ["아르기닌", "L-아르기닌"],
+        "pubmed_queries": [
+          "L-arginine nitric oxide endothelial function",
+          "L-arginine erectile dysfunction meta-analysis"
+        ],
+        "examine_slug": "arginine"
+      },
+      "glutamine": {
+        "health_kr_keywords": ["글루타민", "L-글루타민"],
+        "pubmed_queries": [
+          "L-glutamine intestinal permeability leaky gut",
+          "Glutamine immune function critical illness"
+        ],
+        "examine_slug": "glutamine"
+      },
+      "carnitine": {
+        "health_kr_keywords": ["카르니틴", "L-카르니틴", "아세틸카르니틴"],
+        "pubmed_queries": [
+          "Acetyl-L-carnitine cognitive function elderly",
+          "L-carnitine male infertility sperm",
+          "L-carnitine heart failure meta-analysis"
+        ],
+        "examine_slug": "l-carnitine"
+      },
+      "theanine": {
+        "health_kr_keywords": ["테아닌", "L-테아닌"],
+        "pubmed_queries": [
+          "L-theanine anxiety alpha wave",
+          "L-theanine caffeine synergy attention"
+        ],
+        "examine_slug": "theanine"
+      },
+      "glucosamine": {
+        "health_kr_keywords": ["글루코사민", "콘드로이틴"],
+        "pubmed_queries": [
+          "Glucosamine chondroitin osteoarthritis GAIT trial",
+          "Glucosamine sulfate vs hydrochloride"
+        ],
+        "examine_slug": "glucosamine"
+      }
+    }
+  },
+
+  "url_builders": {
+    "description": "웹앱에서 외부 링크를 자동 생성하기 위한 URL 빌더 함수 참조",
+    "templates": {
+      "pubmed_search": "https://pubmed.ncbi.nlm.nih.gov/?term={encoded_query}",
+      "pubmed_article": "https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+      "health_kr_search": "https://www.health.kr/searchDrug/search_drug.asp?drug_name={encoded_keyword}",
+      "nih_ods_factsheet": "https://ods.od.nih.gov/factsheets/{slug}-HealthProfessional/",
+      "examine_page": "https://examine.com/supplements/{slug}/",
+      "lpi_page": "https://lpi.oregonstate.edu/mic/{path}",
+      "mfds_health_food": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/searchHomeHF.do?menu_grp=MENU_NEW01&menu_no=2823",
+      "cochrane_search": "https://www.cochranelibrary.com/search?searchBy=6&searchText={encoded_query}&isWordVariations=&resultPerPage=25&searchType=basic&orderBy=relevancy&publishDateTo=&publishDateFrom=&publishYearTo=&publishYearFrom=&displayText=&forceTypeSelection=true&type=review"
+    }
+  }
+}

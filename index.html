@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriBody - 계통별 인체 해부도</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1 class="logo">Nutri<span>Body</span></h1>
+      <p class="header-sub">계통별 인체 해부도</p>
+    </header>
+
+    <main class="main">
+      <!-- Left: System selector + Body -->
+      <section class="body-section">
+        <!-- System toggle bar -->
+        <div class="system-bar">
+          <button class="sys-btn active" data-system="all">
+            <span class="sys-icon">👤</span><span class="sys-name">전체</span>
+          </button>
+          <button class="sys-btn" data-system="skeletal">
+            <span class="sys-icon">🦴</span><span class="sys-name">골격계</span>
+          </button>
+          <button class="sys-btn" data-system="muscular">
+            <span class="sys-icon">💪</span><span class="sys-name">근육계</span>
+          </button>
+          <button class="sys-btn" data-system="circulatory">
+            <span class="sys-icon">❤️</span><span class="sys-name">순환계</span>
+          </button>
+          <button class="sys-btn" data-system="digestive">
+            <span class="sys-icon">🫁</span><span class="sys-name">소화계</span>
+          </button>
+          <button class="sys-btn" data-system="nervous">
+            <span class="sys-icon">🧠</span><span class="sys-name">신경계</span>
+          </button>
+          <button class="sys-btn" data-system="endocrine">
+            <span class="sys-icon">⚗️</span><span class="sys-name">내분비계</span>
+          </button>
+          <button class="sys-btn" data-system="respiratory">
+            <span class="sys-icon">🌬️</span><span class="sys-name">호흡계</span>
+          </button>
+          <button class="sys-btn" data-system="immune">
+            <span class="sys-icon">🛡️</span><span class="sys-name">면역계</span>
+          </button>
+          <button class="sys-btn" data-system="integumentary">
+            <span class="sys-icon">🧴</span><span class="sys-name">외피계</span>
+          </button>
+        </div>
+
+        <!-- System info bar -->
+        <div class="system-info" id="systemInfo">
+          <div class="sys-info-title" id="sysInfoTitle">전체 보기</div>
+          <div class="sys-info-desc" id="sysInfoDesc">계통 버튼을 선택하면 해당 장기가 강조됩니다. 장기를 클릭하면 상세 정보를 볼 수 있습니다.</div>
+        </div>
+
+        <!-- SVG Body Map -->
+        <div class="body-canvas">
+          <svg id="bodyMap" viewBox="0 0 500 820" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- === GLOW FILTERS === -->
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="glow-strong">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <!-- Soft inner shadow for depth -->
+              <filter id="inner-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feComponentTransfer in="SourceAlpha">
+                  <feFuncA type="table" tableValues="1 0"/>
+                </feComponentTransfer>
+                <feGaussianBlur stdDeviation="2"/>
+                <feOffset dx="1" dy="1" result="offsetblur"/>
+                <feFlood flood-color="#000" flood-opacity="0.3" result="color"/>
+                <feComposite in2="offsetblur" operator="in"/>
+                <feComposite in2="SourceAlpha" operator="in"/>
+                <feMerge>
+                  <feMergeNode in="SourceGraphic"/>
+                  <feMergeNode/>
+                </feMerge>
+              </filter>
+              <!-- Drop shadow for organs -->
+              <filter id="organ-shadow" x="-10%" y="-10%" width="130%" height="130%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.35"/>
+              </filter>
+              <!-- Subtle glow for active/selected -->
+              <filter id="glow-pulse" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <!-- === VESSEL GRADIENTS === -->
+              <linearGradient id="arteryGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="100%" stop-color="#dc2626"/>
+              </linearGradient>
+              <linearGradient id="veinGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+
+              <!-- === ORGAN DEPTH GRADIENTS === -->
+              <!-- Brain gradient (top-down light) -->
+              <radialGradient id="brainGrad" cx="50%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#e879f9" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.08"/>
+              </radialGradient>
+              <!-- Heart gradient -->
+              <radialGradient id="heartGrad" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#e11d48" stop-opacity="0.1"/>
+              </radialGradient>
+              <!-- Lung gradient -->
+              <radialGradient id="lungGrad" cx="50%" cy="40%" r="65%">
+                <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.06"/>
+              </radialGradient>
+              <!-- Liver gradient -->
+              <radialGradient id="liverGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#d97706" stop-opacity="0.06"/>
+              </radialGradient>
+              <!-- Stomach gradient -->
+              <radialGradient id="stomachGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#ea580c" stop-opacity="0.06"/>
+              </radialGradient>
+              <!-- Bone gradient -->
+              <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e8d5a3" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#d4b876" stop-opacity="0.05"/>
+              </linearGradient>
+              <!-- Muscle gradient -->
+              <linearGradient id="muscleGrad" x1="0" y1="0" x2="0.5" y2="1">
+                <stop offset="0%" stop-color="#f87171" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#dc2626" stop-opacity="0.05"/>
+              </linearGradient>
+              <!-- Kidney/organ generic gradient -->
+              <radialGradient id="organGenericGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- ========== BASE SILHOUETTE (항상 표시) ========== -->
+            <g id="layer-base">
+              <!-- Head -->
+              <ellipse cx="250" cy="80" rx="48" ry="56" class="base-body"/>
+              <!-- Neck -->
+              <rect x="232" y="136" width="36" height="30" rx="8" class="base-body"/>
+              <!-- Torso -->
+              <path d="M175,166 L325,166 L335,250 L340,340 L338,420 Q335,440 320,445 L285,452 L250,455 L215,452 L180,445 Q165,440 162,420 L160,340 L165,250 Z" class="base-body"/>
+              <!-- Left arm -->
+              <path d="M175,166 L148,180 L120,230 L105,300 L95,370 Q92,385 96,392 L112,395 Q118,390 115,378 L125,300 L140,230 L158,180 Z" class="base-body"/>
+              <!-- Right arm -->
+              <path d="M325,166 L352,180 L380,230 L395,300 L405,370 Q408,385 404,392 L388,395 Q382,390 385,378 L375,300 L360,230 L342,180 Z" class="base-body"/>
+              <!-- Left hand -->
+              <path d="M96,392 L88,415 Q84,430 92,435 L114,438 Q120,433 116,420 L112,395 Z" class="base-body"/>
+              <!-- Right hand -->
+              <path d="M404,392 L412,415 Q416,430 408,435 L386,438 Q380,433 384,420 L388,395 Z" class="base-body"/>
+              <!-- Left leg -->
+              <path d="M205,445 L195,520 L188,600 L184,680 Q182,695 188,700 L208,703 Q215,698 212,685 L210,600 L215,520 L220,450 Z" class="base-body"/>
+              <!-- Right leg -->
+              <path d="M295,445 L305,520 L312,600 L316,680 Q318,695 312,700 L292,703 Q285,698 288,685 L290,600 L285,520 L280,450 Z" class="base-body"/>
+              <!-- Left foot -->
+              <path d="M184,700 L176,730 Q170,745 180,750 L210,752 Q220,748 216,735 L208,703 Z" class="base-body"/>
+              <!-- Right foot -->
+              <path d="M316,700 L324,730 Q330,745 320,750 L290,752 Q280,748 284,735 L292,703 Z" class="base-body"/>
+            </g>
+
+            <!-- ========== SKELETAL (골격계) - 정교화 ========== -->
+            <g id="layer-skeletal" class="body-layer" data-system="skeletal">
+              <!-- ===== SKULL (두개골) ===== -->
+              <g class="organ" data-organ="skull" data-label="두개골">
+                <!-- Cranium -->
+                <path d="M218,36 Q220,18 250,14 Q280,18 282,36 L284,58 Q284,75 276,84 L268,91 L232,91 Q224,84 216,75 Q216,58 218,36 Z"/>
+                <!-- Eye sockets -->
+                <ellipse cx="237" cy="68" rx="9" ry="7" class="bone-detail"/>
+                <ellipse cx="263" cy="68" rx="9" ry="7" class="bone-detail"/>
+                <!-- Nasal bridge -->
+                <path d="M248,74 L246,86 L250,88 L254,86 L252,74" class="bone-detail"/>
+                <!-- Zygomatic (cheekbone) -->
+                <path d="M224,72 Q218,78 220,85" class="bone-detail"/>
+                <path d="M276,72 Q282,78 280,85" class="bone-detail"/>
+                <!-- Mandible (하악골) -->
+                <path d="M228,91 Q224,100 226,112 Q232,120 250,122 Q268,120 274,112 Q276,100 272,91" fill="none" stroke-width="1.8"/>
+                <!-- Teeth line (decorative) -->
+                <line x1="234" y1="96" x2="266" y2="96" class="bone-detail" stroke-width="0.5" stroke-dasharray="2 2"/>
+              </g>
+
+              <!-- ===== SPINE (척추) ===== -->
+              <g class="organ" data-organ="spine" data-label="척추" style="cursor:pointer">
+                <!-- Cervical C1-C7 -->
+                <rect x="246" y="128" width="8" height="4" rx="1" class="vertebra"/>
+                <rect x="246" y="133" width="8" height="4" rx="1" class="vertebra"/>
+                <rect x="246" y="138" width="8" height="4" rx="1" class="vertebra"/>
+                <rect x="246" y="143" width="8" height="4" rx="1" class="vertebra"/>
+                <rect x="246" y="148" width="8" height="4" rx="1" class="vertebra"/>
+                <rect x="246" y="153" width="8" height="4" rx="1" class="vertebra"/>
+                <rect x="246" y="158" width="8" height="4" rx="1" class="vertebra"/>
+                <!-- Thoracic T1-T12 -->
+                <rect x="245" y="166" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="173" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="180" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="187" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="194" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="201" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="208" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="215" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="222" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="229" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="236" width="10" height="5" rx="1" class="vertebra"/>
+                <rect x="245" y="243" width="10" height="5" rx="1" class="vertebra"/>
+                <!-- Lumbar L1-L5 -->
+                <rect x="244" y="254" width="12" height="6" rx="1" class="vertebra"/>
+                <rect x="244" y="262" width="12" height="6" rx="1" class="vertebra"/>
+                <rect x="244" y="270" width="12" height="6" rx="1" class="vertebra"/>
+                <rect x="244" y="278" width="12" height="6" rx="1" class="vertebra"/>
+                <rect x="244" y="286" width="12" height="6" rx="1" class="vertebra"/>
+                <!-- Sacrum -->
+                <path d="M244,296 L256,296 L254,328 Q250,336 246,328 Z" class="vertebra"/>
+                <!-- Coccyx -->
+                <ellipse cx="250" cy="340" rx="3" ry="5" class="vertebra"/>
+              </g>
+
+              <!-- ===== STERNUM (흉골) ===== -->
+              <path d="M248,170 L252,170 L253,178 L254,260 Q254,270 250,272 Q246,270 246,260 L247,178 Z" class="bone-struct" fill="none" stroke-width="1.2"/>
+              <!-- Manubrium (top) -->
+              <path d="M246,168 L254,168 L256,176 L244,176 Z" class="bone-struct" fill="none" stroke-width="1"/>
+              <!-- Xiphoid process (bottom) -->
+              <path d="M248,272 L252,272 L250,280 Z" class="bone-detail"/>
+
+              <!-- ===== RIBS (늑골 - 12쌍) ===== -->
+              <g class="organ" data-organ="ribcage" data-label="흉곽" style="cursor:pointer">
+                <!-- Rib 1 R/L -->
+                <path d="M254,174 Q272,172 290,176 Q300,180 304,188" class="rib" fill="none"/>
+                <path d="M246,174 Q228,172 210,176 Q200,180 196,188" class="rib" fill="none"/>
+                <!-- Rib 2 -->
+                <path d="M254,181 Q278,179 302,186 Q316,194 318,204" class="rib" fill="none"/>
+                <path d="M246,181 Q222,179 198,186 Q184,194 182,204" class="rib" fill="none"/>
+                <!-- Rib 3 -->
+                <path d="M254,189 Q282,186 308,195 Q324,204 326,216" class="rib" fill="none"/>
+                <path d="M246,189 Q218,186 192,195 Q176,204 174,216" class="rib" fill="none"/>
+                <!-- Rib 4 -->
+                <path d="M254,197 Q284,194 312,203 Q330,214 332,226" class="rib" fill="none"/>
+                <path d="M246,197 Q216,194 188,203 Q170,214 168,226" class="rib" fill="none"/>
+                <!-- Rib 5 -->
+                <path d="M254,205 Q286,202 315,211 Q332,222 334,234" class="rib" fill="none"/>
+                <path d="M246,205 Q214,202 185,211 Q168,222 166,234" class="rib" fill="none"/>
+                <!-- Rib 6 -->
+                <path d="M254,213 Q288,210 316,219 Q334,230 335,242" class="rib" fill="none"/>
+                <path d="M246,213 Q212,210 184,219 Q166,230 165,242" class="rib" fill="none"/>
+                <!-- Rib 7 (last true) -->
+                <path d="M254,221 Q290,218 318,226 Q335,236 336,250" class="rib" fill="none"/>
+                <path d="M246,221 Q210,218 182,226 Q165,236 164,250" class="rib" fill="none"/>
+                <!-- Rib 8 (false) -->
+                <path d="M264,230 Q292,228 316,234 Q332,242 334,254 Q330,260 322,262" class="rib false-rib" fill="none"/>
+                <path d="M236,230 Q208,228 184,234 Q168,242 166,254 Q170,260 178,262" class="rib false-rib" fill="none"/>
+                <!-- Rib 9 -->
+                <path d="M264,238 Q290,236 312,242 Q326,250 326,260 Q322,266 314,268" class="rib false-rib" fill="none"/>
+                <path d="M236,238 Q210,236 188,242 Q174,250 174,260 Q178,266 186,268" class="rib false-rib" fill="none"/>
+                <!-- Rib 10 -->
+                <path d="M264,245 Q288,243 308,249 Q320,256 318,264 Q314,270 306,272" class="rib false-rib" fill="none"/>
+                <path d="M236,245 Q212,243 192,249 Q180,256 182,264 Q186,270 194,272" class="rib false-rib" fill="none"/>
+                <!-- Rib 11 (floating) -->
+                <path d="M264,252 Q284,250 298,256 Q306,262 302,268" class="rib floating-rib" fill="none"/>
+                <path d="M236,252 Q216,250 202,256 Q194,262 198,268" class="rib floating-rib" fill="none"/>
+                <!-- Rib 12 (floating, shortest) -->
+                <path d="M264,258 Q280,257 290,262 Q294,266 290,270" class="rib floating-rib" fill="none"/>
+                <path d="M236,258 Q220,257 210,262 Q206,266 210,270" class="rib floating-rib" fill="none"/>
+              </g>
+
+              <!-- ===== CLAVICLES (쇄골) ===== -->
+              <path d="M252,170 Q235,168 215,170 Q198,174 184,178" class="organ-line" data-organ="shoulder_l" data-label="쇄골/어깨" stroke-width="3" stroke-linecap="round"/>
+              <path d="M248,170 Q265,168 285,170 Q302,174 316,178" class="organ-line" data-organ="shoulder_r" data-label="쇄골/어깨" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- ===== SCAPULAE (견갑골) ===== -->
+              <path d="M176,186 L168,200 L165,252 L180,256 L190,246 L188,202 Z" class="bone-detail" stroke-width="1.2"/>
+              <path d="M324,186 L332,200 L335,252 L320,256 L310,246 L312,202 Z" class="bone-detail" stroke-width="1.2"/>
+              <!-- Scapula spine (견갑극) -->
+              <line x1="176" y1="200" x2="190" y2="195" class="bone-detail" stroke-width="1"/>
+              <line x1="324" y1="200" x2="310" y2="195" class="bone-detail" stroke-width="1"/>
+
+              <!-- ===== PELVIS (골반) - 정교화 ===== -->
+              <g class="organ" data-organ="pelvis" data-label="골반">
+                <!-- Ilium (장골) -->
+                <path d="M215,296 Q200,310 195,335 Q192,360 200,385 Q208,400 218,408 L232,414 Q245,416 250,415 Q255,416 268,414 L282,408 Q292,400 300,385 Q308,360 305,335 Q300,310 285,296" fill="none" stroke-width="2"/>
+                <!-- Iliac crest detail -->
+                <path d="M215,296 Q225,292 250,290 Q275,292 285,296" class="bone-detail" stroke-width="1.5"/>
+                <!-- Obturator foramen -->
+                <ellipse cx="228" cy="398" rx="10" ry="8" class="bone-detail"/>
+                <ellipse cx="272" cy="398" rx="10" ry="8" class="bone-detail"/>
+                <!-- Pubic symphysis -->
+                <line x1="244" y1="416" x2="256" y2="416" stroke-width="2.5" class="bone-struct" stroke-linecap="round"/>
+                <!-- Acetabulum (hip socket) -->
+                <circle cx="216" cy="405" r="7" class="bone-detail" stroke-width="1.2"/>
+                <circle cx="284" cy="405" r="7" class="bone-detail" stroke-width="1.2"/>
+              </g>
+
+              <!-- ===== HUMERUS (상완골) ===== -->
+              <path d="M180,182 Q176,184 168,210 L138,280 Q134,290 130,292 Q135,294 140,290 L172,216 Q178,196 184,186 Z" class="organ-line" data-organ="humerus_l" data-label="상완골" stroke-width="2.5" fill="none"/>
+              <path d="M320,182 Q324,184 332,210 L362,280 Q366,290 370,292 Q365,294 360,290 L328,216 Q322,196 316,186 Z" class="organ-line" data-organ="humerus_r" data-label="상완골" stroke-width="2.5" fill="none"/>
+              <!-- Humeral heads -->
+              <circle cx="182" cy="178" r="6" class="bone-cap" data-organ="shoulder_l" data-label="어깨 관절"/>
+              <circle cx="318" cy="178" r="6" class="bone-cap" data-organ="shoulder_r" data-label="어깨 관절"/>
+
+              <!-- ===== RADIUS/ULNA (전완골 - 간략) ===== -->
+              <line x1="132" y1="290" x2="112" y2="375" class="bone-detail" stroke-width="2" stroke-linecap="round"/>
+              <line x1="138" y1="290" x2="118" y2="375" class="bone-detail" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="368" y1="290" x2="388" y2="375" class="bone-detail" stroke-width="2" stroke-linecap="round"/>
+              <line x1="362" y1="290" x2="382" y2="375" class="bone-detail" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- ===== FEMUR (대퇴골) ===== -->
+              <g class="organ-line" data-organ="femur_l" data-label="대퇴골" stroke-width="2.5" fill="none" style="cursor:pointer">
+                <path d="M216,410 Q212,420 210,440 L204,520 Q200,560 198,590" stroke-width="5" stroke-linecap="round" stroke="var(--c-skeletal)" opacity="0.7"/>
+                <!-- Femoral head -->
+                <circle cx="216" cy="408" r="5" class="bone-cap"/>
+                <!-- Greater trochanter -->
+                <circle cx="208" cy="420" r="3" class="bone-detail"/>
+              </g>
+              <g class="organ-line" data-organ="femur_r" data-label="대퇴골" stroke-width="2.5" fill="none" style="cursor:pointer">
+                <path d="M284,410 Q288,420 290,440 L296,520 Q300,560 302,590" stroke-width="5" stroke-linecap="round" stroke="var(--c-skeletal)" opacity="0.7"/>
+                <circle cx="284" cy="408" r="5" class="bone-cap"/>
+                <circle cx="292" cy="420" r="3" class="bone-detail"/>
+              </g>
+
+              <!-- ===== PATELLA (슬개골) ===== -->
+              <ellipse cx="197" cy="598" rx="7" ry="9" class="organ" data-organ="knee_l" data-label="무릎 관절"/>
+              <ellipse cx="303" cy="598" rx="7" ry="9" class="organ" data-organ="knee_r" data-label="무릎 관절"/>
+
+              <!-- ===== TIBIA + FIBULA (경골/비골) ===== -->
+              <g class="organ-line" data-organ="tibia_l" data-label="경골" style="cursor:pointer">
+                <line x1="196" y1="610" x2="192" y2="695" stroke-width="4" stroke-linecap="round" stroke="var(--c-skeletal)" opacity="0.7"/>
+                <!-- Fibula -->
+                <line x1="202" y1="612" x2="200" y2="692" class="bone-detail" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+              <g class="organ-line" data-organ="tibia_r" data-label="경골" style="cursor:pointer">
+                <line x1="304" y1="610" x2="308" y2="695" stroke-width="4" stroke-linecap="round" stroke="var(--c-skeletal)" opacity="0.7"/>
+                <line x1="298" y1="612" x2="300" y2="692" class="bone-detail" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- ===== HAND BONES (수골 - 간략) ===== -->
+              <g class="bone-detail">
+                <line x1="112" y1="378" x2="104" y2="398" stroke-width="1"/>
+                <line x1="115" y1="378" x2="108" y2="400" stroke-width="1"/>
+                <line x1="118" y1="378" x2="112" y2="402" stroke-width="1"/>
+                <line x1="115" y1="376" x2="100" y2="394" stroke-width="1"/>
+                <line x1="388" y1="378" x2="396" y2="398" stroke-width="1"/>
+                <line x1="385" y1="378" x2="392" y2="400" stroke-width="1"/>
+                <line x1="382" y1="378" x2="388" y2="402" stroke-width="1"/>
+                <line x1="385" y1="376" x2="400" y2="394" stroke-width="1"/>
+              </g>
+
+              <!-- ===== FOOT BONES (족골 - 간략) ===== -->
+              <g class="bone-detail">
+                <line x1="190" y1="698" x2="184" y2="720" stroke-width="1.5"/>
+                <line x1="194" y1="698" x2="192" y2="722" stroke-width="1.5"/>
+                <line x1="198" y1="698" x2="200" y2="720" stroke-width="1.5"/>
+                <line x1="306" y1="698" x2="316" y2="720" stroke-width="1.5"/>
+                <line x1="310" y1="698" x2="308" y2="722" stroke-width="1.5"/>
+                <line x1="302" y1="698" x2="300" y2="720" stroke-width="1.5"/>
+              </g>
+            </g>
+
+            <!-- ========== MUSCULAR (근육계) - 정교화 ========== -->
+            <g id="layer-muscular" class="body-layer" data-system="muscular">
+              <!-- ===== TRAPEZIUS (승모근) ===== -->
+              <path d="M205,166 Q220,156 250,145 Q280,156 295,166 L288,188 Q270,178 250,174 Q230,178 212,188 Z" class="organ" data-organ="trapezius" data-label="승모근"/>
+              <!-- Trap fibers (decorative) -->
+              <line x1="250" y1="148" x2="220" y2="178" class="muscle-fiber"/>
+              <line x1="250" y1="148" x2="280" y2="178" class="muscle-fiber"/>
+              <line x1="250" y1="152" x2="230" y2="182" class="muscle-fiber"/>
+              <line x1="250" y1="152" x2="270" y2="182" class="muscle-fiber"/>
+
+              <!-- ===== DELTOIDS (삼각근) ===== -->
+              <path d="M170,168 Q158,172 148,185 Q140,200 142,210 L158,208 Q162,195 166,185 Q172,174 178,170 Z" class="organ" data-organ="deltoid_l" data-label="삼각근"/>
+              <path d="M330,168 Q342,172 352,185 Q360,200 358,210 L342,208 Q338,195 334,185 Q328,174 322,170 Z" class="organ" data-organ="deltoid_r" data-label="삼각근"/>
+
+              <!-- ===== PECTORALS (대흉근) ===== -->
+              <path d="M195,185 Q205,178 228,180 L248,195 L248,220 Q240,226 220,224 Q200,220 192,210 Q188,200 195,185 Z" class="organ" data-organ="pectoral_l" data-label="대흉근"/>
+              <path d="M305,185 Q295,178 272,180 L252,195 L252,220 Q260,226 280,224 Q300,220 308,210 Q312,200 305,185 Z" class="organ" data-organ="pectoral_r" data-label="대흉근"/>
+              <!-- Pectoral fibers -->
+              <line x1="200" y1="190" x2="245" y2="205" class="muscle-fiber"/>
+              <line x1="205" y1="200" x2="246" y2="212" class="muscle-fiber"/>
+              <line x1="300" y1="190" x2="255" y2="205" class="muscle-fiber"/>
+              <line x1="295" y1="200" x2="254" y2="212" class="muscle-fiber"/>
+
+              <!-- ===== BICEPS (이두근) ===== -->
+              <path d="M148,215 Q142,220 136,240 Q132,260 134,278 Q138,285 144,280 Q148,260 150,240 Q152,225 150,218 Z" class="organ" data-organ="biceps_l" data-label="이두근"/>
+              <path d="M352,215 Q358,220 364,240 Q368,260 366,278 Q362,285 356,280 Q352,260 350,240 Q348,225 350,218 Z" class="organ" data-organ="biceps_r" data-label="이두근"/>
+
+              <!-- ===== TRICEPS (삼두근) - 신규 ===== -->
+              <path d="M155,218 Q160,225 162,245 Q164,265 160,282 Q156,288 150,284 Q146,265 148,245 Q150,228 153,220 Z" class="organ" data-organ="biceps_l" data-label="삼두근" opacity="0.7"/>
+              <path d="M345,218 Q340,225 338,245 Q336,265 340,282 Q344,288 350,284 Q354,265 352,245 Q350,228 347,220 Z" class="organ" data-organ="biceps_r" data-label="삼두근" opacity="0.7"/>
+
+              <!-- ===== LATISSIMUS DORSI (광배근) - 신규 ===== -->
+              <path d="M190,210 Q180,225 175,250 Q172,275 178,295 L195,300 Q205,285 210,260 Q212,240 205,220 Q200,210 192,208 Z" class="organ" data-organ="pectoral_l" data-label="광배근" opacity="0.5"/>
+              <path d="M310,210 Q320,225 325,250 Q328,275 322,295 L305,300 Q295,285 290,260 Q288,240 295,220 Q300,210 308,208 Z" class="organ" data-organ="pectoral_r" data-label="광배근" opacity="0.5"/>
+
+              <!-- ===== RECTUS ABDOMINIS (복직근 - 6팩) ===== -->
+              <g class="organ" data-organ="abs" data-label="복직근">
+                <rect x="232" y="240" width="36" height="90" rx="6" stroke-width="1.5"/>
+                <!-- Tendinous intersections (6-pack lines) -->
+                <line x1="234" y1="258" x2="266" y2="258" class="muscle-fiber" stroke-width="1"/>
+                <line x1="234" y1="275" x2="266" y2="275" class="muscle-fiber" stroke-width="1"/>
+                <line x1="234" y1="292" x2="266" y2="292" class="muscle-fiber" stroke-width="1"/>
+                <line x1="234" y1="310" x2="266" y2="310" class="muscle-fiber" stroke-width="1"/>
+                <!-- Linea alba (center line) -->
+                <line x1="250" y1="242" x2="250" y2="328" class="muscle-fiber" stroke-width="0.8"/>
+              </g>
+
+              <!-- ===== EXTERNAL OBLIQUES (외복사근) - 신규 ===== -->
+              <path d="M194,245 Q200,260 205,280 L210,305 L230,310 L230,250 Q220,240 205,238 Z" class="organ" data-organ="abs" data-label="외복사근" opacity="0.4" fill="none"/>
+              <path d="M306,245 Q300,260 295,280 L290,305 L270,310 L270,250 Q280,240 295,238 Z" class="organ" data-organ="abs" data-label="외복사근" opacity="0.4" fill="none"/>
+
+              <!-- ===== GLUTEUS (둔근) - 신규 ===== -->
+              <path d="M195,410 Q188,420 186,440 Q188,458 200,465 L220,460 Q225,445 222,430 Q218,418 210,412 Z" class="organ" data-organ="quad_l" data-label="둔근" opacity="0.6"/>
+              <path d="M305,410 Q312,420 314,440 Q312,458 300,465 L280,460 Q275,445 278,430 Q282,418 290,412 Z" class="organ" data-organ="quad_r" data-label="둔근" opacity="0.6"/>
+
+              <!-- ===== QUADRICEPS (대퇴사두근) ===== -->
+              <path d="M200,465 Q195,480 194,510 Q194,540 198,560 Q204,575 212,572 Q218,555 218,530 Q218,500 215,480 Q210,468 205,465 Z" class="organ" data-organ="quad_l" data-label="대퇴사두근"/>
+              <path d="M300,465 Q305,480 306,510 Q306,540 302,560 Q296,575 288,572 Q282,555 282,530 Q282,500 285,480 Q290,468 295,465 Z" class="organ" data-organ="quad_r" data-label="대퇴사두근"/>
+              <!-- Vastus medialis -->
+              <path d="M216,520 Q220,540 218,565 Q214,575 210,570 Q208,555 210,535 Z" class="organ" data-organ="quad_l" data-label="내측광근" opacity="0.5" fill="none"/>
+              <path d="M284,520 Q280,540 282,565 Q286,575 290,570 Q292,555 290,535 Z" class="organ" data-organ="quad_r" data-label="내측광근" opacity="0.5" fill="none"/>
+
+              <!-- ===== HAMSTRINGS (햄스트링) - 신규 ===== -->
+              <path d="M208,468 Q202,485 200,510 Q200,540 204,565 L214,568 Q216,545 214,515 Q212,490 210,470 Z" class="organ" data-organ="quad_l" data-label="햄스트링" opacity="0.4" fill="none"/>
+              <path d="M292,468 Q298,485 300,510 Q300,540 296,565 L286,568 Q284,545 286,515 Q288,490 290,470 Z" class="organ" data-organ="quad_r" data-label="햄스트링" opacity="0.4" fill="none"/>
+
+              <!-- ===== TIBIALIS ANTERIOR (전경골근) - 신규 ===== -->
+              <path d="M190,615 Q186,630 185,650 Q186,670 190,685 L196,682 Q194,665 194,645 Q194,630 196,618 Z" class="organ" data-organ="calf_l" data-label="전경골근" opacity="0.5" fill="none"/>
+              <path d="M310,615 Q314,630 315,650 Q314,670 310,685 L304,682 Q306,665 306,645 Q306,630 304,618 Z" class="organ" data-organ="calf_r" data-label="전경골근" opacity="0.5" fill="none"/>
+
+              <!-- ===== CALVES (비복근/가자미근) ===== -->
+              <path d="M198,618 Q192,625 190,645 Q190,668 194,685 Q200,695 206,690 Q208,670 206,650 Q204,632 200,622 Z" class="organ" data-organ="calf_l" data-label="비복근"/>
+              <path d="M302,618 Q308,625 310,645 Q310,668 306,685 Q300,695 294,690 Q292,670 294,650 Q296,632 300,622 Z" class="organ" data-organ="calf_r" data-label="비복근"/>
+              <!-- Gastrocnemius heads -->
+              <path d="M196,618 Q192,622 194,628 Q198,624 200,618" class="muscle-fiber"/>
+              <path d="M304,618 Q308,622 306,628 Q302,624 300,618" class="muscle-fiber"/>
+
+              <!-- ===== FOREARM MUSCLES (전완근) - 신규 간략 ===== -->
+              <path d="M130,292 Q124,310 118,340 Q114,360 112,378 L120,380 Q122,358 126,335 Q130,310 134,295 Z" class="organ" data-organ="biceps_l" data-label="전완근" opacity="0.4" fill="none"/>
+              <path d="M370,292 Q376,310 382,340 Q386,360 388,378 L380,380 Q378,358 374,335 Q370,310 366,295 Z" class="organ" data-organ="biceps_r" data-label="전완근" opacity="0.4" fill="none"/>
+            </g>
+
+            <!-- ========== CIRCULATORY (순환계) - 정교화 ========== -->
+            <g id="layer-circulatory" class="body-layer" data-system="circulatory">
+              <!-- ===== HEART (심장 - 4방 구조) ===== -->
+              <g class="organ organ-vital" data-organ="heart" data-label="심장">
+                <!-- Heart outline -->
+                <path d="M232,206 Q222,190 230,178 Q240,170 250,182 Q260,170 270,178 Q278,190 268,206 L250,230 Z" stroke-width="2"/>
+                <!-- Septum (중격) -->
+                <line x1="250" y1="182" x2="250" y2="226" stroke="var(--c-circulatory)" stroke-width="1" opacity="0.5"/>
+                <!-- Atrial/ventricular line -->
+                <path d="M235,200 Q243,196 250,198 Q257,196 265,200" stroke="var(--c-circulatory)" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <!-- Coronary arteries -->
+                <path d="M244,192 Q236,200 234,210 Q234,218 240,222" stroke="#ef4444" stroke-width="0.8" fill="none" opacity="0.6"/>
+                <path d="M256,192 Q264,200 266,210 Q266,218 260,222" stroke="#ef4444" stroke-width="0.8" fill="none" opacity="0.6"/>
+                <!-- Chamber labels (RA, LA, RV, LV implied by quadrants) -->
+                <circle cx="243" cy="192" r="2" fill="#ef4444" opacity="0.4"/>
+                <circle cx="257" cy="192" r="2" fill="#ef4444" opacity="0.4"/>
+                <circle cx="243" cy="210" r="2" fill="#ef4444" opacity="0.4"/>
+                <circle cx="257" cy="210" r="2" fill="#ef4444" opacity="0.4"/>
+              </g>
+
+              <!-- ===== AORTIC ARCH (대동맥궁) ===== -->
+              <path d="M254,182 Q254,172 260,168 Q270,164 278,170 Q282,176 280,186" class="vessel artery" data-organ="aorta" data-label="대동맥궁" stroke-width="3.5"/>
+              <!-- Ascending aorta -->
+              <line x1="254" y1="225" x2="254" y2="185" class="vessel artery" stroke-width="3"/>
+              <!-- Descending aorta -->
+              <path d="M278,186 L274,220 Q268,260 262,300 L258,360 L255,400" class="vessel artery" data-organ="aorta" data-label="대동맥" stroke-width="3"/>
+              <!-- Abdominal aorta tapers -->
+              <path d="M255,400 L253,430" class="vessel artery" stroke-width="2.5"/>
+
+              <!-- ===== PULMONARY ARTERIES (폐동맥) ===== -->
+              <path d="M245,186 Q235,178 222,180 Q210,185 205,195" class="vessel" stroke="#a78bfa" stroke-width="2" fill="none" opacity="0.6"/>
+              <path d="M262,180 Q275,175 288,178 Q298,184 300,195" class="vessel" stroke="#a78bfa" stroke-width="2" fill="none" opacity="0.6"/>
+
+              <!-- ===== CAROTID ARTERIES (경동맥) ===== -->
+              <path d="M260,170 Q262,155 260,140 Q258,125 255,110" class="vessel artery" data-organ="carotid_r" data-label="경동맥" stroke-width="2"/>
+              <path d="M256,170 Q254,155 256,140 Q258,125 255,110" class="vessel artery" data-organ="carotid_l" data-label="경동맥" stroke-width="2"/>
+              <!-- Carotid bifurcation to head -->
+              <path d="M255,110 Q245,90 235,70" class="vessel artery thin" opacity="0.4"/>
+              <path d="M255,110 Q265,90 270,70" class="vessel artery thin" opacity="0.4"/>
+
+              <!-- ===== SUBCLAVIAN ARTERIES (쇄골하동맥) ===== -->
+              <path d="M260,170 Q270,166 290,168 Q310,172 325,178" class="vessel artery" data-organ="subclavian_r" data-label="쇄골하동맥" stroke-width="2.5"/>
+              <path d="M256,170 Q240,166 218,168 Q198,172 180,178" class="vessel artery" data-organ="subclavian_l" data-label="쇄골하동맥" stroke-width="2.5"/>
+              <!-- Brachial arteries -->
+              <path d="M180,178 Q165,200 148,250 Q132,300 118,370" class="vessel artery thin" opacity="0.5"/>
+              <path d="M325,178 Q340,200 355,250 Q370,300 385,370" class="vessel artery thin" opacity="0.5"/>
+
+              <!-- ===== ILIAC ARTERIES (장골동맥) ===== -->
+              <path d="M253,430 Q245,440 232,450 Q220,458 215,465" class="vessel artery" data-organ="iliac_l" data-label="장골동맥" stroke-width="2.5"/>
+              <path d="M253,430 Q260,440 272,450 Q282,458 288,465" class="vessel artery" data-organ="iliac_r" data-label="장골동맥" stroke-width="2.5"/>
+
+              <!-- ===== FEMORAL ARTERIES (대퇴동맥) ===== -->
+              <path d="M215,465 Q210,490 205,530 Q200,570 198,600" class="vessel artery" data-organ="femoral_l" data-label="대퇴동맥" stroke-width="2"/>
+              <path d="M288,465 Q292,490 296,530 Q300,570 302,600" class="vessel artery" data-organ="femoral_r" data-label="대퇴동맥" stroke-width="2"/>
+              <!-- Lower leg arteries -->
+              <path d="M198,600 Q196,640 194,680" class="vessel artery thin" opacity="0.3"/>
+              <path d="M302,600 Q304,640 306,680" class="vessel artery thin" opacity="0.3"/>
+
+              <!-- ===== VEINS (정맥계) ===== -->
+              <!-- Superior vena cava -->
+              <path d="M242,182 Q238,170 235,160 Q232,150 234,140" class="vessel vein" data-organ="vena_cava" data-label="상대정맥" stroke-width="3" opacity="0.6"/>
+              <!-- Inferior vena cava -->
+              <path d="M242,225 L240,260 Q238,300 240,340 L242,400 L244,430" class="vessel vein" data-organ="vena_cava" data-label="하대정맥" stroke-width="3"/>
+              <!-- Jugular veins -->
+              <path d="M234,140 Q236,120 240,100" class="vessel vein thin" opacity="0.3"/>
+              <path d="M234,140 Q230,120 225,100" class="vessel vein thin" opacity="0.3"/>
+              <!-- Iliac veins -->
+              <path d="M244,430 Q238,445 228,458" class="vessel vein thin" opacity="0.4"/>
+              <path d="M244,430 Q252,445 262,458" class="vessel vein thin" opacity="0.4"/>
+              <!-- Femoral veins -->
+              <path d="M228,458 Q222,500 216,560 Q212,590 210,610" class="vessel vein thin" opacity="0.3"/>
+              <path d="M262,458 Q268,500 274,560 Q278,590 280,610" class="vessel vein thin" opacity="0.3"/>
+            </g>
+
+            <!-- ========== DIGESTIVE (소화계) - 정교화 ========== -->
+            <g id="layer-digestive" class="body-layer" data-system="digestive">
+              <!-- ===== ESOPHAGUS (식도) ===== -->
+              <path d="M250,130 Q252,160 252,190 Q252,210 250,230 Q248,240 246,248" class="organ-tube" data-organ="esophagus" data-label="식도" stroke-width="3"/>
+
+              <!-- ===== STOMACH (위 - fundus/body/antrum) ===== -->
+              <g class="organ" data-organ="stomach" data-label="위">
+                <path d="M244,248 Q228,246 218,252 Q208,262 206,278 Q206,295 216,306 Q226,314 240,312 Q255,310 264,300 Q270,288 268,272 Q266,258 258,250 Q250,246 244,248 Z" stroke-width="1.8"/>
+                <!-- Fundus (위저부) -->
+                <path d="M224,250 Q218,248 214,255 Q212,264 216,270" stroke="var(--c-digestive)" stroke-width="0.7" fill="none" opacity="0.4"/>
+                <!-- Greater curvature rugae (주름) -->
+                <path d="M212,270 Q216,278 214,286" stroke="var(--c-digestive)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <path d="M216,288 Q220,296 224,302" stroke="var(--c-digestive)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <!-- Pylorus marker -->
+                <line x1="262" y1="298" x2="268" y2="302" stroke="var(--c-digestive)" stroke-width="1.5" opacity="0.5"/>
+              </g>
+
+              <!-- ===== LIVER (간 - 좌우엽 구분) ===== -->
+              <g class="organ" data-organ="liver" data-label="간">
+                <path d="M268,228 Q290,224 310,228 Q325,234 332,248 Q336,262 330,276 Q322,288 305,290 Q288,292 272,288 Q260,282 256,268 Q254,252 262,238 Q264,232 268,228 Z" stroke-width="1.8"/>
+                <!-- Falciform ligament (정중구 - 좌우엽 경계) -->
+                <path d="M284,230 Q280,248 278,268 Q276,280 280,290" stroke="var(--c-digestive)" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <!-- Hepatic veins (간정맥 - 장식) -->
+                <path d="M290,240 Q300,250 305,265" stroke="var(--c-digestive)" stroke-width="0.5" fill="none" opacity="0.25"/>
+                <path d="M275,242 Q270,255 270,270" stroke="var(--c-digestive)" stroke-width="0.5" fill="none" opacity="0.25"/>
+              </g>
+
+              <!-- ===== GALLBLADDER (담낭) ===== -->
+              <path d="M298,286 Q302,290 304,298 Q304,308 300,312 Q296,314 294,308 Q294,298 296,290 Z" class="organ organ-small" data-organ="gallbladder" data-label="담낭"/>
+              <!-- Bile duct -->
+              <path d="M296,312 Q290,318 280,320" stroke="var(--c-digestive)" stroke-width="0.8" fill="none" opacity="0.3"/>
+
+              <!-- ===== PANCREAS (췌장 - head/body/tail) ===== -->
+              <g class="organ" data-organ="pancreas_d" data-label="췌장">
+                <!-- Head (두부 - duodenum curve) -->
+                <path d="M270,310 Q280,308 286,312 Q290,318 288,326 Q284,330 276,328 Q270,324 268,318 Z" stroke-width="1.2"/>
+                <!-- Body + Tail -->
+                <path d="M270,318 Q260,316 248,314 Q236,312 224,314 Q216,318 214,322 Q218,326 228,324 Q240,322 252,320 Q262,318 270,318" stroke-width="1.2" fill="none"/>
+              </g>
+
+              <!-- ===== DUODENUM (십이지장) ===== -->
+              <path d="M264,300 Q272,304 278,310 Q284,318 286,328 Q286,338 280,342 Q274,344 268,340" class="organ-tube" data-organ="small_intestine" data-label="십이지장" stroke-width="3.5" opacity="0.7"/>
+
+              <!-- ===== SMALL INTESTINE (소장 - 더 많은 루프) ===== -->
+              <path d="M268,340 Q258,342 248,338 Q238,334 232,340 Q226,348 232,356 Q240,362 252,358 Q264,354 272,360 Q278,368 272,376 Q264,382 252,378 Q240,374 232,380 Q226,388 234,394 Q244,398 256,394 Q266,390 270,396 Q272,404 264,408 Q254,412 244,408 Q234,404 228,410 Q224,418 232,424 Q242,428 252,424" class="organ-tube organ-tube-thick" data-organ="small_intestine" data-label="소장" fill="none" stroke-width="3"/>
+
+              <!-- ===== COLON (대장 - 상행/횡행/하행/S자) ===== -->
+              <g class="organ" data-organ="colon" data-label="대장" fill="none" stroke-width="5">
+                <!-- Cecum + Appendix (맹장 + 충수) -->
+                <path d="M310,395 Q312,405 310,412 Q306,416 302,412" opacity="0.6"/>
+                <path d="M310,412 Q314,420 312,426" stroke-width="2" opacity="0.4" stroke-dasharray="2 2"/>
+                <!-- Ascending colon (상행결장) -->
+                <path d="M310,395 L310,340 Q310,325 305,318"/>
+                <!-- Hepatic flexure -->
+                <path d="M305,318 Q300,310 290,308"/>
+                <!-- Transverse colon (횡행결장) -->
+                <path d="M290,308 Q270,305 250,308 Q230,311 210,308"/>
+                <!-- Splenic flexure -->
+                <path d="M210,308 Q200,310 195,318"/>
+                <!-- Descending colon (하행결장) -->
+                <path d="M195,318 L195,380 Q195,395 200,405"/>
+                <!-- Sigmoid colon (S자 결장) -->
+                <path d="M200,405 Q210,418 225,420 Q240,418 250,425 Q255,432 250,438"/>
+              </g>
+
+              <!-- ===== RECTUM (직장) ===== -->
+              <path d="M250,438 L250,452" class="organ-tube" data-organ="rectum" data-label="직장" stroke-width="4"/>
+            </g>
+
+            <!-- ========== NERVOUS (신경계) - 정교화 ========== -->
+            <g id="layer-nervous" class="body-layer" data-system="nervous">
+              <!-- ===== BRAIN (뇌 - 엽 구분) ===== -->
+              <g class="organ organ-vital" data-organ="brain" data-label="뇌">
+                <!-- Cerebrum outline -->
+                <path d="M218,48 Q220,26 250,22 Q280,26 282,48 Q284,66 274,78 Q264,86 250,86 Q236,86 226,78 Q216,66 218,48 Z" stroke-width="2"/>
+                <!-- Longitudinal fissure (대뇌종렬) -->
+                <line x1="250" y1="24" x2="250" y2="82" stroke="var(--c-nervous)" stroke-width="0.8" opacity="0.4"/>
+                <!-- Central sulcus (중심구 - 전두/두정엽 경계) -->
+                <path d="M226,52 Q235,48 242,52 Q248,55 250,50" stroke="var(--c-nervous)" stroke-width="0.8" fill="none" opacity="0.5"/>
+                <path d="M274,52 Q265,48 258,52 Q252,55 250,50" stroke="var(--c-nervous)" stroke-width="0.8" fill="none" opacity="0.5"/>
+                <!-- Lateral sulcus (외측구 - 측두엽 경계) -->
+                <path d="M222,62 Q230,58 240,62" stroke="var(--c-nervous)" stroke-width="0.7" fill="none" opacity="0.4"/>
+                <path d="M278,62 Q270,58 260,62" stroke="var(--c-nervous)" stroke-width="0.7" fill="none" opacity="0.4"/>
+                <!-- Gyri pattern (뇌구/뇌회 - 접힌 선) -->
+                <path d="M225,38 Q232,35 238,40" stroke="var(--c-nervous)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <path d="M228,46 Q236,43 243,48" stroke="var(--c-nervous)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <path d="M275,38 Q268,35 262,40" stroke="var(--c-nervous)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <path d="M272,46 Q264,43 257,48" stroke="var(--c-nervous)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <!-- Parieto-occipital fissure -->
+                <path d="M230,68 Q238,65 244,70" stroke="var(--c-nervous)" stroke-width="0.6" fill="none" opacity="0.3"/>
+                <path d="M270,68 Q262,65 256,70" stroke="var(--c-nervous)" stroke-width="0.6" fill="none" opacity="0.3"/>
+              </g>
+
+              <!-- ===== CEREBELLUM (소뇌 - folia 표현) ===== -->
+              <g class="organ organ-small" data-organ="cerebellum" data-label="소뇌">
+                <ellipse cx="250" cy="94" rx="20" ry="11"/>
+                <!-- Folia (가로 줄무늬) -->
+                <line x1="234" y1="90" x2="266" y2="90" stroke="var(--c-nervous)" stroke-width="0.5" opacity="0.4"/>
+                <line x1="232" y1="94" x2="268" y2="94" stroke="var(--c-nervous)" stroke-width="0.5" opacity="0.4"/>
+                <line x1="234" y1="98" x2="266" y2="98" stroke="var(--c-nervous)" stroke-width="0.5" opacity="0.4"/>
+                <!-- Vermis (충부) -->
+                <line x1="250" y1="84" x2="250" y2="104" stroke="var(--c-nervous)" stroke-width="0.6" opacity="0.3"/>
+              </g>
+
+              <!-- ===== BRAINSTEM (뇌간) - 신규 ===== -->
+              <g class="organ organ-small" data-organ="brain" data-label="뇌간">
+                <!-- Midbrain (중뇌) -->
+                <rect x="246" y="86" width="8" height="6" rx="2" opacity="0.7"/>
+                <!-- Pons (교뇌) -->
+                <ellipse cx="250" cy="97" rx="8" ry="4" opacity="0.5"/>
+                <!-- Medulla oblongata (연수) -->
+                <path d="M246,101 L254,101 L252,112 L248,112 Z" opacity="0.6"/>
+              </g>
+
+              <!-- ===== EYES (눈 - 정교화) ===== -->
+              <g class="organ organ-small" data-organ="eye_l" data-label="눈">
+                <ellipse cx="236" cy="67" rx="7" ry="5.5"/>
+                <!-- Iris -->
+                <circle cx="236" cy="67" r="3" fill="var(--c-nervous)" opacity="0.3"/>
+                <!-- Pupil -->
+                <circle cx="236" cy="67" r="1.5" fill="var(--c-nervous)" opacity="0.6"/>
+              </g>
+              <g class="organ organ-small" data-organ="eye_r" data-label="눈">
+                <ellipse cx="264" cy="67" rx="7" ry="5.5"/>
+                <circle cx="264" cy="67" r="3" fill="var(--c-nervous)" opacity="0.3"/>
+                <circle cx="264" cy="67" r="1.5" fill="var(--c-nervous)" opacity="0.6"/>
+              </g>
+
+              <!-- ===== OPTIC NERVES (시신경) ===== -->
+              <path d="M231,69 Q226,72 222,74 Q218,76 215,76" class="nerve-branch" data-organ="optic_nerve" data-label="시신경"/>
+              <path d="M269,69 Q274,72 278,74 Q282,76 285,76" class="nerve-branch"/>
+              <!-- Optic chiasm -->
+              <path d="M236,70 Q242,78 250,80 Q258,78 264,70" class="nerve-branch" stroke-width="1" opacity="0.3"/>
+
+              <!-- ===== SPINAL CORD (척수) ===== -->
+              <path d="M250,112 L250,350" class="nerve-line" data-organ="spinal_cord" data-label="척수" stroke-width="3.5"/>
+              <!-- Cauda equina (마미총) -->
+              <path d="M250,350 Q246,370 240,400 Q236,420 232,440" class="nerve-branch" stroke-width="1.2" opacity="0.5"/>
+              <path d="M250,350 Q254,370 260,400 Q264,420 268,440" class="nerve-branch" stroke-width="1.2" opacity="0.5"/>
+              <path d="M250,350 Q248,380 248,420" class="nerve-branch" stroke-width="1" opacity="0.4"/>
+              <path d="M250,350 Q252,380 252,420" class="nerve-branch" stroke-width="1" opacity="0.4"/>
+
+              <!-- ===== SPINAL NERVE ROOTS (척수 신경근) ===== -->
+              <!-- Cervical roots C5-C8 -->
+              <line x1="250" y1="160" x2="238" y2="156" class="nerve-branch" stroke-width="0.8" opacity="0.4"/>
+              <line x1="250" y1="160" x2="262" y2="156" class="nerve-branch" stroke-width="0.8" opacity="0.4"/>
+              <line x1="250" y1="168" x2="236" y2="164" class="nerve-branch" stroke-width="0.8" opacity="0.4"/>
+              <line x1="250" y1="168" x2="264" y2="164" class="nerve-branch" stroke-width="0.8" opacity="0.4"/>
+              <!-- Thoracic roots (intercostal) -->
+              <line x1="250" y1="200" x2="236" y2="198" class="nerve-branch" stroke-width="0.5" opacity="0.25"/>
+              <line x1="250" y1="200" x2="264" y2="198" class="nerve-branch" stroke-width="0.5" opacity="0.25"/>
+              <line x1="250" y1="230" x2="236" y2="228" class="nerve-branch" stroke-width="0.5" opacity="0.25"/>
+              <line x1="250" y1="230" x2="264" y2="228" class="nerve-branch" stroke-width="0.5" opacity="0.25"/>
+              <line x1="250" y1="260" x2="236" y2="258" class="nerve-branch" stroke-width="0.5" opacity="0.25"/>
+              <line x1="250" y1="260" x2="264" y2="258" class="nerve-branch" stroke-width="0.5" opacity="0.25"/>
+
+              <!-- ===== BRACHIAL PLEXUS (상완신경총) ===== -->
+              <path d="M250,160 Q240,165 225,172 Q205,180 180,188" class="nerve-branch" data-organ="brachial_l" data-label="상완신경총" stroke-width="1.8"/>
+              <path d="M250,160 Q260,165 275,172 Q295,180 320,188" class="nerve-branch" data-organ="brachial_r" data-label="상완신경총" stroke-width="1.8"/>
+              <!-- Median/Ulnar/Radial nerves (팔 신경) -->
+              <path d="M180,188 Q160,230 140,280 Q122,330 108,380" class="nerve-branch thin" opacity="0.35"/>
+              <path d="M180,188 Q165,235 145,285 Q130,335 115,380" class="nerve-branch thin" opacity="0.25"/>
+              <path d="M320,188 Q340,230 360,280 Q378,330 392,380" class="nerve-branch thin" opacity="0.35"/>
+              <path d="M320,188 Q335,235 355,285 Q370,335 385,380" class="nerve-branch thin" opacity="0.25"/>
+
+              <!-- ===== SCIATIC NERVE (좌골신경) ===== -->
+              <path d="M242,345 Q232,380 220,420 Q212,445 208,460" class="nerve-branch" data-organ="sciatic_l" data-label="좌골신경" stroke-width="2"/>
+              <path d="M258,345 Q268,380 280,420 Q288,445 292,460" class="nerve-branch" data-organ="sciatic_r" data-label="좌골신경" stroke-width="2"/>
+              <!-- Tibial + peroneal nerves -->
+              <path d="M208,460 Q204,500 200,550 Q196,600 194,660 Q192,690 190,710" class="nerve-branch thin" opacity="0.3"/>
+              <path d="M208,460 Q200,500 196,540 Q194,570 192,600" class="nerve-branch thin" opacity="0.2"/>
+              <path d="M292,460 Q296,500 300,550 Q304,600 306,660 Q308,690 310,710" class="nerve-branch thin" opacity="0.3"/>
+              <path d="M292,460 Q300,500 304,540 Q306,570 308,600" class="nerve-branch thin" opacity="0.2"/>
+            </g>
+
+            <!-- ========== ENDOCRINE (내분비계) - 정교화 ========== -->
+            <g id="layer-endocrine" class="body-layer" data-system="endocrine">
+              <!-- ===== HYPOTHALAMUS (시상하부 - 뇌 안쪽) ===== -->
+              <g class="organ organ-small" data-organ="hypothalamus" data-label="시상하부">
+                <ellipse cx="250" cy="62" rx="10" ry="5"/>
+                <!-- Neural connections -->
+                <line x1="250" y1="67" x2="250" y2="72" stroke="var(--c-endocrine)" stroke-width="0.8" opacity="0.5"/>
+              </g>
+
+              <!-- ===== PITUITARY (뇌하수체 - 시상하부 아래) ===== -->
+              <g class="organ organ-small" data-organ="pituitary" data-label="뇌하수체">
+                <ellipse cx="250" cy="76" rx="6" ry="4"/>
+                <!-- Anterior/Posterior division -->
+                <line x1="250" y1="73" x2="250" y2="79" stroke="var(--c-endocrine)" stroke-width="0.4" opacity="0.4"/>
+                <!-- Infundibulum (stalk) -->
+                <line x1="250" y1="67" x2="250" y2="72" stroke="var(--c-endocrine)" stroke-width="1" opacity="0.6"/>
+              </g>
+
+              <!-- ===== PINEAL (송과체) ===== -->
+              <g class="organ organ-small" data-organ="pineal" data-label="송과체">
+                <path d="M248,44 Q250,40 252,44 Q254,48 250,50 Q246,48 248,44 Z"/>
+              </g>
+
+              <!-- ===== THYROID (갑상선 - 나비형) ===== -->
+              <g class="organ" data-organ="thyroid" data-label="갑상선">
+                <!-- Right lobe -->
+                <path d="M254,144 Q258,140 264,142 Q270,148 268,158 Q266,166 260,168 Q256,166 254,160 Z" stroke-width="1.5"/>
+                <!-- Left lobe -->
+                <path d="M246,144 Q242,140 236,142 Q230,148 232,158 Q234,166 240,168 Q244,166 246,160 Z" stroke-width="1.5"/>
+                <!-- Isthmus (협부) -->
+                <rect x="246" y="152" width="8" height="4" rx="1" fill="none" stroke="var(--c-endocrine)" stroke-width="1" opacity="0.6"/>
+              </g>
+
+              <!-- ===== PARATHYROID (부갑상선 - 갑상선 뒤에 4개) ===== -->
+              <circle cx="232" cy="150" r="2.5" class="organ organ-small" data-organ="parathyroid_l" data-label="부갑상선"/>
+              <circle cx="232" cy="160" r="2.5" class="organ organ-small" data-organ="parathyroid_l" data-label="부갑상선"/>
+              <circle cx="268" cy="150" r="2.5" class="organ organ-small" data-organ="parathyroid_r" data-label="부갑상선"/>
+              <circle cx="268" cy="160" r="2.5" class="organ organ-small" data-organ="parathyroid_r" data-label="부갑상선"/>
+
+              <!-- ===== THYMUS (흉선) ===== -->
+              <g class="organ" data-organ="thymus" data-label="흉선">
+                <path d="M240,182 Q236,186 236,198 Q238,210 244,214 L250,212 L256,214 Q262,210 264,198 Q264,186 260,182 Q256,178 250,180 Q244,178 240,182 Z" stroke-width="1.5"/>
+                <!-- Lobule pattern -->
+                <path d="M242,194 Q246,190 250,194" stroke="var(--c-endocrine)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <path d="M250,194 Q254,190 258,194" stroke="var(--c-endocrine)" stroke-width="0.5" fill="none" opacity="0.3"/>
+              </g>
+
+              <!-- ===== ADRENAL GLANDS (부신 - 삼각형/피라미드) ===== -->
+              <g class="organ organ-small" data-organ="adrenal_l" data-label="좌부신">
+                <path d="M210,268 L224,262 L228,274 Q222,280 214,278 Z"/>
+                <!-- Cortex/Medulla -->
+                <path d="M216,270 L222,266 L224,272" stroke="var(--c-endocrine)" stroke-width="0.5" fill="none" opacity="0.4"/>
+              </g>
+              <g class="organ organ-small" data-organ="adrenal_r" data-label="우부신">
+                <path d="M290,268 L276,262 L272,274 Q278,280 286,278 Z"/>
+                <path d="M284,270 L278,266 L276,272" stroke="var(--c-endocrine)" stroke-width="0.5" fill="none" opacity="0.4"/>
+              </g>
+
+              <!-- ===== PANCREAS ENDOCRINE (췌장 랑게르한스섬) ===== -->
+              <g class="organ" data-organ="pancreas_e" data-label="췌장(랑게르한스섬)">
+                <ellipse cx="256" cy="310" rx="28" ry="7" transform="rotate(-8 256 310)"/>
+                <!-- Islets of Langerhans (작은 점들) -->
+                <circle cx="242" cy="312" r="1.5" fill="var(--c-endocrine)" opacity="0.4"/>
+                <circle cx="252" cy="310" r="1.5" fill="var(--c-endocrine)" opacity="0.4"/>
+                <circle cx="262" cy="308" r="1.5" fill="var(--c-endocrine)" opacity="0.4"/>
+                <circle cx="270" cy="307" r="1.5" fill="var(--c-endocrine)" opacity="0.4"/>
+              </g>
+
+              <!-- ===== GONADS (생식선) ===== -->
+              <g class="organ organ-small" data-organ="gonad_l" data-label="생식선">
+                <ellipse cx="225" cy="432" rx="10" ry="8"/>
+                <!-- Follicle/tubule pattern -->
+                <circle cx="225" cy="432" r="4" fill="none" stroke="var(--c-endocrine)" stroke-width="0.5" opacity="0.3"/>
+              </g>
+              <g class="organ organ-small" data-organ="gonad_r" data-label="생식선">
+                <ellipse cx="275" cy="432" rx="10" ry="8"/>
+                <circle cx="275" cy="432" r="4" fill="none" stroke="var(--c-endocrine)" stroke-width="0.5" opacity="0.3"/>
+              </g>
+            </g>
+
+            <!-- ========== RESPIRATORY (호흡계) - 정교화 ========== -->
+            <g id="layer-respiratory" class="body-layer" data-system="respiratory">
+              <!-- ===== NASAL CAVITY (비강) ===== -->
+              <g class="organ organ-small" data-organ="nasal" data-label="비강">
+                <ellipse cx="250" cy="88" rx="9" ry="6"/>
+                <!-- Nasal septum -->
+                <line x1="250" y1="83" x2="250" y2="93" stroke="var(--c-respiratory)" stroke-width="0.6" opacity="0.4"/>
+                <!-- Turbinates -->
+                <path d="M244,86 Q246,88 244,90" stroke="var(--c-respiratory)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                <path d="M256,86 Q254,88 256,90" stroke="var(--c-respiratory)" stroke-width="0.5" fill="none" opacity="0.3"/>
+              </g>
+
+              <!-- ===== PHARYNX (인두 - nasopharynx/oropharynx/laryngopharynx) ===== -->
+              <g class="organ organ-small" data-organ="pharynx" data-label="인두">
+                <path d="M244,96 L256,96 L258,112 Q258,124 256,128 L244,128 Q242,124 242,112 Z"/>
+                <!-- Division lines -->
+                <line x1="243" y1="106" x2="257" y2="106" stroke="var(--c-respiratory)" stroke-width="0.4" opacity="0.3"/>
+                <line x1="243" y1="118" x2="257" y2="118" stroke="var(--c-respiratory)" stroke-width="0.4" opacity="0.3"/>
+              </g>
+
+              <!-- ===== LARYNX (후두 - thyroid cartilage) ===== -->
+              <g class="organ organ-small" data-organ="larynx" data-label="후두">
+                <path d="M242,128 L258,128 L262,138 L258,144 L250,148 L242,144 L238,138 Z"/>
+                <!-- Vocal folds indicator -->
+                <line x1="244" y1="136" x2="250" y2="138" stroke="var(--c-respiratory)" stroke-width="0.6" opacity="0.4"/>
+                <line x1="256" y1="136" x2="250" y2="138" stroke="var(--c-respiratory)" stroke-width="0.6" opacity="0.4"/>
+              </g>
+
+              <!-- ===== TRACHEA (기관 - C-ring pattern) ===== -->
+              <g class="organ-tube" data-organ="trachea" data-label="기관">
+                <line x1="250" y1="148" x2="250" y2="200" stroke-width="4" stroke-dasharray="5 3"/>
+                <!-- C-shaped cartilage rings -->
+                <path d="M244,154 Q244,152 250,152 Q256,152 256,154" stroke="var(--c-respiratory)" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <path d="M244,162 Q244,160 250,160 Q256,160 256,162" stroke="var(--c-respiratory)" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <path d="M244,170 Q244,168 250,168 Q256,168 256,170" stroke="var(--c-respiratory)" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <path d="M244,178 Q244,176 250,176 Q256,176 256,178" stroke="var(--c-respiratory)" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <path d="M244,186 Q244,184 250,184 Q256,184 256,186" stroke="var(--c-respiratory)" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <path d="M244,194 Q244,192 250,192 Q256,192 256,194" stroke="var(--c-respiratory)" stroke-width="0.8" fill="none" opacity="0.4"/>
+              </g>
+
+              <!-- ===== BRONCHI (기관지 - 1차/2차 분지) ===== -->
+              <!-- Primary bronchi -->
+              <path d="M250,200 Q240,206 228,215 Q218,222 212,228" class="organ-tube" data-organ="bronchus_l" data-label="좌기관지" stroke-width="3"/>
+              <path d="M250,200 Q260,206 272,215 Q282,222 288,228" class="organ-tube" data-organ="bronchus_r" data-label="우기관지" stroke-width="3"/>
+              <!-- Secondary bronchi (2차) -->
+              <path d="M212,228 Q205,235 198,240" stroke="var(--c-respiratory)" stroke-width="1.5" fill="none" opacity="0.4"/>
+              <path d="M218,225 Q210,232 205,242" stroke="var(--c-respiratory)" stroke-width="1.5" fill="none" opacity="0.4"/>
+              <path d="M288,228 Q295,235 302,240" stroke="var(--c-respiratory)" stroke-width="1.5" fill="none" opacity="0.4"/>
+              <path d="M282,225 Q290,232 295,242" stroke="var(--c-respiratory)" stroke-width="1.5" fill="none" opacity="0.4"/>
+              <path d="M286,232 Q292,240 296,250" stroke="var(--c-respiratory)" stroke-width="1.2" fill="none" opacity="0.3"/>
+
+              <!-- ===== LEFT LUNG (좌폐 - 2엽) ===== -->
+              <g class="organ" data-organ="lung_l" data-label="왼쪽 폐">
+                <path d="M192,195 Q178,200 172,230 Q168,260 176,282 Q186,298 205,296 Q225,292 235,270 Q242,245 238,218 Q232,200 215,195 Z" stroke-width="1.8"/>
+                <!-- Oblique fissure (사열 - 상엽/하엽 경계) -->
+                <path d="M228,210 Q215,240 200,268 Q190,282 182,290" stroke="var(--c-respiratory)" stroke-width="1" fill="none" opacity="0.5" stroke-dasharray="4 3"/>
+              </g>
+
+              <!-- ===== RIGHT LUNG (우폐 - 3엽) ===== -->
+              <g class="organ" data-organ="lung_r" data-label="오른쪽 폐">
+                <path d="M308,195 Q322,200 328,230 Q332,260 324,282 Q314,298 295,296 Q275,292 265,270 Q258,245 262,218 Q268,200 285,195 Z" stroke-width="1.8"/>
+                <!-- Oblique fissure (사열) -->
+                <path d="M272,210 Q285,240 300,268 Q310,282 318,290" stroke="var(--c-respiratory)" stroke-width="1" fill="none" opacity="0.5" stroke-dasharray="4 3"/>
+                <!-- Horizontal fissure (수평열 - 우상/우중엽 경계) -->
+                <path d="M268,240 Q280,238 295,240 Q310,242 322,245" stroke="var(--c-respiratory)" stroke-width="1" fill="none" opacity="0.5" stroke-dasharray="4 3"/>
+              </g>
+
+              <!-- ===== DIAPHRAGM (횡격막 - 돔형) ===== -->
+              <path d="M168,296 Q185,310 210,316 Q235,320 250,318 Q265,320 290,316 Q315,310 332,296" class="organ-line" data-organ="diaphragm" data-label="횡격막" fill="none" stroke-width="3"/>
+              <!-- Dome shape emphasis -->
+              <path d="M195,306 Q220,316 250,318 Q280,316 305,306" stroke="var(--c-respiratory)" stroke-width="0.8" fill="none" opacity="0.3"/>
+            </g>
+
+            <!-- ========== IMMUNE/LYMPHATIC (면역/림프계) - 정교화 ========== -->
+            <g id="layer-immune" class="body-layer" data-system="immune">
+              <!-- ===== TONSILS (편도 - 콩 모양) ===== -->
+              <ellipse cx="237" cy="118" rx="6" ry="4" class="organ organ-small" data-organ="tonsil_l" data-label="편도" transform="rotate(-10 237 118)"/>
+              <ellipse cx="263" cy="118" rx="6" ry="4" class="organ organ-small" data-organ="tonsil_r" data-label="편도" transform="rotate(10 263 118)"/>
+
+              <!-- ===== THYMUS (흉선 - 면역계) ===== -->
+              <g class="organ" data-organ="thymus_i" data-label="흉선">
+                <path d="M240,182 Q236,190 238,204 Q242,214 250,212 Q258,214 262,204 Q264,190 260,182 Q256,178 250,180 Q244,178 240,182 Z" stroke-width="1.5"/>
+                <line x1="250" y1="180" x2="250" y2="212" stroke="var(--c-immune)" stroke-width="0.5" opacity="0.3"/>
+              </g>
+
+              <!-- ===== SPLEEN (비장) ===== -->
+              <g class="organ" data-organ="spleen" data-label="비장">
+                <path d="M295,268 Q305,264 315,270 Q322,278 318,290 Q312,298 300,296 Q290,292 288,282 Q288,274 295,268 Z" stroke-width="1.5"/>
+                <!-- Splenic hilum -->
+                <path d="M295,280 Q292,284 294,288" stroke="var(--c-immune)" stroke-width="0.6" fill="none" opacity="0.4"/>
+              </g>
+
+              <!-- ===== LYMPH NODES (림프절 - 콩 모양) ===== -->
+              <!-- Cervical -->
+              <ellipse cx="228" cy="138" rx="5" ry="3.5" class="organ organ-small" data-organ="ln_cervical_l" data-label="경부 림프절" transform="rotate(-15 228 138)"/>
+              <ellipse cx="228" cy="148" rx="4" ry="3" class="organ organ-small" data-organ="ln_cervical_l" data-label="경부 림프절" transform="rotate(-10 228 148)"/>
+              <ellipse cx="272" cy="138" rx="5" ry="3.5" class="organ organ-small" data-organ="ln_cervical_r" data-label="경부 림프절" transform="rotate(15 272 138)"/>
+              <ellipse cx="272" cy="148" rx="4" ry="3" class="organ organ-small" data-organ="ln_cervical_r" data-label="경부 림프절" transform="rotate(10 272 148)"/>
+
+              <!-- Axillary (겨드랑이) -->
+              <ellipse cx="176" cy="198" rx="6" ry="4" class="organ organ-small" data-organ="ln_axillary_l" data-label="겨드랑이 림프절" transform="rotate(-20 176 198)"/>
+              <ellipse cx="176" cy="208" rx="5" ry="3.5" class="organ organ-small" data-organ="ln_axillary_l" data-label="겨드랑이 림프절" transform="rotate(-15 176 208)"/>
+              <ellipse cx="324" cy="198" rx="6" ry="4" class="organ organ-small" data-organ="ln_axillary_r" data-label="겨드랑이 림프절" transform="rotate(20 324 198)"/>
+              <ellipse cx="324" cy="208" rx="5" ry="3.5" class="organ organ-small" data-organ="ln_axillary_r" data-label="겨드랑이 림프절" transform="rotate(15 324 208)"/>
+
+              <!-- Mesenteric (장간막) -->
+              <ellipse cx="260" cy="340" rx="4" ry="3" class="organ organ-small" data-organ="galt" data-label="장간막 림프절"/>
+              <ellipse cx="240" cy="350" rx="4" ry="3" class="organ organ-small" data-organ="galt" data-label="장간막 림프절"/>
+
+              <!-- Inguinal (서혜부) -->
+              <ellipse cx="218" cy="438" rx="6" ry="4" class="organ organ-small" data-organ="ln_inguinal_l" data-label="서혜부 림프절" transform="rotate(-5 218 438)"/>
+              <ellipse cx="218" cy="448" rx="5" ry="3.5" class="organ organ-small" data-organ="ln_inguinal_l" data-label="서혜부 림프절"/>
+              <ellipse cx="282" cy="438" rx="6" ry="4" class="organ organ-small" data-organ="ln_inguinal_r" data-label="서혜부 림프절" transform="rotate(5 282 438)"/>
+              <ellipse cx="282" cy="448" rx="5" ry="3.5" class="organ organ-small" data-organ="ln_inguinal_r" data-label="서혜부 림프절"/>
+
+              <!-- ===== BONE MARROW (골수) ===== -->
+              <g class="organ organ-small" data-organ="bone_marrow" data-label="골수(조혈)">
+                <ellipse cx="250" cy="230" rx="18" ry="6"/>
+                <!-- Marrow pattern -->
+                <circle cx="242" cy="230" r="1.5" fill="var(--c-immune)" opacity="0.3"/>
+                <circle cx="250" cy="230" r="1.5" fill="var(--c-immune)" opacity="0.3"/>
+                <circle cx="258" cy="230" r="1.5" fill="var(--c-immune)" opacity="0.3"/>
+              </g>
+
+              <!-- ===== GALT (장관련 림프조직) ===== -->
+              <g class="organ organ-small" data-organ="galt" data-label="장관련림프조직(GALT)">
+                <!-- Peyer's patches (파이어판) - distributed along intestine -->
+                <ellipse cx="240" cy="368" rx="5" ry="3"/>
+                <ellipse cx="255" cy="380" rx="5" ry="3"/>
+                <ellipse cx="245" cy="392" rx="5" ry="3"/>
+                <ellipse cx="258" cy="404" rx="5" ry="3"/>
+              </g>
+
+              <!-- ===== THORACIC DUCT (흉관) - 신규 ===== -->
+              <path d="M250,440 Q248,420 246,380 Q244,340 244,300 Q244,260 242,220 Q240,190 238,170 Q236,160 240,155" class="lymph-vessel" stroke-width="1.5" opacity="0.5"/>
+
+              <!-- ===== LYMPH VESSELS (림프관 네트워크) ===== -->
+              <!-- Cervical → Axillary -->
+              <path d="M228,145 Q225,160 224,175 Q220,190 180,200" class="lymph-vessel"/>
+              <path d="M272,145 Q275,160 276,175 Q280,190 320,200" class="lymph-vessel"/>
+              <!-- Axillary → Thoracic -->
+              <path d="M180,205 Q200,220 220,240 Q235,260 244,280" class="lymph-vessel"/>
+              <path d="M320,205 Q300,220 280,240 Q265,260 256,280" class="lymph-vessel"/>
+              <!-- Abdominal → Inguinal -->
+              <path d="M244,320 Q240,360 235,400 Q228,420 220,440" class="lymph-vessel"/>
+              <path d="M256,320 Q260,360 265,400 Q272,420 280,440" class="lymph-vessel"/>
+              <!-- Leg vessels -->
+              <path d="M220,450 Q215,500 210,560 Q205,600 200,650" class="lymph-vessel" opacity="0.2"/>
+              <path d="M280,450 Q285,500 290,560 Q295,600 300,650" class="lymph-vessel" opacity="0.2"/>
+            </g>
+
+            <!-- ========== INTEGUMENTARY (외피계) ========== -->
+            <g id="layer-integumentary" class="body-layer" data-system="integumentary">
+              <!-- === SKIN OUTLINES === -->
+              <!-- Head skin -->
+              <ellipse cx="250" cy="80" rx="50" ry="58" class="organ skin-outline" data-organ="skin_head" data-label="피부(두피/안면)"/>
+              <!-- Face detail lines -->
+              <path d="M232,70 Q237,68 242,70" class="skin-detail" opacity="0.3"/>
+              <path d="M258,70 Q263,68 268,70" class="skin-detail" opacity="0.3"/>
+              <!-- Body trunk skin -->
+              <path d="M172,166 L328,166 L338,250 L343,340 L341,420 Q338,442 323,447 L177,447 Q162,442 159,420 L157,340 L162,250 Z" class="organ skin-outline" data-organ="skin_body" data-label="피부(체간)"/>
+              <!-- Arm skin outlines -->
+              <path d="M155,180 Q120,200 100,300 Q88,380 85,430" class="skin-outline-limb" opacity="0.4"/>
+              <path d="M345,180 Q380,200 400,300 Q412,380 415,430" class="skin-outline-limb" opacity="0.4"/>
+              <!-- Leg skin outlines -->
+              <path d="M205,450 Q200,520 198,600 Q196,670 200,740" class="skin-outline-limb" opacity="0.4"/>
+              <path d="M295,450 Q300,520 302,600 Q304,670 300,740" class="skin-outline-limb" opacity="0.4"/>
+
+              <!-- === HAIR (detailed) === -->
+              <!-- Main hair shape with volume -->
+              <path d="M205,38 Q200,25 210,16 Q230,4 250,2 Q270,4 290,16 Q300,25 295,38 Q298,28 292,18 Q275,6 250,4 Q225,6 208,18 Q202,28 205,38 Z" class="organ" data-organ="hair" data-label="모발" style="fill:color-mix(in srgb, var(--c-integumentary) 25%, transparent)"/>
+              <!-- Hair strand lines -->
+              <path d="M218,30 Q222,18 230,12" class="hair-strand"/>
+              <path d="M235,28 Q238,15 245,8" class="hair-strand"/>
+              <path d="M250,27 Q250,14 250,6" class="hair-strand"/>
+              <path d="M265,28 Q262,15 255,8" class="hair-strand"/>
+              <path d="M280,30 Q278,18 270,12" class="hair-strand"/>
+              <!-- Hairline -->
+              <path d="M210,38 Q220,32 250,30 Q280,32 290,38" class="skin-detail" opacity="0.5"/>
+
+              <!-- === NAILS (fingernails - improved shapes) === -->
+              <!-- Left hand nails (rounded rectangles) -->
+              <rect x="85" y="428" width="6" height="8" rx="2" class="organ nail-shape" data-organ="nail_l" data-label="손톱(좌)"/>
+              <rect x="92" y="430" width="5" height="7" rx="2" class="nail-shape" opacity="0.5"/>
+              <rect x="78" y="430" width="5" height="7" rx="2" class="nail-shape" opacity="0.5"/>
+              <!-- Right hand nails -->
+              <rect x="403" y="428" width="6" height="8" rx="2" class="organ nail-shape" data-organ="nail_r" data-label="손톱(우)"/>
+              <rect x="410" y="430" width="5" height="7" rx="2" class="nail-shape" opacity="0.5"/>
+              <rect x="396" y="430" width="5" height="7" rx="2" class="nail-shape" opacity="0.5"/>
+              <!-- Toenails (simplified) -->
+              <rect x="195" y="780" width="5" height="5" rx="1.5" class="nail-shape" opacity="0.4"/>
+              <rect x="205" y="779" width="4" height="4" rx="1.5" class="nail-shape" opacity="0.4"/>
+              <rect x="295" y="780" width="5" height="5" rx="1.5" class="nail-shape" opacity="0.4"/>
+              <rect x="305" y="779" width="4" height="4" rx="1.5" class="nail-shape" opacity="0.4"/>
+
+              <!-- === SEBACEOUS GLANDS (multiple, teardrop shapes) === -->
+              <path d="M220,68 Q222,63 224,68 Q222,71 220,68 Z" class="organ gland-marker" data-organ="sebaceous" data-label="피지선"/>
+              <path d="M235,90 Q237,86 239,90 Q237,93 235,90 Z" class="gland-marker" opacity="0.5"/>
+              <path d="M265,90 Q267,86 269,90 Q267,93 265,90 Z" class="gland-marker" opacity="0.5"/>
+              <!-- T-zone indicators -->
+              <path d="M245,72 Q247,68 249,72 Q247,75 245,72 Z" class="gland-marker" opacity="0.4"/>
+              <path d="M252,72 Q254,68 256,72 Q254,75 252,72 Z" class="gland-marker" opacity="0.4"/>
+
+              <!-- === SWEAT GLANDS (coiled shapes) === -->
+              <path d="M278,66 Q282,62 284,66 Q282,70 278,66 Z" class="organ gland-marker sweat-gland" data-organ="sweat" data-label="땀샘"/>
+              <!-- Sweat gland distribution indicators (small spirals) -->
+              <circle cx="240" cy="200" r="2" class="sweat-dot"/>
+              <circle cx="260" cy="220" r="2" class="sweat-dot"/>
+              <circle cx="250" cy="270" r="2" class="sweat-dot"/>
+              <circle cx="130" cy="350" r="2" class="sweat-dot"/>
+              <circle cx="370" cy="350" r="2" class="sweat-dot"/>
+              <!-- Pore indicators on face -->
+              <circle cx="237" cy="82" r="1" class="pore-dot" opacity="0.3"/>
+              <circle cx="243" cy="85" r="1" class="pore-dot" opacity="0.3"/>
+              <circle cx="257" cy="82" r="1" class="pore-dot" opacity="0.3"/>
+              <circle cx="263" cy="85" r="1" class="pore-dot" opacity="0.3"/>
+
+              <!-- === SKIN CROSS-SECTION DIAGRAM (educational inset) === -->
+              <g transform="translate(340,600) scale(0.9)" class="cross-section-inset">
+                <!-- Inset border -->
+                <rect x="0" y="0" width="130" height="150" rx="6" fill="rgba(10,15,30,0.85)" stroke="var(--c-integumentary)" stroke-width="1" stroke-dasharray="3 2"/>
+                <text x="65" y="16" text-anchor="middle" fill="var(--c-integumentary)" font-size="9" font-weight="bold">피부 단면도</text>
+
+                <!-- Magnifying glass line from body -->
+                <line x1="-50" y1="-80" x2="10" y2="30" stroke="var(--c-integumentary)" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.4"/>
+
+                <!-- EPIDERMIS layer -->
+                <rect x="10" y="25" width="110" height="25" rx="2" fill="color-mix(in srgb, var(--c-integumentary) 30%, transparent)" stroke="var(--c-integumentary)" stroke-width="0.8"/>
+                <text x="65" y="40" text-anchor="middle" fill="var(--c-integumentary)" font-size="7">표피 (Epidermis)</text>
+                <!-- Keratinocyte cells -->
+                <line x1="25" y1="25" x2="25" y2="50" stroke="var(--c-integumentary)" stroke-width="0.3" opacity="0.3"/>
+                <line x1="45" y1="25" x2="45" y2="50" stroke="var(--c-integumentary)" stroke-width="0.3" opacity="0.3"/>
+                <line x1="65" y1="25" x2="65" y2="50" stroke="var(--c-integumentary)" stroke-width="0.3" opacity="0.3"/>
+                <line x1="85" y1="25" x2="85" y2="50" stroke="var(--c-integumentary)" stroke-width="0.3" opacity="0.3"/>
+                <line x1="105" y1="25" x2="105" y2="50" stroke="var(--c-integumentary)" stroke-width="0.3" opacity="0.3"/>
+
+                <!-- DERMIS layer -->
+                <rect x="10" y="50" width="110" height="45" rx="2" fill="color-mix(in srgb, var(--c-integumentary) 18%, transparent)" stroke="var(--c-integumentary)" stroke-width="0.8"/>
+                <text x="65" y="68" text-anchor="middle" fill="var(--c-integumentary)" font-size="7">진피 (Dermis)</text>
+                <!-- Hair follicle in dermis -->
+                <path d="M30,50 L30,82 Q30,88 34,88 Q38,88 38,82 L38,50" fill="none" stroke="var(--c-integumentary)" stroke-width="0.6" opacity="0.6"/>
+                <line x1="34" y1="25" x2="34" y2="42" stroke="var(--c-integumentary)" stroke-width="0.8" opacity="0.6"/>
+                <!-- Sebaceous gland -->
+                <ellipse cx="42" cy="62" rx="5" ry="3" fill="color-mix(in srgb, var(--c-integumentary) 20%, transparent)" stroke="var(--c-integumentary)" stroke-width="0.5" opacity="0.6"/>
+                <!-- Sweat gland (coiled) -->
+                <path d="M80,85 Q76,82 80,79 Q84,76 80,73 Q76,70 80,67" fill="none" stroke="var(--c-integumentary)" stroke-width="0.6" opacity="0.6"/>
+                <!-- Sweat duct -->
+                <line x1="80" y1="50" x2="80" y2="67" stroke="var(--c-integumentary)" stroke-width="0.4" stroke-dasharray="1 1" opacity="0.5"/>
+                <!-- Blood vessels in dermis -->
+                <path d="M15,85 Q30,82 50,85 Q70,88 90,85 Q110,82 115,85" fill="none" stroke="#e74c3c" stroke-width="0.5" opacity="0.35"/>
+                <!-- Nerve ending -->
+                <path d="M100,60 L100,75 L95,80 M100,75 L105,80" fill="none" stroke="#9b59b6" stroke-width="0.4" opacity="0.4"/>
+
+                <!-- HYPODERMIS layer -->
+                <rect x="10" y="95" width="110" height="40" rx="2" fill="color-mix(in srgb, var(--c-integumentary) 10%, transparent)" stroke="var(--c-integumentary)" stroke-width="0.8"/>
+                <text x="65" y="112" text-anchor="middle" fill="var(--c-integumentary)" font-size="7">피하조직 (Hypodermis)</text>
+                <!-- Fat cells (adipocytes) -->
+                <circle cx="30" cy="118" r="5" fill="none" stroke="var(--c-integumentary)" stroke-width="0.4" opacity="0.35"/>
+                <circle cx="50" cy="120" r="6" fill="none" stroke="var(--c-integumentary)" stroke-width="0.4" opacity="0.35"/>
+                <circle cx="70" cy="118" r="5" fill="none" stroke="var(--c-integumentary)" stroke-width="0.4" opacity="0.35"/>
+                <circle cx="90" cy="120" r="6" fill="none" stroke="var(--c-integumentary)" stroke-width="0.4" opacity="0.35"/>
+                <!-- Larger blood vessel -->
+                <path d="M15,130 Q45,126 65,130 Q85,134 115,130" fill="none" stroke="#e74c3c" stroke-width="0.7" opacity="0.3"/>
+              </g>
+
+              <!-- === DERMATOME LINES (nerve innervation zones) === -->
+              <path d="M172,200 L328,200" class="dermatome-line" opacity="0.15"/>
+              <path d="M165,260 L335,260" class="dermatome-line" opacity="0.15"/>
+              <path d="M162,320 L338,320" class="dermatome-line" opacity="0.15"/>
+              <path d="M163,380 L337,380" class="dermatome-line" opacity="0.15"/>
+            </g>
+
+            <!-- ========== ORGAN LABELS (동적으로 표시) ========== -->
+            <g id="organ-labels"></g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right: Detail Panel -->
+      <section class="info-panel" id="infoPanel">
+        <div class="panel-default" id="panelDefault">
+          <div class="panel-icon">🫀</div>
+          <h2>장기를 선택하세요</h2>
+          <p>계통 버튼을 누른 후 장기를 클릭하면<br>관련 질환과 추천 영양소가 표시됩니다</p>
+          <div class="quick-stats">
+            <div class="stat-card"><div class="stat-num">10</div><div class="stat-label">인체 계통</div></div>
+            <div class="stat-card"><div class="stat-num">42</div><div class="stat-label">영양소</div></div>
+            <div class="stat-card"><div class="stat-num">16</div><div class="stat-label">질환/증상</div></div>
+          </div>
+        </div>
+
+        <div class="panel-content hidden" id="panelContent">
+          <div class="panel-header">
+            <button class="panel-back" id="panelBack">&larr;</button>
+            <div>
+              <h2 class="panel-title" id="panelTitle"></h2>
+              <span class="panel-category" id="panelCategory"></span>
+            </div>
+          </div>
+          <p class="panel-desc" id="panelDesc"></p>
+
+          <div class="panel-tabs">
+            <button class="tab-btn active" data-tab="nutrients">추천 영양소</button>
+            <button class="tab-btn" data-tab="studies">관련 논문</button>
+            <button class="tab-btn" data-tab="links">외부 자료</button>
+          </div>
+
+          <div class="tab-content active" id="tab-nutrients"><div id="nutrientsList"></div></div>
+          <div class="tab-content" id="tab-studies"><div id="studiesList"></div></div>
+          <div class="tab-content" id="tab-links"><div id="linksList"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

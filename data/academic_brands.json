@@ -1,0 +1,463 @@
+{
+  "category": "학회약/전문 영양제 브랜드",
+  "description": "약사·의사 대상 학술 마케팅을 중심으로 하는 전문 영양제 브랜드. 학회 발표, 임상 데이터 기반의 제품이 특징",
+  "external_references_note": "각 제품의 main_ingredients 성분명으로 references.json → search_queries → health_kr_keywords/pubmed_queries와 매칭하여 성분별 상세 학술 정보로 이동",
+  "brand_websites": {
+    "joa_pharma": {
+      "official": "https://www.joa-pharma.co.kr",
+      "health_kr_search": "조아제약"
+    },
+    "hajeongheun": {
+      "official": null,
+      "health_kr_search": "하정헌"
+    },
+    "natures_bounty": {
+      "official": "https://www.naturesbounty.com",
+      "natures_plus": "https://www.naturesplus.com",
+      "natures_way": "https://www.naturesway.com"
+    },
+    "cellmed": {
+      "official": null,
+      "health_kr_search": "셀메드"
+    }
+  },
+  "product_ingredient_to_references": {
+    "_description": "제품 주요성분 → references.json nutrient_id 매핑. 웹앱에서 제품 성분 클릭 시 해당 영양소의 학술 자료로 이동",
+    "벤포티아민": "vitB1",
+    "리보플라빈": "vitB2",
+    "피리독신": "vitB6",
+    "시아노코발라민": "vitB12",
+    "메틸코발라민": "vitB12",
+    "엽산": "vitB9",
+    "메틸폴레이트": "vitB9",
+    "산화마그네슘": "magnesium",
+    "마그네슘 비스글리시네이트": "magnesium",
+    "탄산칼슘": "calcium",
+    "해조칼슘": "calcium",
+    "콜레칼시페롤": "vitD",
+    "비타민K2(MK-7)": "vitK",
+    "실리마린": "milk_thistle",
+    "루테인": "lutein",
+    "지아잔틴": "lutein",
+    "아스타잔틴": "lutein",
+    "UC-II": "collagen",
+    "보스웰리아": "glucosamine",
+    "MSM": "glucosamine",
+    "유비퀴놀": "coq10",
+    "PQQ": "coq10",
+    "아세틸-L-카르니틴": "carnitine",
+    "알파리포산": "nac",
+    "NAC": "nac",
+    "글루타치온": "nac",
+    "셀레노메티오닌": "selenium",
+    "아연 피콜리네이트": "zinc",
+    "rTG형 어유": "omega3",
+    "EPA": "omega3",
+    "DHA": "omega3"
+  },
+  "brands": [
+    {
+      "id": "joa_pharma",
+      "name_ko": "조아제약",
+      "name_en": "JOA Pharmaceutical",
+      "type": "한국 제약회사",
+      "specialty": "비타민/미네랄 전문, 약국 전문 브랜드",
+      "description": "약국 전문 영양제로 유명하며, 특히 비타민B군, 마그네슘 제품이 인기. 약사 학술 세미나를 통한 전문가 채널 중심 마케팅",
+      "key_products": [
+        {
+          "name": "조아 메가비 프리미엄",
+          "category": "비타민B 복합체",
+          "main_ingredients": [
+            {"name": "벤포티아민(비타민B1 지용성 유도체)", "amount": "100mg"},
+            {"name": "리보플라빈(B2)", "amount": "20mg"},
+            {"name": "피리독신(B6)", "amount": "50mg"},
+            {"name": "시아노코발라민(B12)", "amount": "500μg"},
+            {"name": "엽산", "amount": "800μg"},
+            {"name": "판토텐산(B5)", "amount": "50mg"},
+            {"name": "니코틴아미드(B3)", "amount": "50mg"},
+            {"name": "비오틴(B7)", "amount": "200μg"}
+          ],
+          "target": "만성피로, 신경병증, 에너지 대사 지원",
+          "academic_highlights": [
+            "벤포티아민: 일반 티아민 대비 5배 이상 생체이용률",
+            "벤포티아민의 당뇨병성 신경병증 개선 임상 데이터",
+            "활성형 비타민B 포함으로 MTHFR 변이자에도 적합",
+            "고함량 B12로 노인, PPI 복용자, 채식주의자 결핍 예방"
+          ],
+          "evidence_summary": "벤포티아민은 AGEs(최종당화산물) 형성 억제, 전이케톨라제 활성화를 통해 당독성 경로를 차단하는 것으로 알려져 있으며, 당뇨병성 말초신경병증에서의 통증 감소 효과가 여러 임상시험에서 보고됨"
+        },
+        {
+          "name": "조아 마그비 활",
+          "category": "마그네슘",
+          "main_ingredients": [
+            {"name": "산화마그네슘", "amount": "500mg (원소 마그네슘 300mg)"}
+          ],
+          "target": "근경련, 눈떨림, 변비, 마그네슘 결핍",
+          "academic_highlights": [
+            "한국인 마그네슘 부족 현황 데이터",
+            "마그네슘의 300+ 효소 보조인자 역할",
+            "야간 근경련 개선 효과",
+            "산화마그네슘: 원소 마그네슘 함량 60%로 가장 높음"
+          ],
+          "evidence_summary": "산화마그네슘은 생체이용률이 낮지만(~4%) 원소 마그네슘 함량이 가장 높아 총 흡수량은 다른 형태와 유사할 수 있음. 위장관 삼투 효과로 변비 해소에도 효과적"
+        },
+        {
+          "name": "조아 칼디 프리미엄",
+          "category": "칼슘+비타민D",
+          "main_ingredients": [
+            {"name": "탄산칼슘", "amount": "칼슘 500mg"},
+            {"name": "콜레칼시페롤(D3)", "amount": "1000IU (25μg)"},
+            {"name": "비타민K2(MK-7)", "amount": "100μg"}
+          ],
+          "target": "골다공증 예방, 칼슘 보충",
+          "academic_highlights": [
+            "D3+K2 시너지 효과: 칼슘을 뼈로 유도, 혈관 석회화 방지",
+            "폐경 후 여성 골밀도 유지 데이터",
+            "K2 MK-7의 오스테오칼신 카르복실화 촉진"
+          ]
+        }
+      ],
+      "academic_approach": {
+        "seminar_topics": [
+          "벤포티아민과 당뇨병성 합병증",
+          "마그네슘 결핍의 임상적 의의",
+          "비타민D 결핍의 다면적 영향",
+          "B군 비타민의 에너지 대사와 신경기능"
+        ],
+        "target_audience": "약사, 의사",
+        "distribution": "약국 전문(ETC/OTC)"
+      }
+    },
+    {
+      "id": "hajeongheun",
+      "name_ko": "하정헌",
+      "name_en": "Hajeongheun",
+      "type": "한국 전문 영양제 브랜드",
+      "specialty": "학술 기반 프리미엄 영양제, 약국 전문",
+      "description": "의약학적 근거에 기반한 전문 영양제 브랜드. 약사 대상 학술 세미나와 학회 활동을 통한 전문가 교육에 주력. 특히 기능성 원료와 흡수율에 중점",
+      "key_products": [
+        {
+          "name": "하정헌 간세라",
+          "category": "간 건강",
+          "main_ingredients": [
+            {"name": "실리마린(밀크씨슬)", "amount": "130mg"},
+            {"name": "UDCA(우르소데옥시콜산)", "amount": "관련 성분"},
+            {"name": "메티오닌", "amount": "적정량"},
+            {"name": "비타민B군", "amount": "복합"}
+          ],
+          "target": "간 기능 개선, 알코올성 간질환, 지방간",
+          "academic_highlights": [
+            "실리마린의 간세포 보호 메커니즘 (세포막 안정화, 글루타치온 증가)",
+            "실리빈-포스파티딜콜린 복합체의 흡수율 향상",
+            "메티오닌의 글루타치온 합성 기여",
+            "간 해독 Phase I, II 효소 지원"
+          ]
+        },
+        {
+          "name": "하정헌 눈세라",
+          "category": "눈 건강",
+          "main_ingredients": [
+            {"name": "루테인", "amount": "20mg"},
+            {"name": "지아잔틴", "amount": "4mg"},
+            {"name": "아스타잔틴", "amount": "4mg"},
+            {"name": "빌베리 추출물", "amount": "적정량"},
+            {"name": "비타민A", "amount": "700μgRAE"}
+          ],
+          "target": "황반변성 예방, 눈 피로, 디지털 아이케어",
+          "academic_highlights": [
+            "AREDS2 연구 기반 루테인+지아잔틴 배합",
+            "아스타잔틴의 모양체근 피로 감소 효과",
+            "빌베리 안토시아닌의 로돕신 재합성 촉진",
+            "황반 색소 밀도(MPOD) 증가 연구"
+          ]
+        },
+        {
+          "name": "하정헌 관절세라",
+          "category": "관절 건강",
+          "main_ingredients": [
+            {"name": "UC-II(비변성 제2형 콜라겐)", "amount": "40mg"},
+            {"name": "보스웰리아", "amount": "적정량"},
+            {"name": "MSM", "amount": "적정량"},
+            {"name": "비타민D3", "amount": "800IU"}
+          ],
+          "target": "관절 연골 건강, 관절 통증 완화",
+          "academic_highlights": [
+            "UC-II: 경구 면역관용(oral tolerance) 기전으로 연골 파괴 억제",
+            "글루코사민+콘드로이틴 대비 UC-II 40mg의 우월한 효과(Lugo 2016 연구)",
+            "보스웰리아의 5-LOX 억제를 통한 항염 효과",
+            "MSM의 관절 염증 완화 및 연골 보호"
+          ]
+        },
+        {
+          "name": "하정헌 뼈세라",
+          "category": "뼈 건강",
+          "main_ingredients": [
+            {"name": "해조칼슘(Aquamin)", "amount": "칼슘 750mg"},
+            {"name": "비타민D3", "amount": "2000IU"},
+            {"name": "비타민K2(MK-7)", "amount": "150μg"},
+            {"name": "마그네슘", "amount": "150mg"}
+          ],
+          "target": "골다공증 예방, 골밀도 유지",
+          "academic_highlights": [
+            "Aquamin: 72종 미량미네랄 포함 해조유래 칼슘",
+            "D3+K2+Mg 삼중 시너지",
+            "MK-7의 긴 반감기(72시간)로 안정적 혈중 농도",
+            "폐경 후 여성 대상 골밀도 개선 데이터"
+          ]
+        }
+      ],
+      "academic_approach": {
+        "seminar_topics": [
+          "간 건강과 실리마린의 최신 연구",
+          "눈 건강 영양소의 근거 기반 접근",
+          "UC-II와 관절 건강의 새로운 패러다임",
+          "골다공증 예방을 위한 통합 영양 전략"
+        ],
+        "target_audience": "약사",
+        "distribution": "약국 전문"
+      }
+    },
+    {
+      "id": "natures",
+      "name_ko": "네이쳐스 (네이쳐스플러스/네이쳐스웨이/네이쳐스바운티)",
+      "name_en": "Nature's Plus / Nature's Way / Nature's Bounty",
+      "type": "글로벌 영양제 브랜드",
+      "specialty": "프리미엄 천연유래 영양제, GMP 인증",
+      "description": "미국 기반 글로벌 브랜드. 천연유래 원료, 식물성 캡슐, 비GMO 등을 강조하며 학술적 근거와 품질관리에 중점. 한국 약국에서도 학회약으로 다수 취급",
+      "key_products": [
+        {
+          "name": "네이쳐스플러스 소스오브라이프 골드",
+          "category": "종합비타민",
+          "main_ingredients": [
+            {"name": "활성형 비타민B군 (메틸코발라민, 메틸폴레이트, P-5-P 등)", "amount": "고함량"},
+            {"name": "킬레이트 미네랄(알비온)", "amount": "적정량"},
+            {"name": "식물성 영양소 블렌드", "amount": "복합"},
+            {"name": "유산균", "amount": "포함"},
+            {"name": "효소 블렌드", "amount": "포함"}
+          ],
+          "target": "종합 영양 보충, 활성형 비타민 선호자",
+          "academic_highlights": [
+            "활성형 비타민 사용으로 MTHFR 변이자에도 적합",
+            "알비온(Albion) 킬레이트 미네랄의 높은 흡수률",
+            "식물 영양소(파이토뉴트리언트) 블렌드 포함",
+            "전식품(whole food) 기반 제조"
+          ]
+        },
+        {
+          "name": "네이쳐스웨이 얼라이브!",
+          "category": "종합비타민",
+          "main_ingredients": [
+            {"name": "26종 과일/채소 블렌드", "amount": "복합"},
+            {"name": "비타민A~K", "amount": "100%+ DV"},
+            {"name": "미네랄 복합", "amount": "적정량"}
+          ],
+          "target": "일반 건강 유지, 종합 영양 보충",
+          "academic_highlights": [
+            "전식품 기반 영양소 공급",
+            "높은 생체이용률",
+            "과일/채소 농축물 포함"
+          ]
+        },
+        {
+          "name": "네이쳐스바운티 비타민D3 5000IU",
+          "category": "비타민D",
+          "main_ingredients": [
+            {"name": "콜레칼시페롤(D3)", "amount": "5000IU (125μg)"}
+          ],
+          "target": "비타민D 결핍 교정, 고용량 보충",
+          "academic_highlights": [
+            "한국인 비타민D 결핍률 관련 데이터",
+            "고용량 D3의 안전성 및 유효성",
+            "결핍 교정 프로토콜"
+          ]
+        },
+        {
+          "name": "네이쳐스바운티 피쉬오일 1200mg",
+          "category": "오메가-3",
+          "main_ingredients": [
+            {"name": "어유 1200mg (EPA 360mg + DHA 240mg)", "amount": "1캡슐"}
+          ],
+          "target": "심혈관 건강, 중성지방 관리",
+          "academic_highlights": [
+            "오메가-3의 중성지방 감소 메커니즘",
+            "EPA/DHA의 항염증 매개체(SPM) 생성",
+            "IFOS(국제 어유 표준) 5성 인증"
+          ]
+        }
+      ],
+      "academic_approach": {
+        "seminar_topics": [
+          "활성형 비타민의 임상적 의의",
+          "킬레이트 미네랄의 흡수율 차이",
+          "오메가-3의 최신 심혈관 근거",
+          "비타민D 결핍의 글로벌 팬데믹"
+        ],
+        "quality_certifications": ["GMP", "NSF", "USP", "IFOS", "Non-GMO"],
+        "target_audience": "약사, 건강전문가",
+        "distribution": "약국/건강전문매장"
+      }
+    },
+    {
+      "id": "cellmed",
+      "name_ko": "셀메드",
+      "name_en": "Cellmed",
+      "type": "한국 전문 영양제 브랜드",
+      "specialty": "세포 영양학 기반, 학술 중심 프리미엄 브랜드",
+      "description": "세포 수준의 영양 과학에 기반한 전문 영양제 브랜드. 약사/의사 학술 교육을 통한 전문가 채널 중심. 특히 미토콘드리아 영양, 항산화, 세포 재생에 초점",
+      "key_products": [
+        {
+          "name": "셀메드 마이토Q (CoQ10 복합)",
+          "category": "미토콘드리아 영양",
+          "main_ingredients": [
+            {"name": "유비퀴놀(환원형 CoQ10)", "amount": "100mg"},
+            {"name": "PQQ(피롤로퀴놀린퀴논)", "amount": "20mg"},
+            {"name": "아세틸-L-카르니틴", "amount": "500mg"},
+            {"name": "알파리포산(ALA)", "amount": "200mg"}
+          ],
+          "target": "미토콘드리아 기능 최적화, 에너지 대사, 항노화",
+          "academic_highlights": [
+            "미토콘드리아 전자전달계에서 CoQ10의 역할",
+            "PQQ의 미토콘드리아 신생(biogenesis) 촉진 (PGC-1α 활성화)",
+            "ALCAR의 뇌-미토콘드리아 에너지 공급",
+            "ALA의 미토콘드리아 항산화 및 CoQ10 재생",
+            "노화에 따른 CoQ10 합성 감소와 보충 필요성"
+          ],
+          "evidence_summary": "CoQ10은 미토콘드리아 복합체 III에서 전자 운반, PQQ는 미토콘드리아 신생 자극, ALCAR은 장쇄 지방산의 미토콘드리아 내 수송, ALA는 범용 항산화제로 미토콘드리아 보호. 이 4가지 성분의 시너지로 세포 에너지 생산 최적화"
+        },
+        {
+          "name": "셀메드 글루타치온 플러스",
+          "category": "항산화",
+          "main_ingredients": [
+            {"name": "리포좀 글루타치온(환원형 GSH)", "amount": "250mg"},
+            {"name": "NAC(N-아세틸시스테인)", "amount": "600mg"},
+            {"name": "셀레노메티오닌", "amount": "100μg"},
+            {"name": "비타민C", "amount": "500mg"},
+            {"name": "알파리포산", "amount": "100mg"}
+          ],
+          "target": "항산화 방어, 해독, 면역 지원, 피부 건강",
+          "academic_highlights": [
+            "글루타치온: 체내 마스터 항산화제의 역할",
+            "리포좀 기술을 통한 경구 글루타치온의 생체이용률 극복",
+            "항산화 네트워크: GSH ↔ Vit C ↔ Vit E ↔ ALA의 재생 사이클",
+            "NAC의 글루타치온 합성 전구체 역할",
+            "셀레늄의 GPx 활성화를 통한 항산화 시너지",
+            "Phase II 해독 (글루타치온 S-트랜스페라제 기질)"
+          ],
+          "evidence_summary": "항산화 네트워크 이론에 기반. 글루타치온은 직접 경구 투여 시 소화효소에 의해 분해되나 리포좀 형태는 흡수를 개선. NAC는 글루타치온의 율속 기질인 시스테인을 공급. 비타민C, ALA, 셀레늄이 항산화 사이클을 완성"
+        },
+        {
+          "name": "셀메드 셀디 플러스 (비타민D 복합)",
+          "category": "비타민D 복합",
+          "main_ingredients": [
+            {"name": "콜레칼시페롤(D3)", "amount": "4000IU"},
+            {"name": "비타민K2(MK-7)", "amount": "200μg"},
+            {"name": "마그네슘 비스글리시네이트", "amount": "200mg"},
+            {"name": "아연 피콜리네이트", "amount": "15mg"},
+            {"name": "보론(붕소)", "amount": "3mg"}
+          ],
+          "target": "비타민D 최적화, 뼈 건강, 면역 조절",
+          "academic_highlights": [
+            "비타민D의 200개+ 유전자 발현 조절",
+            "마그네슘이 비타민D 활성화(25-수산화, 1α-수산화)에 필수 보조인자",
+            "K2 MK-7의 오스테오칼신·MGP 활성화",
+            "아연의 VDR(비타민D수용체) 기능 보조",
+            "보론의 비타민D 반감기 연장 효과",
+            "한국인 비타민D 결핍의 역학 데이터"
+          ],
+          "evidence_summary": "비타민D만 단독 보충하면 마그네슘 소모가 증가하고, 칼슘이 혈관에 침착될 수 있음. D3+K2+Mg+Zn+보론 복합은 비타민D의 효과를 최적화하고 부작용을 최소화하는 과학적 설계"
+        },
+        {
+          "name": "셀메드 오메가 rTG",
+          "category": "오메가-3",
+          "main_ingredients": [
+            {"name": "rTG형 어유", "amount": "EPA 600mg + DHA 400mg"},
+            {"name": "비타민E(혼합 토코페롤)", "amount": "적정량"},
+            {"name": "아스타잔틴", "amount": "2mg"}
+          ],
+          "target": "심혈관 건강, 항염증, 뇌 건강",
+          "academic_highlights": [
+            "rTG형의 흡수률 우위 (EE형 대비 ~70% 높음)",
+            "EPA/DHA의 특수 염증해소매개체(SPM) 생성 경로",
+            "고순도(80%+) EPA+DHA 함량",
+            "아스타잔틴의 산화 방지 및 추가 항산화",
+            "오메가-3 지수(Omega-3 Index) 최적화 목표: 8-12%"
+          ]
+        },
+        {
+          "name": "셀메드 프로바이오셀",
+          "category": "프로바이오틱스",
+          "main_ingredients": [
+            {"name": "특허 균주 복합 19종", "amount": "500억 CFU"},
+            {"name": "프락토올리고당(FOS)", "amount": "프리바이오틱스"},
+            {"name": "아연", "amount": "5mg"},
+            {"name": "비타민D3", "amount": "400IU"}
+          ],
+          "target": "장 건강, 면역 조절, 장-뇌 축",
+          "academic_highlights": [
+            "균주 다양성의 장내 미생물 생태계 복원 효과",
+            "Lactobacillus + Bifidobacterium 복합의 시너지",
+            "프리바이오틱스(FOS)의 단쇄지방산(SCFA) 생산 촉진",
+            "장-면역 축: 장내 세균과 면역세포의 상호작용",
+            "장-뇌 축: 세로토닌의 90%가 장에서 생산",
+            "아연+비타민D의 장벽 기능 강화"
+          ]
+        }
+      ],
+      "academic_approach": {
+        "core_philosophy": "세포 영양학(Cellular Nutrition) - 영양소가 세포 수준에서 어떻게 작용하는지에 초점",
+        "seminar_topics": [
+          "미토콘드리아 의학과 영양",
+          "항산화 네트워크의 이해",
+          "장-면역-뇌 축과 프로바이오틱스",
+          "비타민D의 다면적 작용",
+          "오메가-3의 염증해소(Resolution) 과학",
+          "세포 해독과 글루타치온 시스템",
+          "노화의 세포 생물학과 영양 중재"
+        ],
+        "target_audience": "약사, 의사, 건강전문가",
+        "distribution": "약국/의원 전문",
+        "quality_features": [
+          "원료 추적성(Traceability)",
+          "제3자 인증(GMP, HACCP)",
+          "활성형/고흡수 원료 사용",
+          "과학적 배합 설계(Formulation Science)"
+        ]
+      }
+    }
+  ],
+  "academic_common_topics": {
+    "description": "학회약 브랜드들이 공통적으로 다루는 학술 주제",
+    "topics": [
+      {
+        "topic": "활성형 비타민 vs 일반형",
+        "content": "메틸코발라민 vs 시아노코발라민, 메틸폴레이트 vs 엽산, P-5-P vs 피리독신, 벤포티아민 vs 티아민 등. 유전적 다형성(MTHFR 등)에 따른 활성형 필요성",
+        "key_evidence": "MTHFR C677T 변이 보유자(한국인 약 30-40%)에서 메틸폴레이트가 엽산보다 효과적"
+      },
+      {
+        "topic": "킬레이트/유기산 결합 미네랄의 흡수율",
+        "content": "알비온 킬레이트, 비스글리시네이트, 피콜리네이트 등 유기산 결합 미네랄이 산화물/탄산염 형태보다 흡수율이 높음",
+        "key_evidence": "비스글리시네이트 철분은 황산철 대비 위장 부작용 80% 감소, 유사한 혈중 페리틴 상승"
+      },
+      {
+        "topic": "영양소 상호작용과 최적 조합",
+        "content": "단일 영양소가 아닌 시너지 조합의 중요성. D3+K2+Mg, EPA+DHA+비타민E, 철분+비타민C, B12+엽산+B6 등",
+        "key_evidence": "비타민D 단독 보충 vs D3+K2+Mg 복합 보충의 골밀도 개선 차이"
+      },
+      {
+        "topic": "생체이용률과 제형 기술",
+        "content": "리포좀, 나노에멀젼, 마이크로캡슐화, 장용코팅, 서방정 등 흡수율을 높이기 위한 제형 기술",
+        "key_evidence": "리포좀 비타민C의 혈중 농도가 일반 비타민C 대비 유의하게 높음"
+      },
+      {
+        "topic": "마이크로바이옴과 영양소 대사",
+        "content": "장내 미생물이 영양소의 합성, 흡수, 대사에 미치는 영향. 프로바이오틱스/프리바이오틱스의 영양학적 의의",
+        "key_evidence": "장내세균이 비타민K2, B군 비타민, 단쇄지방산을 생산"
+      },
+      {
+        "topic": "개인맞춤 영양(Personalized Nutrition)",
+        "content": "유전체, 마이크로바이옴, 혈액 바이오마커에 기반한 개인맞춤 영양제 설계",
+        "key_evidence": "SNP 기반 영양소 대사 능력 차이 (MTHFR, VDR, APOE, FADS 등)"
+      }
+    ]
+  }
+}

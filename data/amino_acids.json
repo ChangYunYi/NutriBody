@@ -1,0 +1,235 @@
+{
+  "category": "아미노산 및 특수 영양소",
+  "description": "단백질 구성 아미노산 및 약국에서 인기 있는 기능성 아미노산/영양소",
+  "external_references_note": "각 항목의 id를 references.json의 search_queries.nutrients[id]와 매칭하여 약학정보원/PubMed/Examine 등 외부 링크 자동 생성",
+  "items": [
+    {
+      "id": "taurine",
+      "name_ko": "타우린",
+      "name_en": "Taurine",
+      "category": "조건부 필수 아미노산 유사체 (베타-아미노산)",
+      "unit": "mg",
+      "typical_dose": "500-2000 mg/일",
+      "main_functions": [
+        "담즙산 결합 (타우로콜산 → 지방 소화 보조)",
+        "삼투압 조절",
+        "항산화 작용 (하이포타우린, 타우린 클로라민)",
+        "칼슘 항상성 조절 (심근세포)",
+        "GABA 수용체 활성화 (진정 효과)",
+        "미토콘드리아 기능 보호",
+        "망막 기능 유지",
+        "항염증 작용"
+      ],
+      "deficiency_risk_groups": ["채식주의자", "간질환 환자", "심부전 환자", "투석 환자", "노인"],
+      "food_sources": [
+        {"name": "굴", "amount_per_100g": "396 mg"},
+        {"name": "문어", "amount_per_100g": "388 mg"},
+        {"name": "소고기", "amount_per_100g": "43 mg"},
+        {"name": "닭고기", "amount_per_100g": "34 mg"}
+      ],
+      "related_conditions": ["심부전", "부정맥", "당뇨병", "간질환", "고혈압", "눈 건강", "피로 회복"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true,
+      "pharmacy_products": "피로 회복 음료, 간 건강 제품"
+    },
+    {
+      "id": "arginine",
+      "name_ko": "아르기닌",
+      "name_en": "L-Arginine",
+      "category": "조건부 필수 아미노산",
+      "unit": "mg",
+      "typical_dose": "2000-6000 mg/일",
+      "main_functions": [
+        "산화질소(NO) 전구체 (혈관 확장)",
+        "성장호르몬 분비 촉진",
+        "요소 회로 (암모니아 해독)",
+        "면역 기능 (T세포 증식)",
+        "콜라겐 합성 보조",
+        "상처 치유 촉진",
+        "정자 생성 및 운동성",
+        "인슐린 분비 자극"
+      ],
+      "mechanism": "NOS(산화질소합성효소)에 의해 L-아르기닌 → L-시트룰린 + NO. NO는 cGMP를 증가시켜 혈관 평활근 이완",
+      "related_conditions": ["발기부전", "고혈압", "협심증", "운동 능력 향상", "상처 치유", "남성 불임"],
+      "interactions": {
+        "synergy": ["시트룰린 (아르기닌으로 재전환, 더 지속적 NO 공급)", "피크노제놀 (NO 합성 시너지)"],
+        "antagonist": ["PDE5 억제제(실데나필 등 - 저혈압 위험)", "항고혈압제 (과도한 혈압 하강)"]
+      },
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true,
+      "contraindications": ["헤르페스 바이러스 활성 시 주의 (바이러스 증식 가능)", "심근경색 후 급성기"]
+    },
+    {
+      "id": "glutamine",
+      "name_ko": "글루타민",
+      "name_en": "L-Glutamine",
+      "category": "조건부 필수 아미노산",
+      "unit": "g",
+      "typical_dose": "5-15 g/일",
+      "main_functions": [
+        "장 상피세포 주요 에너지원",
+        "면역세포(림프구, 대식세포) 주요 에너지원",
+        "질소 운반체",
+        "글루타치온 합성 전구체",
+        "핵산 합성 (퓨린, 피리미딘)",
+        "산-염기 균형 (신장 암모니아 생성)",
+        "장벽 기능 유지 (Tight junction 보호)"
+      ],
+      "related_conditions": ["장누수 증후군", "IBS", "면역 저하", "수술 후 회복", "화상/외상", "근육 회복", "항암치료 부작용"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true
+    },
+    {
+      "id": "nac",
+      "name_ko": "NAC (N-아세틸시스테인)",
+      "name_en": "N-Acetyl Cysteine (NAC)",
+      "category": "아미노산 유도체",
+      "unit": "mg",
+      "typical_dose": "600-1800 mg/일",
+      "main_functions": [
+        "글루타치온(GSH) 전구체 (체내 가장 강력한 항산화제)",
+        "점액 용해 (뮤코다당 이황화결합 절단)",
+        "아세트아미노펜 해독 (간 보호)",
+        "중금속 킬레이션",
+        "항산화 및 항염증",
+        "도파민, 글루타메이트 조절",
+        "바이오필름 파괴 (항균 보조)"
+      ],
+      "mechanism": "시스테인 공여체로서 글루타치온(γ-글루타밀-시스테이닐-글리신) 합성의 율속 단계를 보조. 자유라디칼 직접 제거 및 GSH를 통한 간접적 항산화",
+      "related_conditions": ["만성폐쇄성폐질환(COPD)", "기관지염", "아세트아미노펜 중독", "간 보호", "정신과 질환(강박증, 양극성)", "불임(다낭성난소)", "인슐린 저항성"],
+      "clinical_evidence_level": "A (점액용해, 아세트아미노펜 해독), B (기타)",
+      "popular_in_pharmacy": true,
+      "popular_products": "뮤코미스트, 플루이뮤실"
+    },
+    {
+      "id": "carnitine",
+      "name_ko": "카르니틴",
+      "name_en": "L-Carnitine",
+      "category": "아미노산 유도체 (리신+메티오닌 유래)",
+      "unit": "mg",
+      "typical_dose": "500-2000 mg/일",
+      "main_functions": [
+        "장쇄 지방산의 미토콘드리아 내 수송 (β-산화)",
+        "에너지 대사 촉진",
+        "아세틸-CoA/CoA 비율 조절",
+        "유독 대사물 제거",
+        "심장 에너지 대사 보조"
+      ],
+      "popular_forms": [
+        {"name": "L-카르니틴", "note": "범용적"},
+        {"name": "아세틸-L-카르니틴(ALCAR)", "note": "뇌 통과, 인지 기능"},
+        {"name": "프로피오닐-L-카르니틴", "note": "심장, 말초혈관"},
+        {"name": "L-카르니틴 타르트레이트", "note": "운동 능력, 회복"}
+      ],
+      "related_conditions": ["심부전", "협심증", "말초동맥질환", "남성 불임", "체지방 감소(보조)", "노인 피로", "투석 환자"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true,
+      "special_note": "체내 합성 가능하지만 심장·신장질환, 노화, 채식에서 부족할 수 있음. TMAO 생성 논란(장내세균에 의한 대사)"
+    },
+    {
+      "id": "glycine",
+      "name_ko": "글리신",
+      "name_en": "Glycine",
+      "category": "비필수 아미노산 (조건부 필수)",
+      "unit": "g",
+      "typical_dose": "3-5 g/일",
+      "main_functions": [
+        "콜라겐 합성 (콜라겐의 1/3이 글리신)",
+        "글루타치온 합성",
+        "크레아틴 합성",
+        "담즙산 결합",
+        "NMDA 수용체 공동 작용제",
+        "억제성 신경전달 (척수, 뇌간)",
+        "수면 질 개선 (시상하부 체온 저하)"
+      ],
+      "related_conditions": ["수면 장애", "관절 건강(콜라겐)", "간 보호", "혈당 조절", "정신건강"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true
+    },
+    {
+      "id": "theanine",
+      "name_ko": "L-테아닌",
+      "name_en": "L-Theanine",
+      "category": "비단백성 아미노산 (차에서 유래)",
+      "unit": "mg",
+      "typical_dose": "100-400 mg/일",
+      "main_functions": [
+        "알파파(α파) 뇌파 증가 (이완된 집중 상태)",
+        "GABA, 세로토닌, 도파민 증가",
+        "글루타메이트 과잉 억제",
+        "코르티솔 감소 (스트레스 완화)",
+        "수면 질 개선 (졸림 유발 없이)"
+      ],
+      "related_conditions": ["불안", "스트레스", "수면 질", "집중력(카페인과 병용)", "ADHD(보조)"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true,
+      "interactions": {
+        "synergy": ["카페인 (집중력+이완 조합)"],
+        "antagonist": ["항불안제 (효과 중복, 과진정 가능)"]
+      }
+    },
+    {
+      "id": "tryptophan",
+      "name_ko": "트립토판",
+      "name_en": "L-Tryptophan / 5-HTP",
+      "category": "필수 아미노산",
+      "unit": "mg",
+      "typical_dose": "트립토판 500-2000 mg/일, 5-HTP 100-300 mg/일",
+      "main_functions": [
+        "세로토닌 전구체 (트립토판 → 5-HTP → 세로토닌)",
+        "멜라토닌 전구체 (세로토닌 → 멜라토닌)",
+        "나이아신(비타민B3) 합성 전구체",
+        "기분 조절",
+        "수면 조절",
+        "식욕 조절"
+      ],
+      "related_conditions": ["우울증(경도)", "불면증", "불안", "식욕 조절", "섬유근통", "편두통"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true,
+      "contraindications": ["SSRI/SNRI 복용자 (세로토닌 증후군 위험)", "MAO 억제제 복용자", "카르시노이드 증후군"]
+    },
+    {
+      "id": "bcaa",
+      "name_ko": "BCAA (분지쇄 아미노산)",
+      "name_en": "Branched-Chain Amino Acids",
+      "category": "필수 아미노산 (류신, 이소류신, 발린)",
+      "unit": "g",
+      "typical_dose": "5-10 g/일 (류신:이소류신:발린 = 2:1:1)",
+      "main_functions": [
+        "근단백질 합성 촉진 (류신 → mTOR 활성화)",
+        "운동 중 에너지원 (근육에서 직접 산화)",
+        "근육 분해 억제",
+        "운동 후 회복 촉진",
+        "간성뇌증 개선 (간경변)"
+      ],
+      "related_conditions": ["근감소증", "운동 회복", "간경변/간성뇌증", "수술 후 회복"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true
+    },
+    {
+      "id": "collagen",
+      "name_ko": "콜라겐 펩타이드",
+      "name_en": "Collagen Peptide",
+      "category": "단백질/펩타이드",
+      "unit": "g",
+      "typical_dose": "2.5-15 g/일",
+      "main_functions": [
+        "피부 탄력 및 수분 유지 (I, III형 콜라겐)",
+        "관절 연골 보호 (II형 콜라겐)",
+        "뼈 건강 보조",
+        "모발 및 손톱 강화",
+        "장벽 기능 보조 (글리신, 글루타민 풍부)"
+      ],
+      "popular_forms": [
+        {"name": "피쉬 콜라겐(어류)", "type": "I형 주로", "note": "피부, 흡수율 높음"},
+        {"name": "보바인 콜라겐(소)", "type": "I, III형", "note": "피부, 뼈, 범용"},
+        {"name": "UC-II (비변성 II형)", "type": "II형", "note": "관절, 40mg/일 소량"},
+        {"name": "계란껍질막 콜라겐", "type": "I, V, X형", "note": "관절"}
+      ],
+      "related_conditions": ["피부 노화", "관절염", "골다공증(보조)", "장 건강", "모발/손톱 건강"],
+      "clinical_evidence_level": "B",
+      "popular_in_pharmacy": true,
+      "special_note": "비타민C와 함께 복용 시 콜라겐 합성 시너지. 저분자 콜라겐 펩타이드(1000-5000 달톤)가 흡수율 높음"
+    }
+  ]
+}
